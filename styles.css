@@ -535,7 +535,7 @@ html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took
 @media (max-width: 480px) {
   /* columns get too narrow on small phones: one stat per row, number on the left */
   .case__stats { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
-  .case__stats > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+  .case__stats > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; column-gap: 12px; }
 }
 
 /* ---------- About me (Figma node 2703:5) ---------- */
