@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es" class="page-case">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado Libre: comprar sin adivinar — Oscar Noguera</title>
+  <meta name="description" content="Filtros rediseñados y una comparación asistida por IA para Mercado Libre, para que quienes compran productos llenos de especificaciones elijan con confianza sin salir de la plataforma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,300&family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="case.css?v=46">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 4000); // failsafe
+    }
+  </script>
+  <script>
+    // Page transitions: pages slide in and out (cross-document View Transitions; CSS in styles.css).
+    // Going to the Home or back in history slides the other way. Browsers without support get a simple fallback (main.js).
+    (function () {
+      var root = document.documentElement;
+      if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try {   // arriving from another page of the portfolio: no preloader on the Home
+        if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var back = false, nav = window.navigation, act = nav && nav.activation;
+        if (act && act.entry) {
+          if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
+          else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        e.viewTransition.types.add(back ? 'back' : 'forward');
+      });
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">Ir al contenido</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a href="index-es.html#work">Proyectos</a>
+      <a href="index-es.html#about">Sobre mí</a>
+      <a href="sketchbook-es.html">Sketchbook</a>
+      <a href="index-es.html#contact">Hablemos</a>
+    </nav>
+  </header>
+
+  <div class="cs-progress-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cs-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="cs-progress__fill"></span>
+  </div>
+
+  <main id="content" class="cs cs--wide">
+    <!-- Banner -->
+    <div class="cs-banner">
+      <img src="assets/ml/hero.webp" width="1536" height="294" alt="Logo de Mercado Libre junto a los filtros rediseñados y una tarjeta de producto de un portátil sobre fondo amarillo">
+    </div>
+
+    <!-- Intro -->
+    <section class="cs-wrap cs-intro">
+      <p class="cs-year">2026</p>
+      <h1 class="cs-h1">Mercado Libre: comprar sin adivinar</h1>
+      <p class="cs-lead cs-lead--wide">Mercado Libre es el marketplace más grande de Latinoamérica, pero comprar ahí productos llenos de especificaciones, como portátiles o televisores, es difícil. Son compras grandes y, con filtros desordenados y sin forma de comparar, los compradores terminan decidiendo con Google o chatbots de IA. Rediseñé los filtros y agregué una comparación asistida por IA para que la gente elija con confianza sin salir de la plataforma.</p>
+
+      <div class="cs-overview">
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-challenge.svg" width="32" height="37" alt="">
+          <h2>El reto</h2>
+          <p>Cuando la gente compra un producto de alto valor en Mercado Libre, como un portátil, una nevera o un televisor, se enfrenta a filtros desordenados y no tiene cómo comparar productos. Muchos recurren a herramientas de IA para decidir, y Mercado Libre corre el riesgo de perder la venta.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-role.svg" width="48" height="46" alt="">
+          <h2>Mi rol</h2>
+          <p>Identifiqué el problema, definí al comprador de productos de alto valor, rediseñé el sistema de filtros, diseñé una función de comparación con una asistente de IA llamada Ami y construí un prototipo funcional con Claude para probarlo con usuarios.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-results.svg" width="42" height="51" alt="">
+          <h2>Resultados</h2>
+          <p>Con el nuevo diseño, la gente decidió más rápido (de 9,8 a 6,2 min en promedio), se sintió más segura de su elección (de 2,2 a 5,2 sobre 7) y ninguno salió de la página de resultados para comparar.</p>
+        </div>
+      </div>
+
+      <a class="cs-btn" href="https://lercado-libre-prototype.vercel.app/" target="_blank" rel="noopener">
+        Ver prototipo
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 12 12 1M12 1H3.5M12 1v8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- Before / after -->
+    <section class="cs-band cs-band--soft cs-band--compare" aria-label="Antes y después">
+      <div class="cs-wrap">
+        <div class="cs-compare">
+          <div class="cs-text">
+            <h2 class="cs-h3">Antes</h2>
+            <ul class="cs-xlist">
+              <li>Filtros desordenados y en bloque</li>
+              <li>Los filtros aplicados desaparecen al hacer scroll</li>
+              <li>Toda la página se recarga después de cada filtro</li>
+              <li>Solo una opción por categoría</li>
+              <li>Los filtros se desplazan con la página</li>
+            </ul>
+          </div>
+          <figure class="cs-video cs-video--sm">
+            <video class="cs-video__media" muted loop playsinline preload="metadata" poster="assets/ml/poster-antes.webp" width="1892" height="866" aria-label="Grabación de pantalla de la página de resultados actual de Mercado Libre: aplicar filtros recarga la página y devuelve al usuario al inicio">
+              <source src="assets/ml/ml-antes.mp4" type="video/mp4">
+            </video>
+          </figure>
+
+          <div class="cs-text">
+            <h2 class="cs-h3">Después</h2>
+            <ul class="cs-dots">
+              <li>Filtros agrupados por categoría en acordeones</li>
+              <li>Filtros aplicados en una barra fija, siempre visibles y editables</li>
+              <li>Los resultados se actualizan sin recargar la página</li>
+              <li>Varias opciones por categoría</li>
+              <li>Filtros predefinidos por uso, p. ej. gaming o edición de video</li>
+              <li>Tooltips que explican las especificaciones, p. ej. RAM o procesador</li>
+              <li>Los filtros tienen su propio scroll</li>
+              <li>Comparación asistida por IA</li>
+            </ul>
+          </div>
+          <figure class="cs-video cs-video--sm">
+            <video class="cs-video__media" muted loop playsinline preload="metadata" poster="assets/ml/poster-nuevo.webp" width="1894" height="862" aria-label="Grabación de pantalla de la página de resultados rediseñada: filtros agrupados, una barra fija con los filtros aplicados y la comparación con Ami">
+              <source src="assets/ml/ml-nuevo.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Context -->
+    <section class="cs-wrap cs-sec" aria-labelledby="context">
+      <h2 id="context" class="cs-h2">Contexto</h2>
+      <p class="cs-lead">Los hábitos de compra están cambiando rápido. Cada vez más gente usa herramientas de IA como ChatGPT y Gemini para investigar productos, compararlos e incluso conseguir links de compra. Esto pasa sobre todo con la tecnología, donde los productos son caros y llenos de especificaciones complejas. Marketplaces como Mercado Libre corren el riesgo de perder clientes antes de que lleguen al sitio.</p>
+
+      <div class="cs-block cs-side">
+        <div class="cs-text cs-text--500">
+          <h3 class="cs-h3">Mi propia experiencia</h3>
+          <p>Este proyecto empezó con mi propia frustración. Cada vez que intentaba comprar un portátil en Mercado Libre, los filtros rígidos y las especificaciones interminables hacían difícil sentirme seguro de mi elección, y al final un chatbot de IA me ayudó a decidir. Cuando hablé con otros compradores frecuentes y escuché la misma historia, decidí investigarlo a fondo.</p>
+        </div>
+        <figure class="cs-fig cs-side__fig">
+          <img src="assets/ml/context.webp" width="681" height="536" loading="lazy" alt="Un chatbot de IA respondiendo &quot;Busco un portátil para editar video&quot; con dos portátiles recomendados, las especificaciones a priorizar y un link de producto con su precio">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="cs-wrap cs-sec" aria-labelledby="research">
+      <h2 id="research" class="cs-h2">Investigación <span class="cs-muted">(asistida por IA)</span></h2>
+      <p class="cs-lead">Para avanzar rápido sin perder profundidad, usé IA en pasos puntuales: reunir la investigación documental y redactar la guía de entrevistas. Las entrevistas, las pruebas de usabilidad y la auditoría las hice yo.</p>
+
+      <ol class="cs-block cs-timeline cs-timeline--ai">
+        <li>
+          <p class="cs-timeline__q">¿Es una tendencia real?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Investigación documental</h3>
+          <p>Datos sobre hábitos de compra, compras asistidas por IA y su impacto en el negocio, además de un benchmark de otros marketplaces.</p>
+          <div class="cs-ai"><img src="assets/ml/ic-gemini.webp" width="40" height="40" alt="Gemini"><p>Deep Research para reunir y resumir fuentes.</p></div>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Cómo decide la gente qué comprar?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Entrevistas</h3>
+          <p>10 preguntas, 8 compradores de Mercado Libre.</p>
+          <div class="cs-ai"><img src="assets/ml/ic-gemini.webp" width="40" height="40" alt="Gemini"><p>Para redactar y afinar la guía de entrevistas.</p></div>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Cómo usa la gente los filtros actuales?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Prueba de usabilidad</h3>
+          <p>5 usuarios, 3 tareas en el sitio actual.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Dónde está la fricción?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Auditoría heurística</h3>
+          <p>Revisé la página de resultados de búsqueda frente a heurísticas de usabilidad comunes.</p>
+        </li>
+      </ol>
+
+      <div class="cs-block cs-photos">
+        <figure class="cs-fig">
+          <img src="assets/ml/photo-1.webp" width="294" height="316" loading="lazy" alt="Informe de Deep Research de Gemini sobre cómo la fricción de los filtros afecta las ventas">
+          <figcaption class="cs-cap">Informe de Deep Research</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <img src="assets/ml/photo-2.webp" width="295" height="316" loading="lazy" alt="Guía de entrevistas redactada con Gemini, en español, agrupada por fases">
+          <figcaption class="cs-cap">Ajuste del cuestionario</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <img src="assets/ml/photo-3.webp" width="295" height="316" loading="lazy" alt="Videollamada con un participante compartiendo la página de resultados de Mercado Libre durante la prueba de usabilidad">
+          <figcaption class="cs-cap">Prueba por videollamada</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <img src="assets/ml/photo-4.webp" width="294" height="316" loading="lazy" alt="Página de resultados de Mercado Libre con anotaciones de heurísticas como visibilidad del estado del sistema y prevención de errores">
+          <figcaption class="cs-cap">Anotaciones del análisis heurístico</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-block">
+        <h3 class="cs-h3">Hallazgos clave</h3>
+        <div class="cs-insights cs-insights--3">
+          <div class="cs-insight"><span class="cs-num">1</span><p><b>Lo híbrido vende más que solo IA</b><br>Combinar filtros y comparación con ayuda de IA suele convertir mejor que un chatbot solo.</p></div>
+          <div class="cs-insight"><span class="cs-num">2</span><p><b>Los filtros suman trabajo en vez de quitarlo.</b> Están mezclados, recargan la página en cada clic y solo permiten una opción por sección.</p></div>
+          <div class="cs-insight"><span class="cs-num">3</span><p><b>Las especificaciones deciden, pero los compradores no las entienden del todo.</b> Aunque los usuarios comparan especificaciones, la mayoría no entiende esos términos.</p></div>
+          <div class="cs-insight"><span class="cs-num">4</span><p><b>Los compradores se van para comparar.</b> Como no hay forma de comparar en la plataforma, copian las especificaciones en notas, buscan en Google o le preguntan a ChatGPT o Gemini, y algunos terminan comprando en otro lado.</p></div>
+          <div class="cs-insight"><span class="cs-num">5</span><p><b>El envío y el pago también pesan.</b> El envío gratis (56,5 %) y las cuotas (38,7 %) están entre los principales factores de decisión, pero hoy aparecen separados de las especificaciones (Digital, 2026, We Are Social y Meltwater).</p></div>
+          <div class="cs-insight"><span class="cs-num">6</span><p><b>La confianza importa tanto como las especificaciones.</b><br>En una compra grande, la reputación del vendedor, la garantía y las reseñas pesan tanto como el producto.</p></div>
+          <div class="cs-insight"><span class="cs-num">7</span><p><b>Mantener la decisión en la plataforma vale la pena.</b> Protege los otros negocios de Mercado Libre, como Mercado Pago y Mercado Ads, y reduce las devoluciones por expectativas equivocadas.</p></div>
+        </div>
+      </div>
+
+      <figure class="cs-block cs-fig cs-fig--persona">
+        <img src="assets/ml/persona.webp" width="848" height="742" loading="lazy" alt="Persona: Sandra, 48. &quot;No necesito el más caro, necesito el correcto. Pero ¿cómo sé cuál es?&quot; Madre de un estudiante de primer año de arquitectura, con un manejo medio de la tecnología; necesita filtros en lenguaje sencillo, una forma simple de comparar de 2 a 4 opciones y una segunda opinión en la que pueda confiar">
+      </figure>
+
+      <div class="cs-block">
+        <div class="cs-text cs-text--447">
+          <h3 class="cs-h3">Journey map</h3>
+          <p>Los compradores empiezan emocionados con la compra, pero su ánimo cae cuando tienen que decidir: ¿qué especificaciones necesito de verdad? ¿Estoy pagando un precio justo? Incluso después de comprar, muchos no están seguros de haber elegido bien.</p>
+        </div>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/ml/journey.webp" width="1248" height="750" loading="lazy" alt="Journey map de Sandra a través de la necesidad, la investigación, la búsqueda en Mercado Libre, la decisión y la compra: qué hace, piensa y siente, con su ánimo cayendo al decidir y la venta terminando en otra tienda">
+        </figure>
+      </div>
+
+      <div class="cs-block cs-friction">
+        <div class="cs-text">
+          <h3 class="cs-h3">Fricción en el sistema de filtros actual</h3>
+          <ul class="cs-dots cs-dots--spaced">
+            <li><b>Los filtros se pierden al hacer scroll.</b> La barra lateral se desplaza con los productos, así que el comprador pierde de vista lo que aplicó.</li>
+            <li><b>Cada clic recarga la página.</b> Cada filtro tarda unos 3 segundos en cargar y devuelve al usuario al inicio de la página.</li>
+            <li><b>Una opción por sección.</b> No se puede elegir Core i5 y Ryzen 5 al mismo tiempo, así que comparar marcas implica filtrar dos veces.</li>
+            <li><b>"Ver más" abre un pop-up.</b> En lugar de expandir la lista, abre un modal que corta el flujo.</li>
+            <li><b>Todo está mezclado.</b> Los filtros de envío, especificaciones, precio y vendedor están en una sola lista larga sin grupos claros.</li>
+          </ul>
+        </div>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/ml/friction.webp" width="726" height="641" loading="lazy" alt="Auditoría heurística de los filtros actuales: secciones mezcladas, una pantalla de carga de 3 segundos después de cada filtro, listas largas de procesadores, rangos de RAM, descuentos y marcas, cada una anotada con la heurística que incumple">
+        </figure>
+      </div>
+    </section>
+
+    <!-- How might we -->
+    <section class="cs-band cs-band--hmw cs-band--hmw3" aria-labelledby="hmw">
+      <div class="cs-wrap">
+        <h2 id="hmw" class="cs-h2">¿Cómo podríamos...</h2>
+        <ol class="cs-hmw cs-hmw--3">
+          <li><span class="cs-num">1</span><p>ayudar a los compradores a sentirse seguros con una compra grande sin salir de Mercado Libre?</p></li>
+          <li><span class="cs-num">2</span><p>hacer que los filtros sean más fáciles de escanear y usar, para que el comprador mantenga el control de su búsqueda?</p></li>
+          <li><span class="cs-num">3</span><p>permitir que los compradores comparen sus finalistas lado a lado, con especificaciones, reputación del vendedor, garantía y reseñas en un solo lugar?</p></li>
+        </ol>
+        <h3 class="cs-h3">Objetivos clave</h3>
+        <ul class="cs-objectives">
+          <li><b>Menos esfuerzo para filtrar</b>Agrupar filtros, permitir varias opciones por sección y usar palabras que el comprador entienda.</li>
+          <li><b>Nunca perder el lugar</b>Actualizar los resultados al instante, sin recargas ni saltos al inicio.</li>
+          <li><b>Comparar en un solo lugar</b>Comparación lado a lado, con especificaciones y señales de confianza juntas.</li>
+          <li><b>IA que apoya, no que decide</b>La IA confirma la elección del comprador o sugiere una mejor opción.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Designing and prototyping with AI -->
+    <section class="cs-wrap cs-sec" aria-labelledby="designing">
+      <h2 id="designing" class="cs-h2">Diseñando y prototipando <span class="cs-muted">con IA</span></h2>
+      <p class="cs-lead">Diseñé este proyecto con la IA como una compañera de trabajo. Claude me ayudó a explorar ideas y las convirtió en un prototipo funcional que pude probar con usuarios reales, mucho más rápido que un prototipo estático en Figma.</p>
+
+      <div class="cs-block">
+        <h3 class="cs-h3">Cómo trabajé</h3>
+        <ol class="cs-timeline cs-timeline--5">
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Decidir en Figma</h4><p>Arquitectura de información, componentes y estados.</p><div class="cs-tools"><img src="assets/ml/ic-figma.webp" width="40" height="41" alt="Figma"></div></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Construir con Claude</h4><p>Claude, conectado a Figma por MCP.</p><div class="cs-tools"><img src="assets/ml/ic-claude.webp" width="40" height="40" alt="Claude"></div></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Afinar en el prototipo</h4><p>Interacciones y animaciones ajustadas directamente en código.</p><div class="cs-tools"><img src="assets/ml/ic-claude.webp" width="40" height="40" alt="Claude"></div></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Sincronizar con Figma</h4><p>Los cambios vuelven a Figma y el ciclo empieza de nuevo.</p><div class="cs-tools"><img src="assets/ml/ic-figma.webp" width="40" height="41" alt="Figma"></div></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Despliegue</h4><p>Publicado en Vercel, conectado a GitHub.</p><div class="cs-tools"><img src="assets/ml/ic-claude.webp" width="40" height="40" alt="Claude"><img src="assets/ml/ic-github.webp" width="40" height="40" alt="GitHub"><img src="assets/ml/ic-vercel.webp" width="40" height="40" alt="Vercel"></div></li>
+        </ol>
+      </div>
+
+      <div class="cs-block">
+        <h3 class="cs-h3">Proceso de iteración</h3>
+        <ol class="cs-steps">
+          <li><span class="cs-num">1</span><div><h4>Ideas, afinadas con IA</h4><p>Compartí mis hallazgos y primeras ideas con Claude para afinarlas y explorar alternativas. Claude sugirió una herramienta de comparación, y yo la llevé más lejos: la comparación debía estar asistida por una IA, que se convirtió en Ami.</p></div></li>
+          <li><span class="cs-num">2</span><div><h4>Una base funcional en vez de wireframes</h4><p>En lugar de wireframes, le pedí a Claude que recreara la página de resultados actual como un prototipo en código a partir de una captura de pantalla. Desde el primer día estaba rediseñando sobre una base realista y clicable.</p></div></li>
+          <li><span class="cs-num">3</span><div><h4>Primero los filtros</h4><p>Definí la arquitectura de información y el sistema de filtros en Figma, diseñé los botones y módulos de filtros, y le pedí a Claude aplicar ese estilo en todo el prototipo. Al usarlo en vivo noté que los filtros tenían que ser fijos, y lo cambié de inmediato.</p></div></li>
+          <li><span class="cs-num">4</span><div><h4>La comparación y Ami</h4><p>Diseñé toda la experiencia de comparación, desde los estados de las tarjetas de producto hasta las vistas compacta y expandida. Después de maquetar las pantallas complejas en Figma, usé Claude para implementarlas y agregué un toast sugerido que limita la comparación a cuatro productos. Por último, creé los estados de la interfaz de Ami para implementarlos con Claude.</p></div></li>
+          <li><span class="cs-num">5</span><div><h4>Mis propias herramientas cuando la IA no alcanzó</h4><p>Cuando Claude no lograba hacer bien un pequeño cambio visual, le pedí construir un editor de CSS dentro del prototipo para poder ajustar los detalles yo mismo.</p></div></li>
+          <li><span class="cs-num">6</span><div><h4>Del prototipo a la prueba</h4><p>Conecté Claude a GitHub y Vercel para publicar el prototipo, les envié el link a los usuarios e hice las pruebas por videollamada. Cada ajuste después de las pruebas quedaba publicado automáticamente.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Final prototype -->
+    <section class="cs-band cs-band--grey cs-band--demo" aria-label="Prototipo final">
+      <div class="cs-wrap">
+        <figure class="cs-video">
+          <video class="cs-video__media" muted loop playsinline preload="metadata" poster="assets/ml/poster-nuevo.webp" width="1894" height="862" aria-label="Grabación de pantalla del prototipo final: filtrando portátiles, agregando finalistas a la comparación y pidiéndole a Ami una recomendación">
+            <source src="assets/ml/ml-nuevo.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <a class="cs-btn" href="https://lercado-libre-prototype.vercel.app/" target="_blank" rel="noopener">
+          Ver prototipo
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 12 12 1M12 1H3.5M12 1v8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Testing -->
+    <section class="cs-band cs-band--ml-test cs-test-band" aria-labelledby="testing">
+      <div class="cs-wrap">
+        <div class="cs-test cs-test--ml">
+          <div>
+            <h2 id="testing" class="cs-h2">Pruebas</h2>
+            <p>Publiqué el prototipo en Vercel y lo probé con los mismos 5 usuarios de la primera ronda, con las mismas 3 tareas para poder comparar ambas versiones directamente. Agregué una tarea para Ami, que solo existe en el nuevo diseño, y una pregunta sobre qué tan seguros se sentían con su elección final.</p>
+            <p class="cs-cap cs-cap--sm">Los participantes tenían un presupuesto de COP 5.000.000 y un propósito: modelado 3D. Ya habían hecho las mismas tareas en el sitio actual en la ronda 1.</p>
+          </div>
+          <ul class="cs-dots">
+            <li>Encuentra 4 portátiles que considerarías para modelado 3D.</li>
+            <li>Ahora prefieres un procesador AMD en vez de Intel. Actualiza tus resultados.</li>
+            <li>Compara tus finalistas y elige el que comprarías.</li>
+            <li>Pregúntale a Ami cuál finalista te sirve más. ¿Estás de acuerdo? (Solo en el nuevo diseño.)</li>
+            <li>¿Qué tan seguro estás de que esta es la elección correcta para ti? (1–7) ¿Por qué?</li>
+          </ul>
+        </div>
+        <dl class="cs-results cs-results--test">
+          <div><dt>9,8 a 6,2 min</dt><dd>Tiempo promedio para tomar la decisión final.</dd></div>
+          <div><dt>2,2 a 5,2</dt><dd>Confianza promedio en su elección final (1–7).</dd></div>
+          <div><dt>5/5 a 0/5</dt><dd>Salieron de los resultados para comparar.</dd></div>
+          <div><dt>4/5</dt><dd>Estuvieron de acuerdo con Ami.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Takeaways -->
+    <section class="cs-wrap cs-sec cs-sec--last" aria-labelledby="takeaways">
+      <h2 id="takeaways" class="cs-h2">Aprendizajes y próximos pasos</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">Aprendizajes</h3>
+        <ul class="cs-dots cs-dots--3 cs-dots--wide">
+          <li><b>Prototipar en código, decidir con evidencia.</b> Construir un prototipo funcional con IA me permitió llegar a un concepto probable en días. Los usuarios probaron filtros reales y una comparación real, así que pude comprobar qué funcionaba.</li>
+          <li><b>Ayuda, no veredicto.</b> Los compradores agradecieron una segunda opinión de Ami, pero la decisión final tenía que seguir siendo suya. 4 de 5 estuvieron de acuerdo con su recomendación, y la confianza vino de elegir, no de que les dijeran qué hacer.</li>
+          <li><b>La comparación es una función de negocio.</b> En la ronda 1, los 5 participantes salieron de la página de resultados para comparar. Con el nuevo diseño, ninguno lo hizo. Mantener la decisión en la plataforma protege las ventas de alto valor.</li>
+        </ul>
+      </div>
+      <div class="cs-block">
+        <h3 class="cs-h3">Próximos pasos</h3>
+        <ul class="cs-dots cs-dots--3 cs-dots--wide">
+          <li><b>Versión móvil.</b> Muchos compradores navegan desde el celular, así que los filtros y la comparación tienen que funcionar en una pantalla pequeña.</li>
+          <li><b>Listas de comparación guardadas.</b> Que los compradores puedan guardar sus comparaciones y volver a ellas, igual que guardan favoritos.</li>
+          <li><b>Más categorías.</b> Probar la solución con electrodomésticos y televisores, adaptando la comparación a las especificaciones clave de cada categoría.</li>
+          <li><b>Mejores datos de especificaciones.</b> Los vendedores ingresan las especificaciones en un formulario, y los datos faltantes o errados dañan los filtros y la comparación. Me gustaría validar con desarrollo cómo exigir los campos clave, marcar vacíos o ayudar a los vendedores a completarlos.</li>
+          <li><b>Ami a escala.</b> Probar Ami con más usuarios y datos reales de productos, midiendo qué tan seguido los compradores están de acuerdo con ella y por qué.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Navegación de la página">
+      <a class="footer-nav__back" href="index-es.html">Inicio</a>
+      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <a class="footer-nav__next" href="nequi-es.html">Siguiente</a>
+    </nav>
+    <hr class="site-footer__rule">
+    <div class="site-footer__bottom">
+      <div class="site-footer__contact">
+        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
+        <ul class="site-footer__links">
+          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+        </ul>
+      </div>
+      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    </div>
+  </footer>
+
+  <span class="cursor" aria-hidden="true">
+    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
+    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
+  </span>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=49" defer></script>
+  <script src="case.js?v=38" defer></script>
+</body>
+</html>

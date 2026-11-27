@@ -1,0 +1,727 @@
+/* =========================================================
+   Case study pages — Figma frame "Nequi" 2543:2890 (1536px wide).
+   Shares tokens, nav, cursor and base styles with styles.css.
+
+   SPACING SYSTEM (taken from Oscar's Figma; reuse on every case study)
+   Text boxes are trimmed to cap height / baseline, like Figma, so the
+   gaps below are the visible distance between text.
+
+   --s-section 160  end of one section → next big title (H2 80px)
+   --s-block    88  between sub-blocks inside a section (H3 groups, figures, lists, bands)
+   --s-head     72  H2 → lead → first block of the section (intro: every item)
+   --s-title    40  small label → H1 (year) · H2 → paragraph inside a band (Testing)
+   --s-sub      32  H3 (24px) → its cards / list / figure
+   --s-text     24  H3 (24px) → its paragraph
+   --s-visual   84  H3 + paragraph group → its cards / image (Usability testing: 51)
+   --s-tight    48  paragraph → note → stats inside a Testing band
+   Bands: 88px top/bottom padding (How might we: 128px).
+   ========================================================= */
+
+.cs {
+  --s-section: 160px;
+  --s-block: 88px;
+  --s-head: 72px;
+  --s-title: 40px;
+  --s-sub: 32px;
+  --s-text: 24px;
+  --s-tight: 48px;
+  --s-band: 88px;
+  --s-visual: 84px;
+  --s-visual-tight: 51px;
+
+  --cs-max: 1152px;                       /* content column (x 140 → 1292) */
+  --cs-pad: clamp(20px, 6vw, 140px);
+  --cs-h2: clamp(40px, 5.2vw, 80px);
+  --cs-lead: clamp(18px, 1.56vw, 24px);
+  --cs-grey: #f4f4f4;
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.66;
+}
+
+/* Trim text to cap height + baseline so spacing matches Figma */
+.cs :where(h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, .cs-num) {
+  text-box: trim-both cap alphabetic;
+}
+
+:where(.cs) img { display: block; max-width: 100%; height: auto; }
+:where(.cs) :where(figure, h2, h3, h4, p, ul, ol, dl, dd, blockquote) { margin: 0; }
+:where(.cs) :where(ul, ol) { padding: 0; list-style: none; }
+.cs b { font-weight: 700; }
+
+.cs-wrap {
+  max-width: calc(var(--cs-max) + 2 * var(--cs-pad));
+  margin: 0 auto;
+  padding: 0 var(--cs-pad);
+}
+
+/* ---------- Spacing ---------- */
+.cs-sec { margin-top: var(--s-section); }
+.cs-sec--sub { margin-top: var(--s-block); }        /* continues the section after a band */
+.cs-sec--last { padding-bottom: 0; }   /* the footer adds the 150px below */
+.cs-sec > * + * { margin-top: var(--s-head); }       /* H2 → lead → first block */
+.cs-sec > .cs-block + .cs-block { margin-top: var(--s-block); }
+.cs-band + .cs-sec--sub, .cs-sec + .cs-band { margin-top: var(--s-block); }
+.cs-band + .cs-band { margin-top: 0; }
+.cs-band + .cs-sec:not(.cs-sec--sub) { margin-top: var(--s-section); }
+
+.cs-block > .cs-h3 + * { margin-top: var(--s-sub); }  /* H3 → cards / list / figure */
+.cs-text > .cs-h3 + p { margin-top: var(--s-text); } /* H3 → paragraph */
+.cs-block > .cs-text + * { margin-top: var(--s-visual); }          /* intro text → its cards / image (84) */
+.cs-block--tight > .cs-text + * { margin-top: var(--s-visual-tight); } /* Usability testing (51) */
+
+/* ---------- Type ---------- */
+.cs-h1, .cs-h2 {
+  font-size: var(--cs-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-wrap: balance;
+}
+.cs-h3 { font-size: 24px; font-weight: 700; line-height: 1.66; }
+.cs-center { text-align: center; }
+.cs-lead { max-width: 800px; font-size: var(--cs-lead); line-height: 1.66; }
+.cs-lead--wide { max-width: 1074px; }
+.cs-text { max-width: 471px; }
+.cs-text--wide { max-width: 693px; }
+
+/* ---------- Navbar on case pages: frosted pill so it reads over the banner (Figma 2665:242) ---------- */
+.page-case .nav.is-hidden { transform: translateY(calc(-100% - 40px)); }   /* slides up out of the window */
+@media (prefers-reduced-motion: reduce) { .page-case .nav { transition: none; } }
+/* The pill's padding is subtracted so the links sit exactly where they are on the Home */
+.page-case .nav {
+  --pad-y: 15.5px;
+  --pad-x: 24px;
+  top: calc(35px - var(--pad-y));
+  padding: var(--pad-y) var(--pad-x); /* 42px tall pill, like Figma */
+  position: fixed;                     /* stays with the reader; hides while scrolling down (case.js) */
+  z-index: 60;
+  right: calc(max(0px, (100vw - var(--page-max)) / 2) + max(4px, clamp(20px, 4.43vw, 68px) - var(--pad-x)));
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(9.4px);
+  backdrop-filter: blur(9.4px);
+}
+
+/* ---------- Reading progress bar (Figma 2655:210): fixed at the bottom, shows from the end of the banner
+   to the end of the case study ---------- */
+.cs-progress {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 50;
+  width: min(1248px, calc(100% - 2 * var(--gutter, 24px)));
+  height: 4px;
+  border-radius: 100px;
+  background: #ddd;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+.cs-progress.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.cs-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+@media (max-width: 600px) { .cs-progress { bottom: 12px; } }
+
+/* Progressive blur behind the bar: 0 at 32px above the bar → 16px at the bottom edge of the screen.
+   Stacked backdrop-filter layers, each masked to its own band (blur doubles every layer). */
+.cs-progress-blur {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 49;
+  height: calc(var(--bar-top, 20px) + 4px + 32px);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s;
+}
+.cs-progress-blur.is-visible { opacity: 1; visibility: visible; }
+.cs-progress-blur i { position: absolute; inset: 0; }
+/* 0% = top edge of the band (no blur), 100% = bottom edge of the screen (16px) */
+.cs-progress-blur i:nth-child(1) { backdrop-filter: blur(0.5px); -webkit-backdrop-filter: blur(0.5px);
+  mask: linear-gradient(to bottom, transparent 0%, #000 16.6%, #000 33.3%, transparent 50%); }
+.cs-progress-blur i:nth-child(2) { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);
+  mask: linear-gradient(to bottom, transparent 16.6%, #000 33.3%, #000 50%, transparent 66.6%); }
+.cs-progress-blur i:nth-child(3) { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  mask: linear-gradient(to bottom, transparent 33.3%, #000 50%, #000 66.6%, transparent 83.3%); }
+.cs-progress-blur i:nth-child(4) { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  mask: linear-gradient(to bottom, transparent 50%, #000 66.6%, #000 83.3%, transparent 100%); }
+.cs-progress-blur i:nth-child(5) { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  mask: linear-gradient(to bottom, transparent 66.6%, #000 83.3%, #000 100%); }
+.cs-progress-blur i:nth-child(6) { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  mask: linear-gradient(to bottom, transparent 83.3%, #000 100%); }
+@media (max-width: 600px) { .cs-progress-blur { --bar-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cs-progress-blur { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-progress { transition: none; } }
+
+/* ---------- Banner + intro ---------- */
+.cs-banner { max-width: 1536px; margin: 0 auto; }
+.cs-banner img { width: 100%; border-radius: 0 0 20px 20px; }
+
+.cs-intro { margin-top: clamp(72px, 10vw, 156px); }  /* banner (294) → year (450) */
+.cs-intro > * + * { margin-top: var(--s-head); }
+.cs-year { font-size: 24px; color: #909090; }
+.cs-intro .cs-year + .cs-h1 { margin-top: var(--s-title); }
+
+.cs-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 341px));
+  gap: 40px 64px;
+  font-family: "Mulish", var(--f-sans);
+}
+.cs-overview__ic { height: 48px; width: auto; object-fit: contain; object-position: left bottom; }
+.cs-overview h2 { margin-top: var(--s-sub); font-size: 16px; font-weight: 800; line-height: 1.66; }
+.cs-overview h2 + p { margin-top: 10px; }
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border-radius: 100px;
+  background: #000;
+  color: #fff;
+  font-family: "Mulish", var(--f-sans);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform .25s ease;
+}
+/* Same hover as the project-card button: grows a little and the arrow turns to point right */
+.cs-btn:hover, .cs-btn:focus-visible { transform: scale(1.06); }
+.cs-btn svg { transform-origin: 50% 50%; transition: transform .25s ease; }
+.cs-btn:hover svg, .cs-btn:focus-visible svg { transform: rotate(45deg); }
+
+.cs-fig img { width: 100%; }
+.cs-fig--md { max-width: 829px; margin-left: auto; margin-right: auto; }
+.cs-fig--bleed { margin-left: -1.8%; margin-right: -1.8%; }
+.cs-fig--personas { max-width: 930px; margin-left: auto; margin-right: auto; }
+.cs-fig figcaption { max-width: 497px; margin: 20px auto 0; text-align: center; }
+
+/* ---------- Research timeline ---------- */
+.cs-timeline {
+  display: grid;
+  --tl-gap: 36px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tl-gap);
+  overflow: clip;
+  overflow-clip-margin: 0.5em;           /* keep descenders of the trimmed last line visible */
+  isolation: isolate;
+}
+.cs-timeline li { position: relative; text-box: none; container-type: inline-size; }
+.cs-timeline__q { font-weight: 600; line-height: 1.5; max-width: 190px; min-height: 2.6em; }
+.cs-timeline__dot {                     /* yellow-ringed dot on a grey line */
+  position: relative;
+  display: block;
+  width: 20px; height: 20px;
+  margin: 22px 0 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 0 4.5px, var(--c-yellow) 5px);
+}
+.cs-timeline__dot::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 10px; top: 9.5px;
+  width: calc(100cqw + var(--tl-gap));  /* dot centre → next dot centre; ends at the last dot */
+  height: 1px;
+  background: #c8c8c8;
+}
+.cs-timeline li:last-child .cs-timeline__dot::after { display: none; }
+.cs-timeline :is(h3, h4) { font-size: 18px; font-weight: 600; line-height: 1.66; }
+.cs-timeline :is(h3, h4) + p { margin-top: 20px; }
+
+/* ---------- Insights ---------- */
+.cs-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 385px)) minmax(0, 359px);
+  gap: 20px 23px;
+  font-family: "Mulish", var(--f-sans);
+}
+.cs-insight {
+  display: flex;
+  gap: 16px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: var(--cs-grey);
+}
+.cs-insight p { max-width: 294px; text-box: none; }
+.cs-num {
+  flex: none;
+  align-self: flex-start;
+  position: relative;
+  isolation: isolate;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 0.85;
+}
+.cs-num::before {                       /* yellow highlight behind the number */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -3px; right: -3px; top: 0.12em; bottom: -0.05em;
+  background: var(--c-yellow);
+}
+.cs-quote {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 47px 39px 32px;
+  border: 1px solid #000;
+  border-radius: 16px;
+  text-align: center;
+}
+.cs-quote > img:first-child { width: 135px; border-radius: 50%; }
+.cs-quote__marks { margin-top: 58px; }
+.cs-quote blockquote { margin-top: 22px; font-size: 14px; font-weight: 600; text-box: none; }
+
+/* ---------- Bulleted lists (yellow-ringed dots) ---------- */
+.cs-dots li { position: relative; padding-left: 26px; text-box: none; }
+.cs-dots li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.42em;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 0 3px, var(--c-yellow) 3.5px);
+}
+.cs-dots li + li { margin-top: 4px; }
+.cs-dots--3, .cs-dots--4 { display: grid; gap: 24px 32px; }
+.cs-dots--3 li + li, .cs-dots--4 li + li { margin-top: 0; }
+.cs-dots--4 { grid-template-columns: repeat(4, minmax(0, 265px)); justify-content: space-between; }
+.cs-dots--3 { grid-template-columns: repeat(3, minmax(0, 324px)); }
+.cs-sec > .cs-dots--3 + .cs-dots--3 { margin-top: var(--s-head); }
+
+.cs-legacy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 17px;
+  align-items: start;
+}
+.cs-legacy__wide { grid-column: 1 / -1; }
+
+/* ---------- Bands ---------- */
+.cs-band { padding: var(--s-band) 0; }
+.cs-band--grey { background: #f4f4f4; }
+.cs-band--pink { background: linear-gradient(100deg, #fde8f5 0%, #f2e1fb 100%); }
+.cs-band--hmw { background: #f7f7f7; padding: 128px 0; }
+
+.cs-hmw {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 50px;
+  margin-top: 82px;
+}
+.cs-hmw li { display: flex; gap: 40px; }
+.cs-num--lg { font-size: 56px; }
+.cs-hmw p { max-width: 462px; font-size: 24px; font-weight: 600; line-height: 1.66; text-box: none; }
+.cs-hmw + .cs-h3 { margin-top: var(--s-block); }
+.cs-objectives {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 44px 0 0 15px;
+  padding: 24px;
+  border-radius: 8px;
+  background: #fff;
+}
+.cs-objectives li { padding: 24px; border-left: 1px solid #cbc9c9; text-box: none; }
+.cs-objectives li:first-child { border-left: 0; }
+.cs-objectives b { display: block; }
+
+/* ---------- Ideation ---------- */
+.cs-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 458px));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  gap: 0 88px;
+}
+.cs-options li { position: relative; padding-left: 25px; text-box: none; }
+.cs-options li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.42em;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle, #000 0 3px, var(--c-yellow) 3.5px);
+}
+.cs-pair { display: grid; grid-template-columns: 386fr 754fr; gap: 13px; }
+.cs-pair img { width: 100%; border-radius: 8px; }
+
+/* ---------- Testing ---------- */
+.cs-test {
+  display: grid;
+  grid-template-columns: minmax(0, 458px) minmax(0, 400px);
+  gap: 40px 35px;
+  align-items: start;
+}
+.cs-test .cs-h2 + p { margin-top: var(--s-title); }
+.cs-test .cs-dots { margin-top: calc(var(--cs-h2) * 0.73 + var(--s-title) - 9px); }  /* first task's cap height 2px above the paragraph's, as in Figma */
+.cs-note {
+  position: relative;
+  max-width: 330px;
+  margin-top: var(--s-tight);
+  padding-left: 23px;
+  font-family: "Inter", var(--f-sans);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #555;
+  text-box: trim-both cap alphabetic;
+}
+.cs-note::before {
+  content: "i";
+  position: absolute; left: 0; top: -1px;
+  width: 14px; height: 14px;
+  border: 1px solid #888; border-radius: 50%;
+  font: 600 9px/12px var(--f-sans);
+  text-align: center;
+  font-style: normal;
+}
+.cs-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--s-tight); }
+.cs-stats > div { padding: 16px; border-left: 1px solid #d0c3cf; }
+.cs-stats > div:first-child { border-left: 0; padding-left: 0; }
+.cs-stats dt { font-size: 24px; font-weight: 700; line-height: 1.66; }
+.cs-stats dd { margin-top: 16px; text-box: none; }
+
+/* ---------- Home screen ---------- */
+.cs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 587px) minmax(0, 360px);
+  justify-content: space-between;
+  gap: 40px;
+  align-items: start;
+}
+.cs-split .cs-text { max-width: none; }
+.cs-split .cs-dots { margin-top: calc(24px * 0.73 + var(--s-text)); }  /* aligned with the paragraph */
+
+.cs-back { display: inline-block; text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================================
+   Responsive — same rhythm, scaled down
+   ========================================================= */
+@media (max-width: 1100px) {
+  .cs-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-quote { grid-column: 1 / -1; grid-row: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 32px; text-align: left; }
+  .cs-quote__marks { margin-top: 0; }
+  .cs-quote blockquote { flex: 1 1 320px; margin-top: 0; }
+  .cs-dots--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+  .cs-stats > div:nth-child(4) { border-left: 0; padding-left: 0; }
+}
+
+@media (max-width: 991px) {
+  .cs { --s-section: 120px; --s-block: 72px; --s-head: 56px; --s-band: 72px; --s-visual: 64px; --s-visual-tight: 40px; }
+  .page-case .nav { --pad-y: 10px; --pad-x: 16px; }
+  .cs-overview { grid-template-columns: minmax(0, 1fr); }
+  .cs-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+  .cs-timeline li:nth-child(2) .cs-timeline__dot::after { display: none; }
+  .cs-band--hmw { padding: 96px 0; }
+  .cs-hmw { grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+  .cs-objectives { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 0; }
+  .cs-objectives li:nth-child(3) { border-left: 0; }
+  .cs-options { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; gap: 8px; }
+  .cs-test, .cs-split { grid-template-columns: minmax(0, 1fr); }
+  .cs-test .cs-dots, .cs-split .cs-dots { margin-top: 0; }
+  .cs-dots--3, .cs-legacy, .cs-pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .page-case .nav { top: calc(24px - var(--pad-y)); gap: 20px; }
+  .cs { --s-section: 96px; --s-block: 56px; --s-head: 40px; --s-title: 28px; --s-sub: 24px; --s-text: 16px; --s-tight: 32px; --s-band: 56px; --s-visual: 48px; --s-visual-tight: 32px; }
+  .cs-year { font-size: 18px; }
+  .cs-h3 { font-size: 20px; }
+  .cs-insights { grid-template-columns: minmax(0, 1fr); }
+  .cs-quote { flex-direction: column; text-align: center; }
+  .cs-quote__marks { margin-top: 24px; }
+  .cs-quote blockquote { margin-top: 16px; flex: none; }
+  .cs-timeline, .cs-dots--4 { grid-template-columns: minmax(0, 1fr); }
+  .cs-timeline__dot::after { display: none; }
+  .cs-timeline__q { min-height: 0; max-width: none; }
+  .cs-band--hmw { padding: 72px 0; }
+  .cs-hmw li { gap: 20px; }
+  .cs-hmw p { font-size: 20px; }
+  .cs-objectives { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
+  .cs-objectives li { border-left: 0 !important; }
+  .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-stats > div { border-left: 0; padding-left: 0; }
+  .cs-fig--bleed { margin-left: 0; margin-right: 0; }
+  /* wide diagrams: keep them legible and let them pan sideways */
+  .cs-fig--pan { overflow-x: auto; margin-right: calc(-1 * var(--cs-pad)); padding-right: var(--cs-pad); scrollbar-width: thin; }
+  .cs-fig--pan img { width: 760px; max-width: none; }
+  .cs-fig--pan figcaption { position: sticky; left: 0; width: calc(100vw - 2 * var(--cs-pad)); }
+}
+
+/* ---------- Scroll-in animation (case.js): hidden until GSAP takes over ---------- */
+html.js-anim .cs-anim { opacity: 0; }
+html.js-anim .cs-title-anim { visibility: hidden; }
+.cs .line-mask { padding-bottom: 0.14em; }   /* keep descenders inside the mask; case.js compensates the extra height */
+
+/* ---------- Testing bands: exact Figma rhythm ----------
+   Band 1: 83 top · paragraph → note 49 · note → stats 49 · 87 bottom
+   Band 2: 97 top · task list → note 10 (the list is taller than the paragraph) · note → stats 51 · 89 bottom */
+.cs-test-band .cs-dots li + li { margin-top: 2px; }          /* 28–29px between tasks, as in Figma */
+.cs-test-band .cs-note { min-height: 47px; }                 /* note frame is 47px tall in Figma */
+.cs-test-band--1 { padding: 83px 0 87px; }
+.cs-test-band--1 .cs-note { margin-top: 49px; }
+.cs-test-band--1 .cs-stats { margin-top: 49px; }
+.cs-test-band--2 { padding: 97px 0 89px; }
+.cs-test-band--2 .cs-note { margin-top: 3px; }   /* 10px below the last task's baseline */
+.cs-test-band--2 .cs-stats { margin-top: 51px; }
+@media (max-width: 991px) {
+  .cs-test-band--1, .cs-test-band--2 { padding: var(--s-band) 0; }
+  .cs-test-band .cs-note { margin-top: var(--s-tight); }
+  .cs-test-band .cs-stats { margin-top: var(--s-tight); }
+}
+
+/* =========================================================
+   Desinova (Figma frame 2543:3378) — same spacing system, a few extra layouts
+   ========================================================= */
+.cs-intro + .cs-band { margin-top: var(--s-head); }
+.cs-band--soft { background: #f7f7f7; padding: 0; }
+.cs-fig--pages { max-width: 726px; margin: 0 auto; }
+
+.cs-text--goal { max-width: 500px; }
+.cs-text--wire { max-width: 506px; }
+
+/* Timelines: 6 milestones (no questions) and 3 research methods (questions bottom-aligned) */
+.cs-timeline--6 { --tl-gap: 26px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cs-timeline--6 .cs-timeline__dot { margin-top: 0; }
+.cs-timeline--3 { --tl-gap: 81px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-timeline--3 .cs-timeline__q { display: flex; align-items: flex-end; max-width: 300px; min-height: 48px; }
+
+/* Captions (Inter light italic, left-aligned under the image) */
+.cs-cap { font-family: "Inter", var(--f-sans); font-size: 14px; font-style: italic; font-weight: 300; line-height: 1.5; color: #6b6b6b; }
+.cs-fig figcaption.cs-cap { max-width: none; margin: 20px 0 0; text-align: left; }
+
+.cs-duo { display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 536fr); gap: 32px; align-items: start; }
+
+.cs-insights--2 { grid-template-columns: repeat(2, minmax(0, 368px)); justify-content: center; gap: 24px; }
+
+/* Key decisions: number + text, visuals below */
+.cs-decision > * + * { margin-top: var(--s-visual-tight); }
+.cs-decision > .cs-decision__head + * { margin-top: var(--s-visual); }
+.cs-decision__head { display: grid; grid-template-columns: 55px minmax(0, 494px); align-items: start; }
+.cs-decision__head .cs-text { max-width: none; padding-top: 11px; }
+.cs-decision__head .cs-num { justify-self: start; }
+.cs-indent { margin-left: 55px; }
+.cs-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 520px)); grid-template-rows: auto auto; gap: var(--s-sub) 28px; }
+.cs-ba figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.cs-ba figcaption { font-weight: 600; }
+.cs-ba b { font-weight: 800; }
+.cs-ba img { align-self: center; width: 100%; max-width: 445px; }
+.cs-fig--personas-d { max-width: 1073px; }
+.cs-fig--contact { max-width: 689px; margin-left: auto; margin-right: auto; }
+.cs-fig--journey { max-width: 1138px; }
+
+/* Brand before / after with a divider */
+.cs-dots--loose li + li { margin-top: 16px; }
+.cs-brand { display: grid; grid-template-columns: minmax(0, 558fr) 1px minmax(0, 593fr); }
+.cs-brand__side { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 43px 0 52px; }
+.cs-brand__side:first-child { padding-right: 20%; }
+.cs-brand__side .cs-cap { margin-top: 31px; text-align: center; }
+.cs-brand__line { background: #cfcfcf; }
+.cs-fig--mood { max-width: 1002px; margin-left: auto; margin-right: auto; }
+
+/* Final design video (Figma "video placeholder" 2546:5289) */
+.cs-video { aspect-ratio: 1152 / 524; border-radius: 16px; overflow: hidden; background: #e9e9e9; }
+.cs-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Results */
+.cs-h2--results { max-width: 772px; }
+.cs-results { display: flex; }
+.cs-results > div { box-sizing: content-box; flex: 0 1 211px; }
+.cs-results > div + div { margin-left: 52px; padding-left: 72px; border-left: 1px solid #d9d9d9; }
+.cs-results dt { font-size: 24px; font-weight: 600; line-height: 1.66; }
+.cs-results dd { margin-top: var(--s-text); }
+
+@media (max-width: 991px) and (min-width: 601px) {
+  .cs-timeline--3 { --tl-gap: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-timeline--3 li:nth-child(2) .cs-timeline__dot::after { display: block; }
+  .cs-timeline--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 56px; }
+  .cs-timeline--6 li:nth-child(2) .cs-timeline__dot::after { display: block; }
+  .cs-timeline--6 li:nth-child(3) .cs-timeline__dot::after { display: none; }
+}
+@media (max-width: 991px) {
+  .cs-results > div + div { margin-left: 32px; padding-left: 32px; }
+}
+@media (max-width: 600px) {
+  .cs-duo, .cs-insights--2, .cs-ba { grid-template-columns: minmax(0, 1fr); }
+  .cs-timeline--3 { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .cs-timeline--6 { --tl-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .cs-timeline--3 .cs-timeline__q { min-height: 0; max-width: none; }
+  .cs-ba { grid-template-rows: none; }
+  .cs-ba figure { grid-row: auto; grid-template-rows: none; gap: var(--s-sub); }
+  .cs-ba figure + figure { margin-top: 16px; }
+  .cs-indent { margin-left: 0; }
+  .cs-decision__head { grid-template-columns: 44px minmax(0, 1fr); }
+  .cs-decision__head .cs-text { padding-top: 8px; }
+  .cs-brand { grid-template-columns: minmax(0, 1fr); }
+  .cs-brand__line { display: none; }
+  .cs-brand__side, .cs-brand__side:first-child { padding: 0; }
+  .cs-brand__side + .cs-brand__side { margin-top: 48px; }
+  .cs-brand__side img { max-width: 70%; }
+  .cs-results { flex-direction: column; gap: 32px; }
+  .cs-results > div { flex: none; }
+  .cs-results > div + div { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+
+/* =========================================================
+   Mercado Libre (Figma frame 2546:5345) — wider column (1248px, x 144 → 1392)
+   ========================================================= */
+.cs--wide { --cs-max: 1248px; }
+.cs-muted { color: #bbb; }
+.cs-text > .cs-h3 + :is(ul, ol) { margin-top: var(--s-text); }
+
+/* Before / after band with the two screen recordings */
+.cs-band--compare { padding: 94px 0; }
+.cs-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 343px) minmax(0, 848px);
+  justify-content: space-between;
+  gap: 48px 56px;
+  align-items: start;
+}
+.cs-compare .cs-text { max-width: none; }
+.cs-xlist li { position: relative; padding-left: 25px; text-box: none; }
+.cs-xlist li::before {                  /* red cross, like Figma */
+  content: "";
+  position: absolute;
+  left: 0; top: 0.5em;
+  width: 12px; height: 12px;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 0.75px), #f00 calc(50% - 0.75px), #f00 calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), #f00 calc(50% - 0.75px), #f00 calc(50% + 0.75px), transparent calc(50% + 0.75px));
+}
+.cs-video--sm { aspect-ratio: 848 / 387; border-radius: 8px; }
+
+/* Text + figure side by side */
+.cs-side, .cs-friction {
+  display: grid;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: start;
+}
+.cs-side { grid-template-columns: minmax(0, 500px) minmax(0, 681px); }
+.cs-friction { grid-template-columns: minmax(0, 364px) minmax(0, 726px); }
+.cs-side > .cs-text + *, .cs-friction > .cs-text + * { margin-top: 0; }
+.cs-side .cs-text, .cs-friction .cs-text { max-width: none; }
+.cs-dots--spaced li + li { margin-top: 23px; }
+.cs-text--447 { max-width: 447px; }
+
+/* Research timeline with the AI tool used under some methods */
+.cs-timeline--5 li { display: flex; flex-direction: column; }
+/* Every item shares the same rows (question · dot · title · text · AI tool), so dots, titles and the
+   Gemini icons line up across columns like in Figma */
+.cs-timeline--ai { --tl-cols: 4; row-gap: 0; container-type: inline-size; }
+/* containment on the items would switch subgrid off, so the line is measured on the list instead */
+.cs-timeline--ai li { container-type: normal; }
+.cs-timeline--ai .cs-timeline__dot::after { width: calc((100cqw - (var(--tl-cols) - 1) * var(--tl-gap)) / var(--tl-cols) + var(--tl-gap)); }
+.cs-timeline--ai li { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+.cs-timeline--ai .cs-timeline__q { align-self: end; max-width: 190px; min-height: 0; }
+.cs-ai { padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-text); }
+.cs-ai p { max-width: 190px; }
+.cs-ai img, .cs-tools img { width: 40px; height: 40px; object-fit: contain; }
+
+.cs-photos img { border-radius: 8px; }
+.cs-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+
+.cs-insights--3 { grid-template-columns: repeat(3, minmax(0, 368px)); justify-content: space-between; gap: 32px 24px; }
+.cs-fig--persona { max-width: 848px; margin-left: auto; margin-right: auto; }
+
+/* How might we: three questions */
+.cs-hmw--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 60px; }
+.cs-hmw--3 li { gap: 23px; }
+.cs-hmw--3 p { max-width: 381px; font-size: 20px; }
+.cs-band--hmw3 .cs-h3 { font-size: 20px; }
+.cs-band--hmw3 .cs-objectives { margin: 24px 0 0; }
+
+/* How I worked: 5 steps with the tools under each one */
+.cs-timeline--5 { --tl-gap: 32px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cs-timeline--5 .cs-timeline__dot { margin-top: 0; }
+.cs-tools { display: flex; gap: 9px; margin-top: auto; padding-top: 16px; }
+
+/* Iteration process: numbered steps in two columns */
+.cs-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 530px)); gap: var(--s-head) 38px; }
+.cs-steps li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: start; }
+.cs-steps .cs-num { font-size: 36px; font-weight: 800; justify-self: start; }
+.cs-steps h4 { font-size: 20px; font-weight: 700; line-height: 1.45; }
+.cs-steps h4 + p { margin-top: 14px; }
+
+/* Final prototype video + testing band */
+.cs-band--demo { padding: 89px 0 79px; }
+.cs-band--demo .cs-btn { margin-top: 39px; }
+.cs-band--ml-test {
+  background: linear-gradient(105deg, rgba(254, 255, 87, 0.38), rgba(255, 170, 0, 0.38)), #f4f4f4;
+  padding: 109px 0 80px;
+}
+.cs-test--ml { grid-template-columns: minmax(0, 470px) minmax(0, 579px); column-gap: 27px; }
+.cs-cap--sm { max-width: 458px; margin-top: 22px; font-size: 12px; }
+.cs-results--test { margin-top: 34px; }
+.cs-results--test > div { flex: 0 1 202px; }
+.cs-results--test > div + div { margin-left: 26px; padding-left: 26px; border-color: #cbc9c9; }
+.cs-results--test dt { font-weight: 700; }
+.cs-results--test dd { margin-top: 16px; }
+
+.cs-dots--wide { grid-template-columns: repeat(3, minmax(0, 336px)); gap: 40px 56px; }
+
+@media (max-width: 1100px) {
+  .cs-insights--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-hmw--3 { grid-template-columns: minmax(0, 1fr); }
+  .cs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 991px) and (min-width: 601px) {
+  .cs-timeline--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 56px; }
+  .cs-timeline--ai { --tl-cols: 2; }
+  .cs-timeline--ai li:nth-child(n+3) { margin-top: 56px; }
+  .cs-timeline--ai li:nth-child(2) .cs-timeline__dot::after { display: none; }
+  .cs-timeline--5 li:nth-child(2) .cs-timeline__dot::after { display: block; }
+  .cs-timeline--5 li:nth-child(3) .cs-timeline__dot::after { display: none; }
+}
+@media (max-width: 991px) {
+  .cs-compare, .cs-side, .cs-friction, .cs-test--ml, .cs-steps { grid-template-columns: minmax(0, 1fr); }
+  .cs-side > .cs-text + *, .cs-friction > .cs-text + * { margin-top: var(--s-visual-tight); }
+  .cs-compare > .cs-video + .cs-text { margin-top: 24px; }
+  .cs-band--compare { padding: var(--s-band) 0; }
+  .cs-band--ml-test { padding: var(--s-band) 0; }
+  .cs-dots--wide { grid-template-columns: minmax(0, 1fr); }
+  .cs-results--test { flex-wrap: wrap; row-gap: 32px; }
+  .cs-results--test > div { flex: 0 1 45%; }
+  .cs-results--test > div + div { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+@media (max-width: 600px) {
+  .cs-insights--3, .cs-photos { grid-template-columns: minmax(0, 1fr); }
+  .cs-timeline--5 { --tl-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .cs-timeline--5 li:nth-child(2n) .cs-timeline__dot::after { display: none; }
+  .cs-ai p, .cs-timeline--ai .cs-timeline__q { max-width: none; }
+  .cs-timeline--ai li { grid-row: auto; grid-template-rows: none; }
+  .cs-timeline--ai li + li { margin-top: 40px; }
+  .cs-steps li { grid-template-columns: 40px minmax(0, 1fr); }
+  .cs-results--test { flex-direction: column; }
+}
+
+/* Language toggle over the banner: same frosted pill as the nav, padding subtracted so the text lines up */
+.page-case .lang-toggle {
+  top: calc(76px - 10px);
+  right: calc(clamp(20px, 4.43vw, 68px) - 14px);
+  padding: 10px 14px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(9.4px);
+  backdrop-filter: blur(9.4px);
+  text-box: none;
+  line-height: 1;
+}
+@media (max-width: 600px) { .page-case .lang-toggle { top: 66px; } }
+@media (max-width: 600px) { html[lang="es"].page-case .nav { gap: 13px; } }
+@media (max-width: 380px) { html[lang="es"].page-case .nav { gap: 10px; font-size: 15px; } }

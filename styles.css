@@ -1,0 +1,818 @@
+/* =========================================================
+   Oscar Noguera — Portfolio · Home
+   Built from Figma "Portfolio-2025" › Home (node 2543:2015)
+   Design width: 1536px
+   ========================================================= */
+
+:root {
+  --c-text: #000;
+  --c-muted: #868686;
+  --c-meta: #727272;
+  --c-line: #d6d6d6;
+  --c-dot: #c4c4c4;
+  --c-bar: #ddd;
+  --c-btn: #202020;
+  --c-yellow: #feff57;
+
+  --f-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand: "Mynerve", "Comic Sans MS", cursive;
+
+  --page-max: 1536px;
+  --gutter: clamp(20px, 8vw, 123px);   /* 123px at 1536 */
+  --h1: clamp(34px, 3.85vw, 59px);     /* 59px at 1536 */
+
+  --radius-card: 24px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;   /* reserve the scrollbar's space so nothing jumps when the preloader unlocks scrolling */
+}
+/* No CSS smooth scrolling: it breaks GSAP ScrollTrigger's measurements when a page opens
+   already scrolled (e.g. index.html#nequi). In-page links scroll smoothly via main.js instead. */
+
+/* Custom cursor (Figma node 2543:2133). Hotspot = arrow tip.
+   1) CSS fallback: the SVG inlined as a data URI (works on file:// too).
+   2) main.js swaps it for a real element that follows the mouse (ready for GSAP). */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg%20width%3D%2221%22%20height%3D%2223%22%20viewBox%3D%220%200%2021%2023%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M14.5389%2021.3731L17.3869%2019.2558L12.4913%2013.3131C12.0979%2012.8355%2012.2282%2012.1188%2012.7647%2011.8103L16.368%209.73843C17.0628%209.33889%2017.0288%208.32517%2016.3087%207.97314L1.85012%200.904503C1.10017%200.537863%200.257658%201.1972%200.433294%202.01329L3.84997%2017.8887C4.02922%2018.7216%205.10125%2018.9632%205.62044%2018.2878L7.75972%2015.5045C8.17667%2014.9621%209.00302%2014.9891%209.38359%2015.5577L13.1112%2021.1268C13.4292%2021.6019%2014.0801%2021.7142%2014.5389%2021.3731Z%22%20fill%3D%22%23FAFA2C%22/%3E%3Cpath%20d%3D%22M20%2018.8L16.5389%2021.3731C16.0801%2021.7142%2015.4292%2021.6019%2015.1112%2021.1268L11.4022%2015.5854C11.0163%2015.009%2010.1752%2014.9909%209.76486%2015.5501L7.27607%2018.9422C6.75856%2019.6476%205.64878%2019.3953%205.48704%2018.5356L2.36846%201.95859C2.21635%201.15003%203.0513%200.513967%203.79043%200.875324L18.1475%207.89434C18.8979%208.26118%2018.8945%209.33181%2018.1418%209.69388L14.5024%2011.4446C13.916%2011.7267%2013.7509%2012.4848%2014.167%2012.9851L20%2020%22%20stroke-linecap%3D%22round%22%20stroke%3D%22black%22/%3E%3C/svg%3E") 2 1, auto;
+}
+a, button, [role="button"], label, summary, select {
+  cursor: url("data:image/svg+xml,%3Csvg%20width%3D%2233%22%20height%3D%2233%22%20viewBox%3D%220%200%2030%2030%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M7.0124%2019.3552C6.71247%2017.757%209.67827%2017.6846%2012.0794%2018.0041C10.9715%2016.2606%209.39961%2013.7861%208.55245%2012.4528C7.18535%2010.3012%204.91272%207.65667%206.6008%206.5841C7.78215%205.83351%2010.357%208.64603%2012.4483%2011.7476C11.9007%2010.4852%2011.9754%209.68552%2012.9265%209.08122C13.5324%208.69624%2014.2889%209.24903%2015.0185%2010.1569C14.5717%209.03254%2014.6853%208.28634%2015.4586%207.47237C16.2783%206.60958%2017.718%208.21133%2018.8398%209.89077C17.6269%207.66919%2017.9221%207.09189%2018.949%206.43943C20.8364%205.24028%2025.8857%2012.6951%2026.1888%2017.834C26.492%2022.9728%2020.0549%2025.878%2015.9448%2023.1579C12.5832%2020.9332%207.50906%2022.0016%207.0124%2019.3552Z%22%20fill%3D%22%23FAFA2C%22/%3E%3Cpath%20d%3D%22M13.1087%2018.4007C10.9489%2017.7984%205.61507%2017.2381%206.0124%2019.3552C6.50906%2022.0016%2011.5832%2020.9332%2014.9448%2023.1579C19.0549%2025.878%2025.492%2022.9728%2025.1888%2017.834C24.8857%2012.6951%2019.8364%205.24028%2017.949%206.43943C16.683%207.24384%2016.5291%207.93401%2018.9424%2011.7322C17.9211%209.81406%2015.5946%206.27671%2014.4586%207.47237C13.0387%208.96696%2013.8431%2010.233%2016.2564%2014.0312C15.3758%2012.0237%2013.277%208.22317%2011.9265%209.08122C10.2384%2010.1538%2011.311%2011.8419%2013.7243%2015.6401C11.8224%2011.7144%207.28888%205.51154%205.6008%206.5841C3.91272%207.65667%206.18535%2010.3012%207.55245%2012.4528C8.62498%2014.1408%2010.8591%2017.6579%2011.8427%2019.2051%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22black%22/%3E%3C/svg%3E") 6 7, pointer;   /* hand from Figma node 2650:202 at 110%, hotspot = fingertip */
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.66;
+  letter-spacing: 0.5px;
+  color: var(--c-text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+/* Figma trims text boxes to cap-height / baseline. Matches in Chrome/Safari. */
+.trim,
+.nav a, .hero__title, .case__title, .case__desc, .case__role,
+.case__stats dt, .case__stats dd, .case__time {
+  text-box: trim-both cap alphabetic;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 10;
+  padding: 8px 14px; background: #000; color: #fff;
+  font-size: 12px; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+
+/* ---------- Preloader: the sketched face spins clockwise and pulses 100% → 90% → 100% ---------- */
+html.is-loading { overflow: hidden; }
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;                       /* below the custom cursor */
+  display: grid;
+  place-items: center;
+  background: #fff;
+  transition: opacity .45s ease, visibility .45s ease;
+  animation: preloader-failsafe 0s 8s forwards;   /* never block the page if JS fails */
+}
+.preloader.is-done { opacity: 0; visibility: hidden; }
+.preloader__pulse { animation: preloader-pulse 1.2s ease-in-out infinite; }
+.preloader__face {
+  width: 120px;
+  animation: preloader-spin 0.9s linear infinite;
+}
+@keyframes preloader-spin { to { transform: rotate(360deg); } }
+@keyframes preloader-pulse { 50% { transform: scale(0.9); } }
+@keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .preloader__pulse, .preloader__face { animation: none; }
+}
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+.nav {
+  position: absolute;
+  top: 35px;
+  right: clamp(20px, 4.43vw, 68px);   /* 68px at 1536 */
+  display: flex;
+  gap: 32px;
+  font-family: var(--f-hand);
+  font-size: 16px;            /* same as "And sketch-book freak" */
+  line-height: 1.66;
+  z-index: 5;
+}
+.nav a {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+.nav a:hover,
+.nav a:focus-visible { transform: translateY(-3px); }
+.nav a { white-space: nowrap; }
+@media (max-width: 600px) { html[lang="es"] .nav { gap: 13px; } }
+@media (max-width: 380px) { html[lang="es"] .nav { gap: 10px; font-size: 15px; } }
+
+/* Language toggle (Figma 2721:1850): "EN / ES" in Mynerve 16, right-aligned under the nav; the active
+   language is black, the other grey. It sits in the header and scrolls away with the page. */
+.lang-toggle {
+  position: absolute;
+  top: 76px;                          /* 41px under the nav text, like Figma */
+  right: clamp(20px, 4.43vw, 68px);
+  z-index: 5;
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: 16px;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+.lang-toggle a { color: var(--c-muted); text-decoration: none; display: inline-block; transition: color .2s ease, transform .2s ease; }
+.lang-toggle a[aria-current] { color: var(--c-text); }
+.lang-toggle a:hover, .lang-toggle a:focus-visible { color: var(--c-text); transform: translateY(-2px); }
+@media (max-width: 600px) { .lang-toggle { top: 62px; } }
+
+/* Home: the nav stays fixed, slides up out of the window while scrolling down and back in when scrolling up
+   (main.js). Away from the top it gets the same frosted pill as the case pages, so it reads over the cards;
+   its padding is subtracted from top/right so the links never move. */
+html:not(.page-case) .nav {
+  --pad-y: 0px;
+  --pad-x: 0px;
+  position: fixed;
+  z-index: 60;
+  top: calc(35px - var(--pad-y));
+  right: calc(max(0px, (100vw - var(--page-max)) / 2) + clamp(20px, 4.43vw, 68px) - var(--pad-x));
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 100px;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+html:not(.page-case) .nav.is-floating {
+  --pad-y: 15.5px;
+  --pad-x: 24px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(9.4px);
+  backdrop-filter: blur(9.4px);
+}
+html:not(.page-case) .nav.is-hidden { transform: translateY(calc(-100% - 40px)); }
+@media (max-width: 991px) { html:not(.page-case) .nav.is-floating { --pad-y: 10px; --pad-x: 16px; } }
+@media (max-width: 600px) { html:not(.page-case) .nav { top: calc(24px - var(--pad-y)); } }
+@media (prefers-reduced-motion: reduce) { html:not(.page-case) .nav { transition: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 88px var(--gutter) 0;
+}
+
+.hero__portrait {
+  width: 164px;
+  margin-left: -12px;          /* portrait sits 12px left of the text column */
+}
+
+.hero__text { margin-top: 37px; }
+
+.hero__hello {
+  font-family: var(--f-hand);
+  font-size: 24px;
+  line-height: normal;
+}
+.hero__name {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.hero__name::after {           /* yellow marker underline */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -8px;
+  right: -9px;
+  bottom: -4px;
+  height: 12px;
+  background: url("assets/svg/underline.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+
+.hero__title {
+  margin-top: 46px;
+  max-width: 14.75em;           /* 869px at 59px */
+  font-size: var(--h1);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.hero__role { position: relative; display: block; width: fit-content; }
+.hero__role-mask { display: block; }
+
+/* Line masks for the on-load reveal (extra bottom room so descenders aren't clipped) */
+.hero__role-mask,
+.hero__tagline .line-mask {   /* SplitText line masks (class set by SplitText) */
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero__role-text,
+.hero__tagline .line { display: block; }
+
+html.js-reveal .hero__title,
+html.js-reveal .hero__portrait,
+html.js-reveal .hero__hello { visibility: hidden; }
+.hero__tagline { display: block; color: var(--c-muted); }
+.hero__dot { color: var(--c-text); }
+
+/* Hover on "Designer" draws the annotation in (see main.js) */
+.hero__designer { position: relative; }
+
+/* "And sketch-book freak" annotation, anchored to the end of "Product Designer" */
+.hero__note {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.hero__arrow {
+  position: absolute;
+  left: calc(var(--h1) * 0.34);
+  top: calc(var(--h1) * -0.4);
+  width: calc(var(--h1) * 1.56);
+  height: auto;
+  max-width: none;
+  overflow: visible;
+}
+.hero__spark {
+  position: absolute;
+  left: calc(var(--h1) * 1.07);
+  top: calc(var(--h1) * -1.82);
+  width: calc(var(--h1) * 0.98);
+  height: auto;
+  max-width: none;
+  overflow: visible;
+}
+.hero__note-text {
+  position: absolute;
+  transform-origin: 50% 100%;
+  left: calc(var(--h1) * 0.66);
+  top: calc(var(--h1) * -1.32);
+  width: 102px;
+  font-family: var(--f-hand);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  color: var(--c-text);
+}
+
+
+/* ---------- Case progress bars ---------- */
+.case-progress {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 157px auto 49px;
+}
+.case-progress__bar {
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 100px;
+  background: var(--c-bar);
+  transition: background-color .3s ease;
+}
+.case-progress__bar.is-active { background: #000; }
+.case-progress__bar:focus-visible { outline-offset: 6px; }
+
+/* With JS: the bars are fixed above the centred project and hidden until Nequi enters */
+html.js-progress .case-progress {
+  position: fixed;
+  left: 50%;
+  top: max(20px, calc(50vh - 330px));   /* ~53px above a centred 545px card, as in Figma */
+  z-index: 4;
+  margin: 0;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+}
+html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took in the flow */
+
+/* ---------- Scroll snap: hero → Nequi → Desinova → Mercado Libre ---------- */
+@media (min-width: 992px) and (min-height: 640px) {
+  html:not(.page-case):not(.page-sketch) { scroll-snap-type: y mandatory; }
+  .hero { scroll-snap-align: start; }
+  .case { scroll-snap-align: center; scroll-snap-stop: always; }
+  .about { scroll-snap-align: start; }
+  .site-footer { scroll-snap-align: end; }
+}
+
+/* ---------- Work / case cards ---------- */
+.work {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 132px;
+}
+
+.case {
+  position: relative;
+  width: 66.28%;                /* 855 / 1290 */
+  min-height: 545px;
+  margin-left: 23.49%;          /* 303 / 1290 → card starts at x=426 */
+  padding: 60px 47px 58px 23.1%;    /* % of .work width → text column starts 298px into the card */
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.case__visual {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Box = union of the layers; layers are placed in % so the art scales as one piece */
+.case__visual--nequi    { left: -26.44%; top: 35px; width: 53.68%; aspect-ratio: 459 / 472; }
+.case__visual--desinova { left: -26.55%; top: 48px; width: 57.35%; aspect-ratio: 490.3 / 448; }
+.case__visual--ml       { left: -34.62%; top: 22px; width: 66.46%; aspect-ratio: 568.2 / 522.5; }
+
+.case__layer {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  will-change: transform;
+}
+
+.case__time {
+  position: absolute;
+  top: 21px;
+  right: 23px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.66;
+  color: var(--c-meta);
+}
+.case__time svg { flex: none; }
+
+.case__body {
+  display: flex;
+  flex-direction: column;
+  gap: 49px;
+  max-width: 510px;
+}
+
+.case__intro { display: flex; flex-direction: column; gap: 24px; }
+.case__title { font-size: 36px; font-weight: 700; line-height: 1.1; }
+.case__desc  { font-size: 16px; line-height: 1.66; }
+
+.case__meta { display: flex; flex-direction: column; gap: 16px; }
+.case__role { font-size: 16px; font-weight: 600; line-height: 1.5; }
+
+/* Tags separated by dots; the dot before the first item of each row is clipped */
+.case__tags {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 33px;             /* 14 gap + 5 dot + 14 gap */
+  row-gap: 3px;
+  max-width: 477px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.66;
+}
+.case__tags li {
+  position: relative;
+  white-space: nowrap;
+}
+.case__tags li::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--c-dot);
+}
+
+.case__divider {
+  width: 100%;
+  max-width: 508px;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+/* Three equal columns with the same gap, so every card's stats line up the same way */
+.case__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 129px)); column-gap: 20px; }
+.case__stats > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.case__stats dt { font-size: 28px; font-weight: 600; line-height: 1.66; white-space: nowrap; }
+.case__stats dd { font-size: 12px; line-height: 1.5; }
+
+/* Whole card is clickable; the arrow button is the visible affordance */
+.case__link svg {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 4;                   /* above the card-wide click area so it gets its own hover */
+  transition: transform .25s ease;
+}
+.case__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--radius-card);
+}
+.case__link:focus-visible { outline: none; }
+.case__link:focus-visible::after { outline: 2px solid #000; outline-offset: 4px; }
+
+/* Button hover: grows a little and the arrow turns to point right */
+.case__arrow {
+  transform-origin: 20.5px 20.5px;   /* centre of the 41px button */
+  transition: transform .25s ease;
+}
+.case__link svg:hover { transform: scale(1.1); }
+.case__link svg:hover .case__arrow { transform: rotate(45deg); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Laptop: tighten the card's text column */
+@media (max-width: 1279px) {
+  .case { padding-right: 32px; padding-bottom: 76px; }
+  .case__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+}
+
+/* Tablet: card stacks, visual on top */
+@media (max-width: 991px) {
+
+  .case-progress { margin-top: 96px; }
+  html.js-progress .case-progress { top: auto; bottom: 24px; }
+  html.js-progress .work { margin-top: 149px; }
+  .work { gap: 64px; }
+
+  .case {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    padding: 32px 32px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .case__visual,
+  .case__visual--nequi,
+  .case__visual--desinova,
+  .case__visual--ml {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(100%, 440px);
+    margin: 8px auto 0;
+  }
+  .case__body { max-width: none; gap: 40px; }
+  .case__divider { max-width: none; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .nav { top: 24px; gap: 20px; }
+
+  .hero { padding-top: 72px; }
+  .hero__portrait { width: 120px; margin-left: -8px; }
+  .hero__text { margin-top: 28px; }
+  .hero__hello { font-size: 20px; }
+  .hero__title { margin-top: 32px; }
+  .hero__note { display: none; }   /* annotation needs width to breathe */
+
+  .case-progress { margin: 72px auto 40px; gap: 16px; }
+  .case-progress__bar { width: 40px; }
+  html.js-progress .work { margin-top: 116px; }
+
+  .work { gap: 48px; padding-bottom: 96px; }
+  .case { padding: 48px 20px 80px; gap: 28px; border-radius: 20px; }
+  .case__time { top: 18px; right: 18px; }
+  .case__title { font-size: 28px; }
+  .case__body { gap: 32px; }
+  .case__stats { column-gap: 16px; }
+  .case__stats dt { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  /* columns get too narrow on small phones: one stat per row, number on the left */
+  .case__stats { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .case__stats > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+}
+
+/* ---------- About me (Figma node 2703:5) ---------- */
+.about {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 50px var(--gutter) 0;       /* section (and its snap point) starts 50px above the first photo; the footer adds the space below */
+  display: grid;
+  grid-template-columns: minmax(0, 569px) minmax(0, 524px);
+  column-gap: clamp(40px, 10vw, 153px);
+  align-items: start;
+  overflow: clip;                  /* photos sliding in from below never make the page taller */
+}
+/* Figma measures trimmed text boxes; the title isn't trimmed (SplitText masks), so its ~15.5px top / ~12.9px
+   bottom half-leading is taken off the spacing around it instead */
+.about__text { padding-top: 84.5px; }       /* title cap-height starts 100px below the top of the first photo */
+.about__title { max-width: 557px; font-size: clamp(36px, 3.84vw, 59px); font-weight: 500; line-height: 1.2; white-space: nowrap; }   /* 2 lines, break set in the HTML */
+.about__muted { color: #868686; }
+/* SplitText's line masks clip at the line box, which cut the tail of the "g" in "guy": give each mask room
+   below for descenders, and take it back with a negative margin so the layout doesn't move */
+.about__title .line-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.about__bio { margin-top: 45px; }
+.about__bio p { font-size: 16px; line-height: 1.66; text-box: trim-both cap alphabetic; }
+.about__bio p + p { margin-top: 41.6px; }   /* one empty line, like Figma (between trimmed boxes) */
+.about__favs { margin-top: 77px; max-width: 353px; }
+.about__favs li { padding: 24px 0; border-top: 1px solid #000; font-size: 16px; line-height: 1.66; text-box: trim-both cap alphabetic; }
+.about__favs li:first-child { padding-top: 0; border-top: 0; }
+@media (min-width: 768px) { .about__favs li { white-space: nowrap; } }   /* one line each, like Figma */
+.about__favs b { font-weight: 700; }
+.about__favs a { text-underline-offset: 3px; display: inline-block; transition: transform .2s ease; }
+.about__favs a:hover, .about__favs a:focus-visible { transform: translateY(-2px); }
+
+/* Photos placed as in Figma, in % of the 524 × 1012 group so they scale together */
+.about__photos { position: relative; aspect-ratio: 524 / 1012; }
+.about__photo { position: absolute; height: auto; display: block; }
+.about__photo--1 { left: 2.00%;  top: 1.43%;  width: 72.14%; rotate: -4.5deg; }
+.about__photo--2 { left: 48.85%; top: 22.73%; width: 47.90%; rotate: 6.4deg; }
+.about__photo--3 { left: 0;      top: 43.08%; width: 49.43%; }
+.about__photo--4 { left: 38.74%; top: 56.23%; width: 47.33%; }
+.about__photo--5 { left: 2.67%;  top: 75.93%; width: 57.06%; rotate: 7.9deg; }
+
+@media (max-width: 991px) {
+  .about { padding: 50px var(--gutter) 0; }
+}
+@media (max-width: 767px) {
+  .about { grid-template-columns: minmax(0, 1fr); row-gap: 64px; padding: 96px var(--gutter) 0; }
+  .about__text { padding-top: 0; }
+  .about__photos { width: min(100%, 420px); margin: 0 auto; }
+  .about__title { font-size: clamp(26px, 8.3vw, 36px); }   /* keeps "Beyond design, I’m" on one line */
+  .about__bio { margin-top: 30px; }
+  .about__favs { margin-top: 56px; }
+}
+
+/* ---------- Footer (Figma: bottom of the Nequi case, nodes 2709:1736–1759) — on every page ---------- */
+.site-footer {
+  width: min(1248px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 150px 0 61px;              /* 150px after the last content, 61px under the portrait */
+}
+.footer-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font: 400 24px/31px var(--f-hand);
+}
+.footer-nav a { text-decoration: none; display: inline-block; transition: transform .2s ease; }
+.footer-nav a:hover, .footer-nav a:focus-visible { transform: translateY(-3px); }
+.footer-nav__back { justify-self: start; }
+.footer-nav__top { justify-self: center; }
+.footer-nav__next { justify-self: end; }
+.site-footer__rule { margin: 56px 0 0; border: 0; border-top: 1px solid #cbc9c9; }
+.site-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; }
+.site-footer__contact { margin-top: 83px; }
+.site-footer__name { position: relative; display: inline-block; padding-left: 9px; font: 400 24px/31px var(--f-hand); }
+.site-footer__name img { position: absolute; left: 0; top: 12px; width: 175px; height: auto; z-index: -1; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 19px; }
+.site-footer__links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 16px/26px var(--f-sans);
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+.site-footer__links a:hover, .site-footer__links a:focus-visible { transform: translateY(-2px); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer__ic { width: 24px; display: flex; justify-content: center; flex: none; }
+.site-footer__face { width: 116px; height: auto; margin: 49px -10px 0 24px; flex: none; }   /* sits 10px past the right edge, like Figma */
+.site-footer__name { isolation: isolate; }
+
+@media (max-width: 600px) {
+  .site-footer { padding: 96px 0 40px; }
+  .footer-nav { font-size: 20px; }
+  .site-footer__rule { margin-top: 40px; }
+  .site-footer__bottom { flex-direction: column-reverse; }   /* portrait above the name, so the email fits on one line */
+  .site-footer__face { width: 84px; margin: 40px 0 0; }
+  .site-footer__contact { margin-top: 24px; }
+  .site-footer__links { flex-direction: column; }
+}
+
+/* ---------- Sketchbook page (Figma node 2717:1785): title + bento grid ---------- */
+html.page-sketch { scroll-snap-type: none; }
+.sk { max-width: var(--page-max); margin: 0 auto; padding: 155px var(--gutter) 0; }
+.sk__title { font-size: clamp(32px, 3.84vw, 59px); font-weight: 500; line-height: 1.2; }
+.sk-grid {
+  --gap: 28px;
+  margin-top: 100px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: calc((min(100vw, var(--page-max)) - 2 * var(--gutter) - 3 * var(--gap)) / 4);   /* square cells */
+  gap: var(--gap);
+  grid-template-areas:
+    "a a b c"
+    "a a d d"
+    "e f h h"
+    "e g h h"
+    "i i j k"
+    "i i l k"
+    "m m n o"
+    "p q r r";
+}
+.sk-tile { grid-area: var(--area); position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: #eee; }
+.sk-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity 1.2s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.sk-tile--rotate .sk-img { opacity: 0; }
+.sk-tile--rotate .sk-img.is-active { opacity: 1; }
+.sk-tile:hover .sk-img { transform: scale(1.04); }
+
+/* Tablet and phones: two columns, tiles keep their shapes and pack themselves */
+@media (max-width: 991px) {
+  .sk { padding-top: 120px; }
+  .sk-grid {
+    --gap: 16px;
+    margin-top: 64px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+    grid-auto-rows: calc((100vw - 2 * var(--gutter) - var(--gap)) / 2);
+    grid-auto-flow: dense;
+  }
+  .sk-tile { grid-area: auto; }
+  .sk-tile--big { grid-column: span 2; grid-row: span 2; }
+  .sk-tile--wide { grid-column: span 2; }
+  .sk-tile--tall { grid-row: span 2; }
+}
+@media (max-width: 600px) {
+  .sk { padding-top: 96px; }
+  .sk-grid { --gap: 10px; margin-top: 48px; }
+  .sk-tile { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .sk-img { transition: none; } }
+
+/* ---------- Page transitions ----------
+   Pages push each other sideways: the new one slides in from the right while the old one slides out to the
+   left; going Home / back in history does the opposite. The navbar and cursor stay put on top. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.nav { view-transition-name: site-nav; }
+.cursor { view-transition-name: site-cursor; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: 0.65s cubic-bezier(.75, 0, .2, 1) both; mix-blend-mode: normal; }
+::view-transition-old(root) { animation-name: vt-out-left; }
+::view-transition-new(root) { animation-name: vt-in-right; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-right; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-left; }
+::view-transition-group(site-nav), ::view-transition-group(site-cursor) { animation-duration: 0.65s; }
+@keyframes vt-out-left  { to   { transform: translateX(-100%); } }
+@keyframes vt-in-right  { from { transform: translateX(100%); } }
+@keyframes vt-out-right { to   { transform: translateX(100%); } }
+@keyframes vt-in-left   { from { transform: translateX(-100%); } }
+
+/* Fallback (browsers without cross-page transitions): slide + fade out on click, in on load */
+@media (prefers-reduced-motion: no-preference) {
+  html.no-vt body { animation: page-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+  html.no-vt.is-leaving body { animation: page-out .3s cubic-bezier(.7, 0, .8, .4) both; }
+}
+@keyframes page-in  { from { opacity: 0; transform: translateX(60px); } }
+@keyframes page-out { to   { opacity: 0; transform: translateX(-60px); } }
+
+/* Coming from another page of the site: no preloader */
+html.no-preloader .preloader { display: none; }
+
+/* JS cursor: the Figma elements follow the mouse.
+   Arrow (node 2543:2133) by default, hand (node 2650:202) over anything clickable. */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.cursor.is-visible { opacity: 1; }
+.cursor img {
+  position: absolute;
+  max-width: none;
+}
+.cursor__arrow   { left: -2px; top: -1px; width: 21px; }    /* hotspot = arrow tip */
+.cursor__pointer { left: -6px; top: -7px; width: 33px; display: none; }   /* 110% of Figma size; hotspot = fingertip */
+.cursor.is-pointer .cursor__arrow   { display: none; }
+.cursor.is-pointer .cursor__pointer { display: block; }
+
+html.has-custom-cursor,
+html.has-custom-cursor * { cursor: none !important; }
+
+/* ---------- Let's talk (Figma node 2704:1677) ----------
+   Full-screen white layer: everything else disappears, only the portrait and its speech bubble remain.
+   Built by main.js on every page; the nav's "Let's talk" opens it. */
+.talk {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;                       /* above nav, progress bars and the preloader's page; below the cursor */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fff;
+  overflow: auto;
+}
+.talk[hidden] { display: none; }
+.talk__close {
+  position: absolute;
+  top: 27px;
+  right: clamp(16px, 2.67vw, 41px);    /* "Close ×" ends 41px from the edge at 1536 */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 16px/1.66 var(--f-sans);
+  color: #000;
+}
+.talk__close svg { transition: transform .25s ease; }
+.talk__close:hover svg,
+.talk__close:focus-visible svg { transform: rotate(90deg); }
+
+/* Positions straight from the Figma group (532 × 204) */
+.talk__card { position: relative; width: 532px; height: 204px; flex: none; transform: translate(25px, 18px); }
+.talk__face { position: absolute; left: 0; top: 0; width: 164px; height: 204px; }
+.talk__tail { position: absolute; left: 139px; top: 108px; }
+.talk__bubble { position: absolute; left: 199px; top: 0; width: 333px; height: 110px; }
+.talk__bubble-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.talk__links { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.talk__links a {
+  position: absolute;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 16px/26px var(--f-sans);
+  color: #000;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+.talk__links li:first-child a { top: 22px; }
+.talk__links li:last-child a { top: 61px; }
+.talk__links a:hover,
+.talk__links a:focus-visible { transform: translateY(-3px); }
+.talk__links a:hover span,
+.talk__links a:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
+.talk__ic { width: 24px; display: flex; justify-content: center; flex: none; }
+
+@media (max-width: 600px) {
+  .talk__card { width: 333px; height: auto; transform: none; display: flex; flex-direction: column; align-items: center; }
+  .talk__face { position: static; width: 132px; height: auto; }
+  .talk__tail { display: none; }
+  .talk__bubble { position: relative; left: auto; margin-top: 28px; }
+}
+@media (max-width: 380px) {
+  .talk__card, .talk__bubble { width: 300px; }
+  .talk__links a { left: 22px; font-size: 14.5px; }
+}
+html[lang="es"] .hero__note-text { white-space: nowrap; }   /* "Y fanático / del sketchbook": keep the two set lines */
+html[lang="es"] .about__title { max-width: none; width: max-content; }   /* the Spanish lines are a bit longer: never clip them inside the line masks */

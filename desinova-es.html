@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es" class="page-case">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desinova: una marca y un sitio web hechos para ganar confianza — Oscar Noguera</title>
+  <meta name="description" content="Renovación de marca, landing page en Webflow y sitio de 20 páginas para Desinova, un venture y design studio en Oslo que conecta fundadores con talento e inversionistas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,300&family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="case.css?v=46">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 4000); // failsafe
+    }
+  </script>
+  <script>
+    // Page transitions: pages slide in and out (cross-document View Transitions; CSS in styles.css).
+    // Going to the Home or back in history slides the other way. Browsers without support get a simple fallback (main.js).
+    (function () {
+      var root = document.documentElement;
+      if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try {   // arriving from another page of the portfolio: no preloader on the Home
+        if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var back = false, nav = window.navigation, act = nav && nav.activation;
+        if (act && act.entry) {
+          if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
+          else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        e.viewTransition.types.add(back ? 'back' : 'forward');
+      });
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">Ir al contenido</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a href="index-es.html#work">Proyectos</a>
+      <a href="index-es.html#about">Sobre mí</a>
+      <a href="sketchbook-es.html">Sketchbook</a>
+      <a href="index-es.html#contact">Hablemos</a>
+    </nav>
+  </header>
+
+  <div class="cs-progress-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cs-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="cs-progress__fill"></span>
+  </div>
+
+  <main id="content" class="cs">
+    <!-- Banner -->
+    <div class="cs-banner">
+      <img src="assets/desinova/hero.webp" width="1536" height="294" alt="La landing page de Desinova Studios en un portátil sobre un degradado rojo y naranja">
+    </div>
+
+    <!-- Intro -->
+    <section class="cs-wrap cs-intro">
+      <p class="cs-year">2022</p>
+      <h1 class="cs-h1">Desinova: una marca y un sitio web hechos para ganar confianza</h1>
+      <p class="cs-lead cs-lead--wide">Desinova es un venture y design studio en Oslo que conecta fundadores con talento e inversionistas. Como la fundadora estaba presentando un modelo de negocio nuevo en eventos de la industria, la empresa necesitaba verse creíble desde el primer día. Renové la identidad visual de la marca, construí una landing page en Webflow para esas presentaciones y después diseñé el sitio web completo de 20 páginas.</p>
+
+      <div class="cs-overview">
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-challenge.svg" width="32" height="37" alt="">
+          <h2>El reto</h2>
+          <p>Desinova era un tipo de empresa nuevo, así que no había una referencia clara de lo que era. El modelo de negocio seguía cambiando y la fundadora necesitaba algo para presentar en eventos en pocas semanas.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-role.svg" width="48" height="46" alt="">
+          <h2>Mi rol</h2>
+          <p>Diseñé la identidad de marca y la interfaz, y construí la landing page en Webflow. Cuando el alcance creció a un sitio completo, diseñé las 20 páginas y las entregué para desarrollo.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-results.svg" width="42" height="51" alt="">
+          <h2>Resultados</h2>
+          <p>La landing page se volvió la herramienta principal de la fundadora para presentar en eventos. Después de un solo evento llegaron unos 10 leads por el formulario de contacto, y recibió muy buenos comentarios sobre lo profesional que se veía la marca.</p>
+        </div>
+      </div>
+
+      <a class="cs-btn" href="https://dde-b45d5b-5872e6c5542299f37a759dea869d.webflow.io/" target="_blank" rel="noopener">
+        Ver prototipo
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 12 12 1M12 1H3.5M12 1v8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- Website pages -->
+    <section class="cs-band cs-band--soft" aria-label="Landing page de Desinova">
+      <div class="cs-wrap">
+        <figure class="cs-fig cs-fig--pages">
+          <img src="assets/desinova/phones.webp" width="726" height="746" loading="lazy" alt="Dos capturas largas de la landing page de Desinova: hero, tarjetas por audiencia para startups y pymes, cómo trabajamos, servicios, eventos, blog, podcast y el formulario de contacto">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Context -->
+    <section class="cs-wrap cs-sec" aria-labelledby="context">
+      <h2 id="context" class="cs-h2">Contexto</h2>
+      <p class="cs-lead">Trabajé por primera vez con la fundadora durante mi práctica de maestría en su estudio anterior, Systemically Designed. En ese momento hice un sitio web sencillo en Wix y la identidad de uno de sus eventos, un trabajo que hoy haría de forma muy distinta. Cuando ella convirtió el estudio en Desinova, me buscó de nuevo para liderar la nueva marca y el sitio web.</p>
+
+      <div class="cs-block cs-text cs-text--goal">
+        <h3 class="cs-h3">El objetivo</h3>
+        <p>Más que vender un producto, el sitio tenía que explicar un tipo de empresa nuevo en segundos y convertir la curiosidad en conversaciones reales con inversionistas, aliados y futuros miembros del equipo. Cada página tenía un objetivo claro: llevar a los visitantes directo al formulario de contacto.</p>
+      </div>
+
+      <div class="cs-block">
+        <h3 class="cs-h3">Cómo se desarrolló el proyecto</h3>
+        <ol class="cs-timeline cs-timeline--6">
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Briefing</h4><p>Alineamos objetivos y audiencias con la fundadora.</p></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Renovación de marca</h4><p>Nuevo nombre, nuevo logo y paleta de color.</p></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Landing page</h4><p>Construida en Webflow a tiempo para los eventos.</p></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Pausa</h4><p>El proyecto se detuvo mientras el modelo de negocio evolucionaba.</p></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Sitio completo</h4><p>El alcance creció a 20 páginas: servicios, eventos, podcast y blog.</p></li>
+          <li><span class="cs-timeline__dot" aria-hidden="true"></span><h4>Handoff</h4><p>Guía de estilo, componentes y llamadas con el desarrollador.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="cs-wrap cs-sec" aria-labelledby="research">
+      <h2 id="research" class="cs-h2">Investigación</h2>
+      <p class="cs-lead">Con los primeros eventos a pocas semanas, enfoqué la investigación en lo que podía cambiar decisiones: conversaciones con 2 personas del ecosistema startup de Oslo, un benchmark de unos 20 venture studios y aceleradoras, y card sorting con la fundadora.</p>
+
+      <ol class="cs-block cs-timeline cs-timeline--3">
+        <li>
+          <p class="cs-timeline__q">¿Qué debería hacer este sitio por ti?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Entrevistas</h3>
+          <p>Hablé con 2 personas de la red de la fundadora que trabajan con startups e inversionistas sobre lo que esperarían del sitio web de un venture studio.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Cómo se presentan empresas similares?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Benchmark</h3>
+          <p>Revisé unos 20 sitios de aceleradoras, venture studios e incubadoras: cómo explican su valor, cómo se ven y cómo invitan a la gente a contactarlos.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Dónde debería vivir cada servicio?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Card sorting</h3>
+          <p>Hice sesiones de card sorting con la fundadora para agrupar los servicios en una estructura que los visitantes pudieran escanear.</p>
+        </li>
+      </ol>
+
+      <div class="cs-block cs-duo">
+        <figure class="cs-fig">
+          <img src="assets/desinova/benchmark.webp" width="560" height="396" loading="lazy" alt="Collage de páginas de inicio de aceleradoras y venture studios como Y Combinator, Techstars, 500 Global, MassChallenge y Plug and Play">
+          <figcaption class="cs-cap">Benchmark de unas 20 aceleradoras y venture studios.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <img src="assets/desinova/cardsort.webp" width="536" height="409" loading="lazy" alt="Tablero de card sorting: servicios agrupados en Startups, Empresas, Inversión, Noticias y Landing">
+          <figcaption class="cs-cap">Sesiones de card sorting con la fundadora.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-block">
+        <h3 class="cs-h3 cs-center">Lo que aprendí</h3>
+        <div class="cs-insights cs-insights--2">
+          <div class="cs-insight"><span class="cs-num">1</span><p><b>Los visitantes tienen que entenderlo en segundos.</b> Desinova era un concepto nuevo, así que el sitio tenía que explicar qué hace antes que cualquier otra cosa.</p></div>
+          <div class="cs-insight"><span class="cs-num">2</span><p><b>La confianza va antes del contacto.</b> Inversionistas y aliados buscan primero señales de credibilidad: una oferta clara, personas reales y una imagen profesional.</p></div>
+          <div class="cs-insight"><span class="cs-num">3</span><p><b>No todas las audiencias pesan igual.</b><br>La fundadora trabaja con muchos tipos de personas, pero las startups y las pymes eran las que generaban ingresos.</p></div>
+          <div class="cs-insight"><span class="cs-num">4</span><p><b>La marca tenía que sentirse creativa, no corporativa.</b> Desinova vende innovación, así que lo visual y las interacciones tenían que demostrarlo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key decisions -->
+    <section class="cs-wrap cs-sec" aria-labelledby="decisions">
+      <h2 id="decisions" class="cs-h2">Decisiones clave</h2>
+      <p class="cs-lead">Tres decisiones principales le dieron forma al sitio. Todas salieron de la misma pregunta: ¿qué necesita un visitante nuevo para confiar en Desinova lo suficiente como para escribir?</p>
+
+      <div class="cs-block cs-decision">
+        <div class="cs-decision__head">
+          <span class="cs-num">1</span>
+          <div class="cs-text">
+            <h3 class="cs-h3">De cuatro personas a dos audiencias principales</h3>
+            <p>Systemically Designed usaba cuatro personas: Aviator, Ideator, Facilitator y Challenger. Mi primera idea fue dejar que los visitantes eligieran su perfil y recibieran contenido a su medida. Pero eso agregaba un paso extra antes de que la gente entendiera qué era Desinova. Como las startups y las pymes generaban los ingresos, construimos la navegación alrededor de ellas y le dimos rutas más simples al resto de audiencias.</p>
+          </div>
+        </div>
+        <div class="cs-ba cs-indent">
+          <figure>
+            <figcaption><b>Antes:</b> el visitante elige primero una persona</figcaption>
+            <img src="assets/desinova/persona-before.webp" width="445" height="157" loading="lazy" alt="Flujo: el usuario responde qué persona lo describe (Aviator, Ideator, Facilitator o Challenger) antes de recibir información a su medida">
+          </figure>
+          <figure>
+            <figcaption><b>Después:</b> dos caminos claros, Startups y Pymes</figcaption>
+            <img src="assets/desinova/persona-after.webp" width="445" height="94" loading="lazy" alt="Flujo: el usuario ve información general o va directo a Startups o Pymes para recibir información a su medida">
+          </figure>
+        </div>
+        <figure class="cs-fig cs-fig--personas-d cs-indent cs-fig--pan">
+          <img src="assets/desinova/personas.webp" width="1073" height="756" loading="lazy" alt="Las cuatro personas, Aviator, Ideator, Facilitator y Challenger, con los grupos de usuarios que representa cada una y una tabla que mapea los servicios de Desinova para cada persona">
+          <figcaption class="cs-cap">Cuatro personas representaban audiencias distintas. Mapeé los servicios para cada una.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-block cs-decision">
+        <div class="cs-decision__head">
+          <span class="cs-num">2</span>
+          <div class="cs-text">
+            <h3 class="cs-h3">Un formulario de contacto, no un checkout</h3>
+            <p>Como los servicios de Desinova no se podían comprar en línea, el éxito era empezar una conversación. Diseñé un formulario corto y me aseguré de que cada página llevara a él con un camino claro: el menú principal, las páginas de servicios y llamados a la acción visibles.</p>
+          </div>
+        </div>
+        <figure class="cs-fig cs-fig--contact">
+          <img src="assets/desinova/contact.webp" width="689" height="374" loading="lazy" alt="Wireframe de la sección de contacto: titular a la izquierda y un formulario corto con nombre, correo, teléfono, perfil y mensaje a la derecha">
+        </figure>
+        <figure class="cs-fig cs-fig--journey cs-fig--pan">
+          <img src="assets/desinova/journey.webp" width="1138" height="290" loading="lazy" alt="Flujo de usuario para una startup: desde el inicio, por llamados a la acción, enlaces del menú y páginas de servicios, todas las rutas terminan en llenar el formulario de contacto y enviarlo">
+          <figcaption class="cs-cap">Ejemplo de recorrido para una startup: todas las rutas terminan en el formulario de contacto.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-block cs-decision">
+        <div class="cs-decision__head">
+          <span class="cs-num">3</span>
+          <div class="cs-text">
+            <h3 class="cs-h3">Una estructura que pudiera crecer</h3>
+            <p>El negocio seguía evolucionando, así que organicé el sitio en secciones flexibles en lugar de páginas fijas. Cuando el alcance pasó de una landing page a 20 páginas, con servicios, eventos, un podcast y un blog, la estructura aguantó.</p>
+          </div>
+        </div>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/desinova/sitemap.webp" width="1152" height="447" loading="lazy" alt="Mapa del sitio: Inicio, Para Startups, Para Pymes, Portafolio de inversión, Nosotros y Stay tuned, cada una con sus subpáginas, y las secciones de la landing page">
+        </figure>
+      </div>
+
+      <div class="cs-block cs-block--tight">
+        <div class="cs-text cs-text--wire">
+          <h3 class="cs-h3">Wireframes</h3>
+          <p>Un diseñador UX se unió a mitad del proyecto para hacer wireframes. Rehice la mayor parte de la estructura y los layouts para que encajaran con la marca y los objetivos del negocio, y luego los llevé a alta fidelidad.</p>
+        </div>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/desinova/wireframes.webp" width="1152" height="616" loading="lazy" alt="Cinco wireframes lado a lado: las primeras versiones de baja fidelidad y los layouts rehechos de la página de inicio">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Brand identity -->
+    <section class="cs-wrap cs-sec" aria-labelledby="brand">
+      <h2 id="brand" class="cs-h2">Identidad de marca</h2>
+      <p class="cs-lead">El nuevo nombre necesitaba un nuevo logo, pero el concepto fluido del estudio anterior seguía funcionando. Mantuve esa idea y la hice sentir más premium y enfocada.</p>
+      <ul class="cs-dots cs-dots--loose">
+        <li>Nuevo logo para el nuevo nombre</li>
+        <li>Paleta reducida a tres colores para un look más premium y consistente</li>
+        <li>Tipografía actualizada con una jerarquía más clara</li>
+        <li>Ilustraciones adaptadas a la nueva paleta, y nuevas donde hacía falta. Son collages fotográficos que compuse para la marca.</li>
+      </ul>
+
+      <div class="cs-block cs-brand">
+        <figure class="cs-brand__side">
+          <img src="assets/desinova/brand-before.webp" width="292" height="569" loading="lazy" alt="Antes: el logo de Systemically Designed, una ilustración en collage sobre un círculo rosado punteado y una paleta de seis colores">
+          <figcaption class="cs-cap">Antes · Systemically Designed</figcaption>
+        </figure>
+        <span class="cs-brand__line" aria-hidden="true"></span>
+        <figure class="cs-brand__side">
+          <img src="assets/desinova/brand-after.webp" width="276" height="544" loading="lazy" alt="Después: el nuevo logo de Desinova Studios sobre su retícula de construcción, la ilustración en collage sobre un degradado de rojo a naranja y una paleta de cuatro colores">
+          <figcaption class="cs-cap">Después · Desinova</figcaption>
+        </figure>
+      </div>
+
+      <figure class="cs-block cs-fig cs-fig--mood">
+        <img src="assets/desinova/moodboard.webp" width="1002" height="699" loading="lazy" alt="Moodboard de collages fotográficos, ilustraciones editoriales, un sitio web de estudio minimalista y logos fluidos en forma de D">
+        <figcaption class="cs-cap">Moodboard que guió la dirección de arte.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Final design -->
+    <section class="cs-wrap cs-sec" aria-labelledby="final">
+      <h2 id="final" class="cs-h2">Diseño final</h2>
+      <p class="cs-lead">Construí la landing page en Webflow, con animaciones GSAP a la medida, para que la fundadora la usara en sus siguientes eventos.</p>
+      <a class="cs-btn" href="https://dde-b45d5b-5872e6c5542299f37a759dea869d.webflow.io/" target="_blank" rel="noopener">
+        Ver prototipo
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 12 12 1M12 1H3.5M12 1v8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <figure class="cs-video">
+        <video class="cs-video__media" muted loop playsinline preload="metadata" poster="assets/desinova/poster.webp" width="1916" height="860" aria-label="Grabación de pantalla de la landing page de Desinova construida en Webflow">
+          <source src="assets/desinova/desinova-2026.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <figure class="cs-block cs-fig">
+        <img src="assets/desinova/final-menu.webp" width="1152" height="390" loading="lazy" alt="Navegación de Desinova con el menú For SME&#x27;s abierto: Who are the SME&#x27;s, Services for SME&#x27;s, Soft funding, Tech fast track, Investment services y SME academy, junto a una foto">
+        <figcaption class="cs-cap">Menú principal organizado por audiencia, con los servicios agrupados en cada una.</figcaption>
+      </figure>
+
+      <figure class="cs-block cs-fig cs-fig--pan">
+        <img src="assets/desinova/final-pages.webp" width="1152" height="288" loading="lazy" alt="Miniaturas de las 20 páginas de Desinova diseñadas en Figma">
+        <figcaption class="cs-cap">20 páginas diseñadas en Figma: inicio, servicios, eventos, podcast, blog y más.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Handoff -->
+    <section class="cs-wrap cs-sec" aria-labelledby="handoff">
+      <h2 id="handoff" class="cs-h2">Handoff</h2>
+      <p class="cs-lead">Entregué una guía de estilo y una librería de componentes en Figma, y le expliqué los diseños al desarrollador en llamadas de handoff.</p>
+      <figure class="cs-fig">
+        <img src="assets/desinova/handoff.webp" width="1152" height="978" loading="lazy" alt="Guía de estilo y componentes: escala tipográfica en Montserrat, combinaciones de color, variantes y estados de botones, tarjetas de enlace, botón para subir, tarjetas de miembros del equipo y tarjetas de eventos">
+      </figure>
+    </section>
+
+    <!-- Results and takeaways -->
+    <section class="cs-wrap cs-sec cs-sec--last" aria-labelledby="results">
+      <h2 id="results" class="cs-h2 cs-h2--results">Resultados y aprendizajes</h2>
+      <dl class="cs-results">
+        <div><dt>10 leads</dt><dd>por el formulario de contacto después de un solo evento</dd></div>
+        <div><dt>De 1 a 20 páginas</dt><dd>por la buena acogida de la landing page, la fundadora la amplió a un sitio completo</dd></div>
+        <div><dt>Muy buenos comentarios</dt><dd>sobre lo profesional que se veía la nueva marca</dd></div>
+      </dl>
+      <ul class="cs-dots cs-dots--3">
+        <li>Entregar lo que el momento pide. La fundadora necesitaba algo creíble para sus eventos, no un sitio terminado. Lanzar a tiempo importaba más que pulir cada sección.</li>
+        <li>Acordar el alcance antes de que crezca. El proyecto pasó de una landing page a 20 páginas. La próxima vez dejaría por escrito los cambios de alcance antes de empezar el trabajo extra.</li>
+        <li>Diseñar para un objetivo en movimiento. El modelo de negocio seguía cambiando, así que diseñé secciones flexibles en lugar de páginas fijas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Navegación de la página">
+      <a class="footer-nav__back" href="index-es.html">Inicio</a>
+      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <a class="footer-nav__next" href="mercado-libre-es.html">Siguiente</a>
+    </nav>
+    <hr class="site-footer__rule">
+    <div class="site-footer__bottom">
+      <div class="site-footer__contact">
+        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
+        <ul class="site-footer__links">
+          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+        </ul>
+      </div>
+      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    </div>
+  </footer>
+
+  <span class="cursor" aria-hidden="true">
+    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
+    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
+  </span>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=49" defer></script>
+  <script src="case.js?v=38" defer></script>
+</body>
+</html>

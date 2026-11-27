@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" class="page-case">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nequi: el efectivo digital, rediseñado — Oscar Noguera</title>
+  <meta name="description" content="Rediseño por iniciativa propia de Nequi, la app preferida en Colombia para microtransacciones: un flujo de pago más rápido y una pantalla de inicio que saca a la luz herramientas de dinero escondidas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="case.css?v=46">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 4000); // failsafe
+    }
+  </script>
+  <script>
+    // Page transitions: pages slide in and out (cross-document View Transitions; CSS in styles.css).
+    // Going to the Home or back in history slides the other way. Browsers without support get a simple fallback (main.js).
+    (function () {
+      var root = document.documentElement;
+      if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try {   // arriving from another page of the portfolio: no preloader on the Home
+        if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var back = false, nav = window.navigation, act = nav && nav.activation;
+        if (act && act.entry) {
+          if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
+          else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        e.viewTransition.types.add(back ? 'back' : 'forward');
+      });
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">Ir al contenido</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a href="index-es.html#work">Proyectos</a>
+      <a href="index-es.html#about">Sobre mí</a>
+      <a href="sketchbook-es.html">Sketchbook</a>
+      <a href="index-es.html#contact">Hablemos</a>
+    </nav>
+  </header>
+
+  <div class="cs-progress-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cs-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="cs-progress__fill"></span>
+  </div>
+
+  <main id="content" class="cs">
+    <!-- Banner -->
+    <div class="cs-banner">
+      <img src="assets/nequi/hero.webp" width="1536" height="294" alt="Logo de Nequi junto a la nueva pantalla de inicio de Nequi en un teléfono">
+    </div>
+
+    <!-- Intro -->
+    <section class="cs-wrap cs-intro">
+      <p class="cs-year">2026</p>
+      <h1 class="cs-h1">Nequi: el efectivo digital, rediseñado.</h1>
+      <p class="cs-lead cs-lead--wide">Nequi es una de las apps más usadas en Colombia para microtransacciones del día a día. Este rediseño, por iniciativa propia, busca alinear la experiencia con la forma en que los usuarios realmente ven la plataforma: como efectivo digital de bolsillo, no como un banco tradicional. El nuevo diseño hace los pagos más rápidos y saca a la luz herramientas clave para manejar el dinero que estaban escondidas.</p>
+
+      <div class="cs-overview">
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-challenge.svg" width="32" height="37" alt="">
+          <h2>El reto</h2>
+          <p>Aunque es la app preferida en Colombia para microtransacciones, Nequi tiene mucha fricción al pagar, funciones clave escondidas, una navegación confusa y una pantalla de inicio que complica el manejo diario del dinero.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-role.svg" width="48" height="46" alt="">
+          <h2>Mi rol</h2>
+          <p>Fui el único diseñador del proyecto, desde la investigación hasta el prototipo. Eso incluyó definir el problema central, hacer la investigación UX y diseñar la nueva experiencia e interfaz. Claude Code me ayudó con el prototipado y las pruebas.</p>
+        </div>
+        <div>
+          <img class="cs-overview__ic" src="assets/nequi/ic-results.svg" width="42" height="51" alt="">
+          <h2>Resultados</h2>
+          <p>La nueva pantalla de inicio muestra la información financiera clave de un vistazo y da acceso rápido a las herramientas para manejar el dinero. El flujo de pago pasó de 6 a 4 pasos, y los usuarios lo percibieron como más fácil de usar.</p>
+        </div>
+      </div>
+
+      <a class="cs-btn" href="https://spectacular-donut-963da1.netlify.app/" target="_blank" rel="noopener">
+        Ver prototipo
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 12 12 1M12 1H3.5M12 1v8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <figure class="cs-fig cs-fig--wide">
+        <img src="assets/nequi/before-after.webp" width="1155" height="730" loading="lazy" alt="Pantalla de inicio antes y después: el inicio oscuro actual con saldos ocultos junto al nuevo inicio con carrusel de saldos, metas, accesos rápidos, facturas y pagos frecuentes, con anotaciones de espaciado y del propósito de cada sección">
+      </figure>
+    </section>
+
+    <!-- Research -->
+    <section class="cs-wrap cs-sec" aria-labelledby="research">
+      <h2 id="research" class="cs-h2">Investigación</h2>
+      <p class="cs-lead">Aunque mi propia experiencia como usuario de Nequi me mostró varios puntos de dolor iniciales, necesitaba una perspectiva más amplia para descubrir puntos ciegos y validar mis primeras hipótesis antes de empezar a diseñar.</p>
+
+      <ol class="cs-block cs-timeline">
+        <li>
+          <p class="cs-timeline__q">¿Por qué, cómo y dónde usas Nequi?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Entrevistas</h3>
+          <p>Entrevisté a 8 usuarios de Nequi para entender cómo usan la app. Me ayudó a identificar puntos de dolor, patrones, contextos y su modelo mental.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Qué dice la gente de Nequi en internet?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Investigación documental</h3>
+          <p>Analicé más de 100 reseñas de usuarios en Google Play Store y redes sociales para medir cómo se sienten con Nequi.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Cómo pagas realmente en el mundo real?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Investigación contextual</h3>
+          <p>Observé a usuarios haciendo transacciones reales (en tiendas y en el transporte) para entender la experiencia más allá de la pantalla.</p>
+        </li>
+        <li>
+          <p class="cs-timeline__q">¿Cómo usas la app en el día a día?</p>
+          <span class="cs-timeline__dot" aria-hidden="true"></span>
+          <h3>Pruebas de usabilidad</h3>
+          <p>Hice pruebas de usabilidad en los flujos de pago principales para identificar puntos de fricción, y las complementé con una evaluación heurística.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Defining the problem -->
+    <section class="cs-wrap cs-sec" aria-labelledby="define">
+      <h2 id="define" class="cs-h2">Definiendo el problema</h2>
+      <p class="cs-lead">Al cruzar patrones entre entrevistas, reseñas y pruebas de usabilidad surgieron temas claros, que revelaron puntos de dolor comunes y también cómo nacen de un modelo mental: Nequi = efectivo, rápido, montos pequeños, sin control.</p>
+
+      <div class="cs-block">
+      <h3 class="cs-h3">Hallazgos clave</h3>
+      <div class="cs-insights">
+        <div class="cs-insight"><span class="cs-num">1</span><p><b>Los usuarios ven Nequi como el equivalente digital del efectivo</b>, y lo usan casi solo para transacciones pequeñas del día a día (taxis, vendedores ambulantes, favores, dividir cuentas).</p></div>
+        <div class="cs-insight"><span class="cs-num">2</span><p><b>Pagar en público tiene que ser rápido.</b> Los menús de varios pasos o devolverse sin querer generan frustración inmediata. Mucha gente todavía está acostumbrada a sacar efectivo del bolsillo.</p></div>
+        <figure class="cs-quote">
+          <img src="assets/nequi/avatar.webp" width="135" height="140" alt="">
+          <img class="cs-quote__marks" src="assets/nequi/quote.svg" width="56" height="25" alt="">
+          <blockquote>Uso Nequi para pagar en la tienda del barrio y comprar comida, pero a veces el efectivo es más rápido... Si es un monto grande, lo recibo en mi banco. Si es pequeño, en Nequi, así no tengo que estar recargándolo a cada rato.</blockquote>
+        </figure>
+        <div class="cs-insight"><span class="cs-num">3</span><p><b>Como lo tratan como efectivo suelto, los usuarios casi nunca administran ni revisan sus saldos de cerca</b>. Muchos dijeron que querían subcuentas o herramientas de ahorro, sin saber que Bolsillos y Metas ya existían en la app.</p></div>
+        <div class="cs-insight"><span class="cs-num">4</span><p><b>Los usuarios frecuentes memorizaron rutas complejas por costumbre</b>, así que no notaban la fricción de la app hasta un momento de estrés (por ejemplo, pagar rápido en un taxi). Cuando la tarea cambia o pasa algo inesperado, se confunden.</p></div>
+      </div>
+      </div>
+
+      <div class="cs-block">
+      <h3 class="cs-h3">Puntos de dolor</h3>
+      <ul class="cs-dots cs-dots--4">
+        <li>Proceso de pago largo. La acción principal está mezclada con otras acciones: el usuario pasa por muchos pasos antes de llegar al formulario de Nequi, y para devolverse tiene que empezar el flujo de nuevo.</li>
+        <li>Los usuarios sienten que no tienen control total de su dinero. No hay una forma fácil de ver el panorama completo y algunos saldos están ocultos.</li>
+        <li>La gente quiere poder organizar su dinero dentro de la app. Aunque existen funciones para ahorrar y dividir el saldo, son difíciles de encontrar.</li>
+        <li>A algunos usuarios la pantalla de inicio les parece confusa y les cuesta encontrar rápido la acción correcta, sobre todo en situaciones de estrés.</li>
+      </ul>
+      </div>
+
+        <div class="cs-block">
+        <h3 class="cs-h3">Mapa de afinidad</h3>
+        <figure class="cs-fig cs-fig--bleed cs-fig--pan">
+          <img src="assets/nequi/affinity.webp" width="1576" height="799" loading="lazy" alt="Mapa de afinidad de reseñas y notas de entrevistas agrupadas en seis temas: patrones de interacción, seguridad, accesibilidad y carga cognitiva, modelos mentales, fricción operativa, y navegación y arquitectura de información">
+        </figure>
+        </div>
+
+        <div class="cs-block">
+        <h3 class="cs-h3">Las historias reales</h3>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/nequi/stories.webp" width="1150" height="232" loading="lazy" alt="Storyboard: Carlos toma un taxi y se prepara para pagar con Nequi; el conductor le da una llave Bre-B en vez de un número de celular; cambiar el método de pago lo confunde; cierra sesión sin querer al empezar de nuevo; un nuevo cliente pide al conductor mientras Carlos vuelve a entrar">
+        </figure>
+        </div>
+
+        <div class="cs-block cs-block--tight">
+        <div class="cs-text">
+          <h3 class="cs-h3">Pruebas de usabilidad</h3>
+          <p>En este escenario, les pedí a los participantes enviar dinero a un número de celular. Los usuarios frecuentes completaron la tarea rápido, pero los menos experimentados tuvieron problemas para avanzar. Cuando a mitad del flujo les pedí cambiar el método de envío, incluso los más experimentados se confundieron y empezaron todo de nuevo.</p>
+        </div>
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/nequi/usability.webp" width="1210" height="397" loading="lazy" alt="Flujo actual de envío, pantalla por pantalla, con notas de usabilidad: Iniciar sesión, Inicio, Elegir acción, Elegir formulario, Formulario de pago, Confirmación, Ticket">
+        </figure>
+        </div>
+
+        <div class="cs-block">
+        <div class="cs-text">
+          <h3 class="cs-h3">Algunos puntos de dolor clave de la interfaz actual</h3>
+          <p>Después de escuchar estas historias y revisar comentarios en internet, quise entender qué estaba frenando la experiencia.</p>
+        </div>
+        <div class="cs-legacy">
+          <img src="assets/nequi/legacy-trigger.webp" width="575" height="306" loading="lazy" alt="Acción principal ambigua: el botón central $ abría una lista vertical llena, con 5 íconos de flecha idénticos. Había que leer cada etiqueta en orden para encontrar Enviar, que era de lejos la acción más frecuente.">
+          <img src="assets/nequi/legacy-visual.webp" width="571" height="234" loading="lazy" alt="Inconsistencia visual: tamaños de íconos sin estandarizar, jerarquía tipográfica muy apretada y espaciado irregular.">
+          <img src="assets/nequi/legacy-tools.webp" width="575" height="308" loading="lazy" alt="Herramientas financieras enterradas: funciones como Bolsillos estaban escondidas detrás de un botón pequeño y poco claro, Mi Plata, en una pantalla de inicio vacía.">
+          <img src="assets/nequi/legacy-forms.webp" width="557" height="371" loading="lazy" alt="Formularios en bloque: el proceso de pago es largo y tedioso. El usuario tiene que llenar un formulario plano cada vez, con una jerarquía pobre que lo hace difícil de escanear.">
+          <img class="cs-legacy__wide cs-pan-img" src="assets/nequi/legacy-recovery.webp" width="1163" height="338" loading="lazy" alt="Recuperación de errores que castiga: cambiar el canal de envío (por ejemplo, de Nequi a Bancolombia) obligaba a volver al inicio. Tocar Atrás dos veces cerraba la sesión por completo sin querer.">
+        </div>
+        </div>
+
+        <div class="cs-block">
+        <div class="cs-text">
+          <h3 class="cs-h3">Una app para todos</h3>
+          <p>La misión de Nequi es ayudar a la gente a tener una relación más sana con el dinero, así que la app tiene que ser accesible para casi todo el mundo. Para diseñar para todo ese espectro, definí personas que representan distintos niveles de manejo de la tecnología, de accesibilidad visual y de necesidades financieras del día a día.</p>
+        </div>
+        <figure class="cs-fig cs-fig--personas">
+          <img src="assets/nequi/personas.webp" width="930" height="474" loading="lazy" alt="Tres personas: Sofía, 20, estudiante universitaria que no usa efectivo y necesita control para hacer presupuesto y ahorrar; Carlos, 38, profesional; Esperanza, 60, abuela pensionada a la que le cuesta leer textos pequeños y le da miedo perder dinero en lo digital">
+        </figure>
+        </div>
+    </section>
+
+    <!-- How might we -->
+    <section class="cs-band cs-band--hmw" aria-labelledby="hmw">
+      <div class="cs-wrap">
+        <h2 id="hmw" class="cs-h2">¿Cómo podríamos...</h2>
+        <ol class="cs-hmw">
+          <li><span class="cs-num cs-num--lg">1</span><p>hacer que pagar con Nequi se sienta tan rápido como pagar en efectivo, incluso para usuarios con poca experiencia digital y de afán?</p></li>
+          <li><span class="cs-num cs-num--lg">2</span><p>ayudar a los usuarios a organizar el dinero que tratan como efectivo suelto, con herramientas que no saben que tienen?</p></li>
+        </ol>
+        <h3 class="cs-h3 cs-center">Objetivos clave</h3>
+        <ul class="cs-objectives">
+          <li><b>Pagos más rápidos</b>Reducir los pasos para enviar dinero y eliminar callejones sin salida como reinicios y cierres de sesión accidentales.</li>
+          <li><b>Sin empezar de nuevo por un error</b>Permitir cambiar el canal de envío o corregir errores sin perder el avance.</li>
+          <li><b>Herramientas de dinero visibles</b>Que Bolsillos y Metas sean fáciles de encontrar sin ayuda.</li>
+          <li><b>Claridad de un vistazo</b>Mostrar cuánto dinero tiene el usuario y dónde está, con un sistema visual consistente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Ideation and design -->
+    <section class="cs-wrap cs-sec" aria-labelledby="ideation">
+      <h2 id="ideation" class="cs-h2">Ideación y diseño</h2>
+      <p class="cs-lead">Con el problema definido, me enfoqué en dos frentes: el flujo de pago, donde la velocidad importa más, y la pantalla de inicio, donde las herramientas escondidas tenían que salir a la luz.</p>
+
+      <div class="cs-block cs-text cs-text--wide">
+        <h3 class="cs-h3">El flujo de pago</h3>
+        <p>Enviar dinero es la acción principal de la app, pero el flujo existente tomaba 6 pasos (desde el inicio cargado hasta la confirmación). Trataba las opciones como pasos secuenciales y obligaba a pasar por dos niveles de menús antes de llegar al formulario de pago. Planteé cinco niveles progresivos de reducción de pasos para ver qué tanto se podía acortar.</p>
+      </div>
+      <figure class="cs-block cs-fig cs-fig--pan">
+        <img src="assets/nequi/flow-options.webp" width="1151" height="334" loading="lazy" alt="Flujo actual de envío comparado con cinco opciones reducidas, de la A a la E, cada una quitando pasos: A se salta Elegir acción, B también se salta Elegir formulario, C une Formulario de pago y Confirmación, D empieza desde la pantalla de login, E empieza desde un widget del celular">
+      </figure>
+      <ul class="cs-block cs-options">
+        <li><b>A – Directo a enviar:</b> El botón de acción principal abre directamente la pantalla general de envío (todavía hay que elegir el tipo).</li>
+        <li><b>B – Nequi por defecto:</b> El botón de acción principal abre directamente el formulario de envío de Nequi a Nequi.</li>
+        <li><b>C – Confirmación en el formulario:</b> Confirmar la transacción dentro del mismo formulario, eliminando la pantalla de revisión aparte.</li>
+        <li><b>D – Envío rápido antes del login:</b> Abrir el formulario de envío desde la pantalla de inicio de sesión y autorizar con biometría/PIN sin cargar el inicio.</li>
+        <li><b>E – Widget en el celular:</b> Un widget en la pantalla del celular que abre el formulario de envío de Nequi con un toque.</li>
+      </ul>
+      <figure class="cs-block cs-fig cs-fig--md cs-fig--pan">
+        <img src="assets/nequi/wireflow.webp" width="829" height="281" loading="lazy" alt="Wireflow de la opción B: abrir la app, iniciar sesión, inicio, formulario de pago cargado con Nequi por defecto, cambio opcional de formulario, confirmación, ticket y enviar ticket">
+        <figcaption>Evalué las opciones en una matriz con tres criterios: impacto, seguridad y esfuerzo. La opción B fue la más equilibrada.</figcaption>
+      </figure>
+      <div class="cs-block cs-pair">
+        <img src="assets/nequi/sketches.webp" width="386" height="391" loading="lazy" alt="Bocetos en papel de ideas para el inicio y el flujo de pago">
+        <img src="assets/nequi/whiteboard.webp" width="754" height="391" loading="lazy" alt="Wireframes de fidelidad media de las iteraciones del flujo de pago en Figma">
+      </div>
+    </section>
+
+    <!-- Final payment screens -->
+    <section class="cs-band cs-band--grey" aria-label="Pantallas del nuevo flujo de pago">
+      <div class="cs-wrap">
+        <figure class="cs-fig cs-fig--pan">
+          <img src="assets/nequi/payment-screens.webp" width="1152" height="551" loading="lazy" alt="Nuevo flujo de pago: inicio con el botón $, formulario Enviar plata con Nequi por defecto y contactos frecuentes, tarjeta de revisión ¿Todo listo? y comprobante Tu ticket con código QR">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Testing 1 -->
+    <section class="cs-band cs-band--pink cs-test-band cs-test-band--1" aria-labelledby="testing-1">
+      <div class="cs-wrap">
+        <div class="cs-test">
+          <div>
+            <h2 id="testing-1" class="cs-h2 cs-h2--sm">Pruebas</h2>
+            <p>Comparé el prototipo rediseñado con la app actual con 5 usuarios (3 frecuentes, 2 nuevos u ocasionales), que hicieron 2 tareas idénticas y respondieron 1 pregunta de calificación en ambas versiones.</p>
+          </div>
+          <ul class="cs-dots">
+            <li>Enviar dinero a una persona por Nequi.</li>
+            <li>Cambiar el método de envío a Bre-B (a mitad del flujo).</li>
+            <li>¿Qué tan fácil fue enviar dinero por Nequi? (1–7)</li>
+          </ul>
+        </div>
+        <p class="cs-note">Las mediciones empezaron cuando cargó el inicio, sin contar el arranque de la app ni el login.<br>El conteo de pasos sale de comparar ambos flujos.</p>
+        <dl class="cs-stats">
+          <div><dt>6 a 4 pasos</dt><dd>Para enviar dinero por Nequi (la acción más frecuente)</dd></div>
+          <div><dt>14 s a 8 s</dt><dd>Para cambiar el método de envío.</dd></div>
+          <div><dt>43 s a 19 s</dt><dd>para enviar dinero, usuarios nuevos (n=2)</dd></div>
+          <div><dt>3,8 a 6,2</dt><dd>Facilidad promedio para enviar dinero (escala 1-7)</dd></div>
+          <div><dt>3/5 a 0</dt><dd>cerraron sesión sin querer</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Home screen -->
+    <section class="cs-wrap cs-sec cs-sec--sub" aria-labelledby="home-screen">
+      <div class="cs-block cs-split">
+        <div class="cs-text">
+          <h3 id="home-screen" class="cs-h3">Pantalla de inicio</h3>
+          <p>La nueva pantalla de inicio devuelve el acceso a herramientas valiosas (Metas, Bolsillos, Colchón) y hace más fácil saber cuánto dinero hay y cómo está repartido. También lleva acciones como Recargar, Sacar y QR justo al contexto donde se necesitan. Ahora es más fácil de escanear, con secciones claras, subtítulos y etiquetas. Llevar los saldos de los bolsillos al inicio fue quizás la parte más difícil del diseño: requirió muchas iteraciones y pruebas. La solución final muestra los saldos en un carrusel deslizable.</p>
+        </div>
+        <ul class="cs-dots">
+          <li>Más fácil de escanear</li>
+          <li>Información financiera clave de un vistazo</li>
+          <li>Fácil de administrar el dinero</li>
+          <li>Funciones clave al frente</li>
+          <li>Un estilo visual moderno</li>
+        </ul>
+      </div>
+      <figure class="cs-block cs-fig cs-fig--pan">
+        <img src="assets/nequi/home-iterations.webp" width="1151" height="600" loading="lazy" alt="Iteraciones en wireframe a escala de grises del inicio, explorando cómo mostrar el saldo principal, los bolsillos y las metas">
+      </figure>
+    </section>
+
+    <section class="cs-band cs-band--grey" aria-label="Pantalla de inicio con anotaciones">
+      <div class="cs-wrap">
+        <figure class="cs-fig">
+          <img src="assets/nequi/home-annotated.webp" width="1151" height="1123" loading="lazy" alt="Nueva pantalla de inicio con anotaciones: QR, notificaciones y ayuda; saldo total siempre visible; saldo principal y bolsillos en un carrusel; recargar y sacar en contexto; metas siempre visibles; accesos rápidos personalizables; banner de marketing; próximas facturas; pagos frecuentes; mapa para sacar; botón $ más ancho, directo al pago con Nequi; pestaña Mi plata">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Testing 2 -->
+    <section class="cs-band cs-band--pink cs-test-band cs-test-band--2" aria-labelledby="testing-2">
+      <div class="cs-wrap">
+        <div class="cs-test">
+          <div>
+            <h2 id="testing-2" class="cs-h2 cs-h2--sm">Pruebas</h2>
+            <p>Como parte de la prueba, comparé la nueva pantalla de inicio con la app actual con los mismos 5 usuarios, que hicieron 4 tareas idénticas y respondieron 1 pregunta de calificación en ambas versiones.</p>
+          </div>
+          <ul class="cs-dots">
+            <li>Revisar el saldo de los Bolsillos.</li>
+            <li>Entrar a Metas.</li>
+            <li>Revisar el saldo del Colchón.</li>
+            <li>Encontrar las opciones de Recargar y Sacar.</li>
+            <li>¿Qué tan claro ves y controlas cómo está repartido tu dinero en la app? (1-7)</li>
+          </ul>
+        </div>
+        <p class="cs-note">Las mediciones empezaron cuando cargó el inicio, sin contar el arranque de la app ni el login.</p>
+        <dl class="cs-stats">
+          <div><dt>2/5 a 5/5</dt><dd>Encontraron Bolsillos y Metas.</dd></div>
+          <div><dt>0/5 a 5/5</dt><dd>Supieron cuánto tenían en sus Bolsillos.</dd></div>
+          <div><dt>0/5 a 5/5</dt><dd>Supieron cuánto tenían en su Colchón.</dd></div>
+          <div><dt>3/5 a 4/5</dt><dd>Encontraron las opciones de Recargar y Sacar.</dd></div>
+          <div><dt>1,6 a 6,4</dt><dd>Percepción promedio de control sobre su dinero (escala 1-7)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Visual system -->
+    <section class="cs-wrap cs-sec" aria-labelledby="visual">
+      <h2 id="visual" class="cs-h2">Sistema visual y accesibilidad</h2>
+      <p class="cs-lead">Construí un sistema visual consistente sobre la marca de Nequi y diseñé pensando en la accesibilidad. Revisé cada combinación de texto y color contra el contraste WCAG AA; la escala tipográfica mantiene el texto principal en 14–16 px y reserva 12 px para etiquetas secundarias cortas.</p>
+      <figure class="cs-block cs-fig cs-fig--pan">
+        <img src="assets/nequi/visual-system.webp" width="1164" height="461" loading="lazy" alt="Tokens de color para las escalas Brand Pink, Brand Plum, Purple y Neutral; escala tipográfica de Heading 32/40 a Caption 12/16; pruebas de contraste: blanco sobre plum 11,08:1, pasa AA y AAA; rosado con blanco 4,84:1, pasa AA">
+      </figure>
+    </section>
+
+    <!-- Takeaways -->
+    <section class="cs-wrap cs-sec cs-sec--last" aria-labelledby="takeaways">
+      <h2 id="takeaways" class="cs-h2">Aprendizajes y próximos pasos</h2>
+      <ul class="cs-block cs-dots cs-dots--3">
+        <li>Seguir diseñando y simplificando herramientas clave como Bolsillos y Metas para mejorar su usabilidad y adopción.</li>
+        <li>Explorar el flujo de "pagar desde el login" (Flujo D) después de validar su viabilidad con desarrollo backend para cumplir los estándares de seguridad.</li>
+        <li>Hacer la app totalmente accesible para personas con discapacidad visual, ordenando el foco del lector de pantalla y agregando etiquetas de accesibilidad.</li>
+      </ul>
+      <ul class="cs-block cs-dots cs-dots--3">
+        <li><b>Los modelos mentales le ganan a la lista de funciones.</b> Nequi ya tenía Bolsillos y Metas, pero los usuarios los pedían como si no existieran. El problema no era que faltaran funciones: la app estaba construida como un banco y la gente la usa como efectivo.</li>
+        <li><b>El diseño es emocional.</b><br>En una app de pagos, una tipografía clara y una pantalla de confirmación fácil de leer ayudan a reducir la ansiedad al hacer transacciones. Los usuarios quieren hacerlo rápido y bien.</li>
+        <li><b>La costumbre esconde la fricción.</b><br>Los usuarios frecuentes habían memorizado rutas complejas y no notaban la fricción hasta un momento de estrés, como pagar en un taxi. Estas situaciones se veían más claras observando a los usuarios en su contexto real, no solo preguntándoles.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Navegación de la página">
+      <a class="footer-nav__back" href="index-es.html">Inicio</a>
+      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <a class="footer-nav__next" href="desinova-es.html">Siguiente</a>
+    </nav>
+    <hr class="site-footer__rule">
+    <div class="site-footer__bottom">
+      <div class="site-footer__contact">
+        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
+        <ul class="site-footer__links">
+          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+        </ul>
+      </div>
+      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    </div>
+  </footer>
+
+  <span class="cursor" aria-hidden="true">
+    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
+    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
+  </span>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=49" defer></script>
+  <script src="case.js?v=38" defer></script>
+</body>
+</html>

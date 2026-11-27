@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" class="page-sketch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketchbook — Oscar Noguera</title>
+  <meta name="description" content="Donde todo empezó: dibujos de viaje, retratos y estudios de los sketchbooks de Oscar Noguera, en esfero y lápiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=63">
+  <script>
+    // Page transitions: pages slide in and out (cross-document View Transitions; CSS in styles.css).
+    // Going to the Home or back in history slides the other way. Browsers without support get a simple fallback (main.js).
+    (function () {
+      var root = document.documentElement;
+      if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try {   // arriving from another page of the portfolio: no preloader on the Home
+        if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var back = false, nav = window.navigation, act = nav && nav.activation;
+        if (act && act.entry) {
+          if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
+          else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        e.viewTransition.types.add(back ? 'back' : 'forward');
+      });
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#sketches">Ir a los dibujos</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a href="index-es.html#work">Proyectos</a>
+      <a href="index-es.html#about">Sobre mí</a>
+      <a href="sketchbook-es.html">Sketchbook</a>
+      <a href="#contact">Hablemos</a>
+    </nav>
+  </header>
+
+  <main class="sk">
+    <h1 class="sk__title">Donde todo empezó.<br><span class="about__muted">Dibujar es mi forma<br>de expresarme</span>.</h1>
+    <div id="sketches" class="sk-grid">
+        <figure class="sk-tile sk-tile--big sk-tile--rotate" style="--area:a"><img class="sk-img is-active" src="assets/sketchbook/sketch-01.webp" width="800" height="800" loading="lazy" alt="La casa del guarda de Gaudí en el Park Güell, Barcelona, en esfero azul"><img class="sk-img" src="assets/sketchbook/sketch-04.webp" width="800" height="800" loading="lazy" alt="Interior de una catedral gótica en Milán, esfero azul"></figure>
+        <figure class="sk-tile" style="--area:b"><img class="sk-img is-active" src="assets/sketchbook/sketch-02.webp" width="800" height="800" loading="lazy" alt="El David de Miguel Ángel en Florencia, esfero azul"></figure>
+        <figure class="sk-tile" style="--area:c"><img class="sk-img is-active" src="assets/sketchbook/sketch-03.webp" width="800" height="800" loading="lazy" alt="Un perro mirando hacia arriba, esfero azul"></figure>
+        <figure class="sk-tile sk-tile--wide" style="--area:d"><img class="sk-img is-active" src="assets/sketchbook/sketch-08.webp" width="800" height="800" loading="lazy" alt="Canal de Venecia con un puente y una lancha, esfero azul"></figure>
+        <figure class="sk-tile sk-tile--tall sk-tile--rotate" style="--area:e"><img class="sk-img is-active" src="assets/sketchbook/sketch-05.webp" width="800" height="800" loading="lazy" alt="Torre inclinada de Pisa, esfero azul"><img class="sk-img" src="assets/sketchbook/sketch-07.webp" width="800" height="800" loading="lazy" alt="Fachada de una iglesia gótica, esfero azul"></figure>
+        <figure class="sk-tile" style="--area:f"><img class="sk-img is-active" src="assets/sketchbook/sketch-06.webp" width="800" height="800" loading="lazy" alt="Un ala del museo del Louvre en París, esfero azul"></figure>
+        <figure class="sk-tile sk-tile--rotate" style="--area:g"><img class="sk-img is-active" src="assets/sketchbook/sketch-09.webp" width="800" height="800" loading="lazy" alt="Retrato de un hombre con maquillaje de payaso, esfero azul"><img class="sk-img" src="assets/sketchbook/sketch-10.webp" width="800" height="800" loading="lazy" alt="Retrato de un hombre joven sobre una forma roja, esfero azul"></figure>
+        <figure class="sk-tile sk-tile--big" style="--area:h"><img class="sk-img is-active" src="assets/sketchbook/sketch-12.webp" width="800" height="800" loading="lazy" alt="Un hombre y una niña caminando con una planta sobre un hexágono rojo, esfero"></figure>
+        <figure class="sk-tile sk-tile--big sk-tile--rotate" style="--area:i"><img class="sk-img is-active" src="assets/sketchbook/sketch-19.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer con afro delineado en rojo"><img class="sk-img" src="assets/sketchbook/sketch-20.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer con moños y patrones gráficos"><img class="sk-img" src="assets/sketchbook/sketch-21.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer con gafas sosteniendo un celular"></figure>
+        <figure class="sk-tile" style="--area:j"><img class="sk-img is-active" src="assets/sketchbook/sketch-13.webp" width="800" height="800" loading="lazy" alt="Retrato de un payaso en esfero rojo sobre papel cuadriculado"></figure>
+        <figure class="sk-tile sk-tile--tall sk-tile--rotate" style="--area:k"><img class="sk-img is-active" src="assets/sketchbook/sketch-16.webp" width="800" height="800" loading="lazy" alt="Retrato de una mujer de pelo crespo, esfero negro"><img class="sk-img" src="assets/sketchbook/sketch-26.webp" width="800" height="800" loading="lazy" alt="Tres mujeres en esfero azul"></figure>
+        <figure class="sk-tile sk-tile--rotate" style="--area:l"><img class="sk-img is-active" src="assets/sketchbook/sketch-17.webp" width="800" height="800" loading="lazy" alt="Martín pescador a color sobre un estudio de rostro a lápiz"><img class="sk-img" src="assets/sketchbook/sketch-18.webp" width="800" height="800" loading="lazy" alt="Estudios de una criatura peluda en lápiz rojo"></figure>
+        <figure class="sk-tile sk-tile--wide sk-tile--rotate" style="--area:m"><img class="sk-img is-active" src="assets/sketchbook/sketch-14.webp" width="800" height="800" loading="lazy" alt="Página de sketchbook con rostros en esfero azul"><img class="sk-img" src="assets/sketchbook/sketch-15.webp" width="800" height="800" loading="lazy" alt="Página de sketchbook con rostros en esfero rojo"></figure>
+        <figure class="sk-tile" style="--area:n"><img class="sk-img is-active" src="assets/sketchbook/sketch-22.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer riendo"></figure>
+        <figure class="sk-tile" style="--area:o"><img class="sk-img is-active" src="assets/sketchbook/sketch-11.webp" width="800" height="800" loading="lazy" alt="Retrato de una mujer con corona de flores, esfero azul"></figure>
+        <figure class="sk-tile" style="--area:p"><img class="sk-img is-active" src="assets/sketchbook/sketch-23.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer tocándose el pelo"></figure>
+        <figure class="sk-tile" style="--area:q"><img class="sk-img is-active" src="assets/sketchbook/sketch-24.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer"></figure>
+        <figure class="sk-tile sk-tile--wide" style="--area:r"><img class="sk-img is-active" src="assets/sketchbook/sketch-25.webp" width="800" height="800" loading="lazy" alt="Retrato a lápiz de una mujer de pelo crespo"></figure>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Navegación de la página">
+      <a class="footer-nav__back" href="index-es.html">Inicio</a>
+      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <span></span>
+    </nav>
+    <hr class="site-footer__rule">
+    <div class="site-footer__bottom">
+      <div class="site-footer__contact">
+        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
+        <ul class="site-footer__links">
+          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+        </ul>
+      </div>
+      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    </div>
+  </footer>
+
+  <span class="cursor" aria-hidden="true">
+    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
+    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
+  </span>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=49" defer></script>
+</body>
+</html>
