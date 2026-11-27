@@ -441,6 +441,7 @@ html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took
 .case__stats > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .case__stats dt { font-size: 28px; font-weight: 600; line-height: 1.66; white-space: nowrap; }
 .case__stats dd { font-size: 12px; line-height: 1.5; }
+.case__note { margin-top: 16px; padding-right: 56px; font-size: 11px; line-height: 1.5; color: var(--c-meta); }   /* where the stats come from; clears the arrow button */
 
 /* Whole card is clickable; the arrow button is the visible affordance */
 .case__link svg {
@@ -816,3 +817,4 @@ html.has-custom-cursor * { cursor: none !important; }
 }
 html[lang="es"] .hero__note-text { white-space: nowrap; }   /* "Y fanático / del sketchbook": keep the two set lines */
 html[lang="es"] .about__title { max-width: none; width: max-content; }   /* the Spanish lines are a bit longer: never clip them inside the line masks */
+.nowrap { white-space: nowrap; }
