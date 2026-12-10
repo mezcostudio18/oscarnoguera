@@ -7,8 +7,8 @@
   <meta name="description" content="Product Designer turning complex into easy, from insight to the last pixel. Case studies: Nequi, Desinova Studio, Mercado Libre.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mulish:wght@400&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=86">
   <script>
     // Hide the headline until the reveal animation is ready (skipped for reduced motion).
     document.documentElement.classList.add('is-loading');
@@ -23,6 +23,7 @@
     (function () {
       var root = document.documentElement;
       if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try { if (sessionStorage.getItem('vt-lang')) { root.classList.add('lang-in'); sessionStorage.removeItem('vt-lang'); } } catch (e) {}
       try {   // arriving from another page of the portfolio: no preloader on the Home
         if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
       } catch (e) {}
@@ -32,6 +33,12 @@
         if (act && act.entry) {
           if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
           else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        // EN ⇄ ES of the same page: just a cross-fade, no slide
+        var base = function (u) { return new URL(u, location.href).pathname.replace(/-es(\.html)$/, '$1').replace(/\/$/, '/index.html'); };
+        if (act && act.from && act.entry && act.navigationType !== 'traverse' && base(act.from.url) === base(act.entry.url)) {
+          e.viewTransition.types.add('lang');
+          return;
         }
         e.viewTransition.types.add(back ? 'back' : 'forward');
       });
@@ -70,7 +77,7 @@
               <span class="hero__note-text">And<br>sketch&#8209;book freak</span>
               <svg class="hero__arrow" width="92" height="53" viewBox="0 0 92 53" fill="none"><path class="hero__arrow-line" d="M4.78153 47.1769C41.5584 54.2956 80.8463 42.5715 75.4801 2.66684" stroke="#000" stroke-linecap="round"/><path class="hero__arrow-head" d="M69.5469 13.3126C69.3716 13.5275 69.0549 13.5631 68.8396 13.3922C68.6242 13.2212 68.5917 12.9084 68.767 12.6936L69.1569 13.0031L69.5469 13.3126ZM86.5067 9.46211C86.7286 9.62483 86.773 9.93604 86.6059 10.1572C86.4389 10.3784 86.1237 10.4258 85.9018 10.263L86.2043 9.86258L86.5067 9.46211ZM75.7417 3.62266L75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L76.1752 3.86972C74.9675 5.91568 72.609 9.55899 69.5469 13.3126L69.1569 13.0031L68.767 12.6936C71.7911 8.98644 74.1211 5.38644 75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L77.555 2.89594L86.5067 9.46211L86.2043 9.86258L85.9018 10.263L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L75.3081 3.3756C75.7671 2.59802 76.8151 2.35321 77.555 2.89594L77.2525 3.29641L76.9501 3.69687C76.706 3.51786 76.3401 3.59044 76.1752 3.86972L75.7417 3.62266Z" fill="#000"/></svg>
             </span></span>
-          <span class="hero__tagline">turning complex into easy, from insight to the last pixel<span class="hero__dot">.</span></span>
+          <span class="hero__tagline"><span class="hero__ln">strategic thinking,</span> <span class="hero__ln">great visuals, and AI tools<span class="hero__tools" role="img" aria-label="Tools I use: Claude, Figma, Webflow, GitHub, Vercel"><img class="hero__tool hero__tool--claude is-active" src="assets/img/tools/claude.png" width="38" height="38" alt=""><img class="hero__tool hero__tool--figma" src="assets/img/tools/figma.png" width="34" height="34" alt=""><img class="hero__tool hero__tool--webflow" src="assets/img/tools/webflow.png" width="46" height="28" alt=""><img class="hero__tool hero__tool--github" src="assets/img/tools/github.png" width="36" height="36" alt=""><img class="hero__tool hero__tool--vercel" src="assets/img/tools/vercel.png" width="38" height="38" alt=""></span></span></span>
         </h1>
         <p class="visually-hidden">And sketch-book freak.</p>
       </div>
@@ -107,9 +114,9 @@
           </div>
           <hr class="case__divider">
           <dl class="case__stats">
-            <div><dt>6 to 4</dt><dd>Steps to send money.</dd></div>
-            <div><dt>5/5</dt><dd>Found Pockets and Goals (2/5 before).</dd></div>
-            <div><dt>6.4/7</dt><dd>Sense of control over their money <span class="nowrap">(1.6 before)</span>.</dd></div>
+            <div><dt>+55%</dt><dd>Faster send-money flow.</dd></div>
+            <div><dt>100%</dt><dd>Success finding previously hidden features.</dd></div>
+            <div><dt>+68%</dt><dd>Increase in sense of control.</dd></div>
           </dl>
         </div>
         <a class="case__link" href="nequi.html" aria-label="Read the Nequi case study">
@@ -137,9 +144,9 @@
           </div>
           <hr class="case__divider">
           <dl class="case__stats">
-            <div><dt>~10</dt><dd>Leads through the contact form after one event.</dd></div>
-            <div><dt>5</dt><dd>Startup events where it was pitched.</dd></div>
-            <div><dt>20</dt><dd>Pages designed and handed off.</dd></div>
+            <div><dt>~10</dt><dd>Leads through the contact form after a single event.</dd></div>
+            <div><dt>5</dt><dd>Startup events where the site was pitched live.</dd></div>
+            <div><dt>20</dt><dd>Pages designed in Figma and handed off to dev.</dd></div>
           </dl>
         </div>
         <a class="case__link" href="desinova.html" aria-label="Read the Desinova Studio case study">
@@ -169,15 +176,64 @@
           </div>
           <hr class="case__divider">
           <dl class="case__stats">
-            <div><dt>5.2</dt><dd>Confidence in their choice <span class="nowrap">(2.2 before, 1–7)</span>.</dd></div>
-            <div><dt>0/5</dt><dd>Left the results page to compare.</dd></div>
-            <div><dt>4/5</dt><dd>Agreed with Ami's recommendation.</dd></div>
+            <div><dt>+42%</dt><dd>Confidence in their purchase choice.</dd></div>
+            <div><dt>100%</dt><dd>Compared and chose without leaving the page.</dd></div>
+            <div><dt>4/5</dt><dd>Found the AI suggestions useful.</dd></div>
           </dl>
         </div>
         <a class="case__link" href="mercado-libre.html" aria-label="Read the Mercado Libre case study">
           <svg width="41" height="41" viewBox="0 0 41 41" fill="none" aria-hidden="true"><circle cx="20.5" cy="20.5" r="20.5" fill="#202020"/><path class="case__arrow" d="M27 27V14H14M27 14L14 27" stroke="#fff" stroke-linecap="round"/></svg>
         </a>
       </article>
+    </section>
+
+    <!-- Other projects carousel (Figma node 2727:161) + gallery pop-up (2736:401) -->
+    <section id="more-work" class="others" aria-labelledby="others-title">
+      <div class="others__inner">
+        <h2 id="others-title" class="others__title">User experience<span class="others__sub">starts with a brand.</span></h2>
+        <ul class="others__track" role="list">
+        <li class="other">
+          <button class="other__card" type="button" data-project="orm" aria-haspopup="dialog" aria-label="See images of OMR">
+            <span class="other__media"><img src="assets/others/orm-cover.webp" alt="" width="315" height="326" loading="lazy" decoding="async"></span>
+            <span class="other__body">
+              <span class="other__head"><span class="other__title">OMR</span><span class="other__tag">Web design</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="other">
+          <button class="other__card" type="button" data-project="oiwc" aria-haspopup="dialog" aria-label="See images of OIWC">
+            <span class="other__media"><img src="assets/others/oiwc-cover.webp" alt="" width="315" height="326" loading="lazy" decoding="async"></span>
+            <span class="other__body">
+              <span class="other__head"><span class="other__title">OIWC</span><span class="other__tag">Brand visual identity</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="other">
+          <button class="other__card" type="button" data-project="inga" aria-haspopup="dialog" aria-label="See images of Inga de Aponte Coffee">
+            <span class="other__media"><img src="assets/others/inga-cover.webp" alt="" width="315" height="326" loading="lazy" decoding="async"></span>
+            <span class="other__body">
+              <span class="other__head"><span class="other__title">Inga de Aponte Coffee</span><span class="other__tag">Brand visual identity</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="other">
+          <button class="other__card" type="button" data-project="sabe" aria-haspopup="dialog" aria-label="See images of Sabe Soluciones">
+            <span class="other__media"><img src="assets/others/sabe-cover.webp" alt="" width="315" height="326" loading="lazy" decoding="async"></span>
+            <span class="other__body">
+              <span class="other__head"><span class="other__title">Sabe Soluciones</span><span class="other__tag">Brand visual identity</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="other">
+          <button class="other__card" type="button" data-project="kutukuney" aria-haspopup="dialog" aria-label="See images of Kutukuney Maku">
+            <span class="other__media"><img src="assets/others/kutukuney-cover.webp" alt="" width="315" height="326" loading="lazy" decoding="async"></span>
+            <span class="other__body">
+              <span class="other__head"><span class="other__title">Kutukuney Maku</span><span class="other__tag">Brand visual identity</span></span>
+            </span>
+          </button>
+        </li>
+      </ul>
+      </div>
     </section>
 
     <!-- About me (Figma node 2703:5) -->
@@ -233,6 +289,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=49" defer></script>
+  <script src="main.js?v=61" defer></script>
 </body>
 </html>

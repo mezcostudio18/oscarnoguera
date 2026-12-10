@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
-  <link rel="stylesheet" href="case.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=86">
+  <link rel="stylesheet" href="case.css?v=48">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-anim');
@@ -22,6 +22,7 @@
     (function () {
       var root = document.documentElement;
       if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try { if (sessionStorage.getItem('vt-lang')) { root.classList.add('lang-in'); sessionStorage.removeItem('vt-lang'); } } catch (e) {}
       try {   // arriving from another page of the portfolio: no preloader on the Home
         if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
       } catch (e) {}
@@ -31,6 +32,12 @@
         if (act && act.entry) {
           if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
           else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        // EN ⇄ ES of the same page: just a cross-fade, no slide
+        var base = function (u) { return new URL(u, location.href).pathname.replace(/-es(\.html)$/, '$1').replace(/\/$/, '/index.html'); };
+        if (act && act.from && act.entry && act.navigationType !== 'traverse' && base(act.from.url) === base(act.entry.url)) {
+          e.viewTransition.types.add('lang');
+          return;
         }
         e.viewTransition.types.add(back ? 'back' : 'forward');
       });
@@ -113,7 +120,7 @@
           <p>Analicé más de 100 reseñas de usuarios en Google Play Store y redes sociales para medir cómo se sienten con Nequi.</p>
         </li>
         <li>
-          <p class="cs-timeline__q">¿Cómo pagas realmente en el mundo real?</p>
+          <p class="cs-timeline__q">¿Cómo pagas en el mundo real?</p>
           <span class="cs-timeline__dot" aria-hidden="true"></span>
           <h3>Investigación contextual</h3>
           <p>Observé a usuarios haciendo transacciones reales (en tiendas y en el transporte) para entender la experiencia más allá de la pantalla.</p>
@@ -160,7 +167,7 @@
         <div class="cs-block">
         <h3 class="cs-h3">Mapa de afinidad</h3>
         <figure class="cs-fig cs-fig--bleed cs-fig--pan">
-          <img src="assets/nequi/affinity.webp" width="1576" height="799" loading="lazy" alt="Mapa de afinidad de reseñas y notas de entrevistas agrupadas en seis temas: patrones de interacción, seguridad, accesibilidad y carga cognitiva, modelos mentales, fricción operativa, y navegación y arquitectura de información">
+          <img data-zoom data-zoom-src="assets/zoom/nequi-affinity.webp" src="assets/nequi/affinity.webp" width="1576" height="799" loading="lazy" alt="Mapa de afinidad de reseñas y notas de entrevistas agrupadas en seis temas: patrones de interacción, seguridad, accesibilidad y carga cognitiva, modelos mentales, fricción operativa, y navegación y arquitectura de información">
         </figure>
         </div>
 
@@ -177,7 +184,7 @@
           <p>En este escenario, les pedí a los participantes enviar dinero a un número de celular. Los usuarios frecuentes completaron la tarea rápido, pero los menos experimentados tuvieron problemas para avanzar. Cuando a mitad del flujo les pedí cambiar el método de envío, incluso los más experimentados se confundieron y empezaron todo de nuevo.</p>
         </div>
         <figure class="cs-fig cs-fig--pan">
-          <img src="assets/nequi/usability.webp" width="1210" height="397" loading="lazy" alt="Flujo actual de envío, pantalla por pantalla, con notas de usabilidad: Iniciar sesión, Inicio, Elegir acción, Elegir formulario, Formulario de pago, Confirmación, Ticket">
+          <img data-zoom data-zoom-src="assets/zoom/nequi-usability.webp" src="assets/nequi/usability.webp" width="1210" height="397" loading="lazy" alt="Flujo actual de envío, pantalla por pantalla, con notas de usabilidad: Iniciar sesión, Inicio, Elegir acción, Elegir formulario, Formulario de pago, Confirmación, Ticket">
         </figure>
         </div>
 
@@ -200,8 +207,13 @@
           <h3 class="cs-h3">Una app para todos</h3>
           <p>La misión de Nequi es ayudar a la gente a tener una relación más sana con el dinero, así que la app tiene que ser accesible para casi todo el mundo. Para diseñar para todo ese espectro, definí personas que representan distintos niveles de manejo de la tecnología, de accesibilidad visual y de necesidades financieras del día a día.</p>
         </div>
-        <figure class="cs-fig cs-fig--personas">
-          <img src="assets/nequi/personas.webp" width="930" height="474" loading="lazy" alt="Tres personas: Sofía, 20, estudiante universitaria que no usa efectivo y necesita control para hacer presupuesto y ahorrar; Carlos, 38, profesional; Esperanza, 60, abuela pensionada a la que le cuesta leer textos pequeños y le da miedo perder dinero en lo digital">
+        <figure class="cs-fig cs-fig--personas cs-personas" role="group" aria-label="Personas: Sofía, Carlos y Esperanza">
+          <div class="cs-personas__stack">
+            <button class="cs-persona" type="button" data-slot="left" aria-label="Ver a Carlos al frente" aria-pressed="false"><img src="assets/nequi/persona-carlos.webp" width="1354" height="674" loading="lazy" alt="Carlos, 38, profesional. Vive con su esposa y tiene un manejo medio de la tecnología. Guarda efectivo para emergencias y usa Nequi en tiendas del barrio y transporte. Necesita ver con claridad su flujo de dinero. Puntos de dolor: menús impredecibles y no poder ver su flujo de caja de un vistazo. Cita: “¿Por qué se demora tanto pagar? ¿No se supone que debería ser más fácil?”"></button>
+            <button class="cs-persona" type="button" data-slot="right" aria-label="Ver a Esperanza al frente" aria-pressed="false"><img src="assets/nequi/persona-esperanza.webp" width="1354" height="674" loading="lazy" alt="Esperanza, 60, abuela pensionada. Vive con su esposo y tiene un manejo bajo de la tecnología. Recibe transferencias de su familia por Nequi, pero prefiere el efectivo. Necesita rutinas simples y predecibles. Puntos de dolor: le cuesta leer textos pequeños, le da miedo perder dinero en lo digital y queda varada cuando la app falla. Cita: “Ojalá las transacciones fueran como antes.”"></button>
+            <button class="cs-persona" type="button" data-slot="front" aria-label="Ver a Sofía al frente" aria-pressed="true"><img src="assets/nequi/persona-sofia.webp" width="1354" height="674" loading="lazy" alt="Sofía, 20, estudiante universitaria. Vive con compañeros de apartamento y tiene un manejo alto de la tecnología. No usa efectivo: usa Nequi para transporte diario y para dividir cuentas en grupo. Necesita control para hacer presupuesto, ahorrar y seguir su dinero. Cita: “Creía que tenía plata en mi Nequi, pero en realidad estaba escondida. No tengo control de ella.”"></button>
+          </div>
+          <figcaption class="cs-personas__hint">Haz clic en una tarjeta para traerla al frente.</figcaption>
         </figure>
         </div>
     </section>
@@ -244,12 +256,12 @@
         <li><b>E – Widget en el celular:</b> Un widget en la pantalla del celular que abre el formulario de envío de Nequi con un toque.</li>
       </ul>
       <figure class="cs-block cs-fig cs-fig--md cs-fig--pan">
-        <img src="assets/nequi/wireflow.webp" width="829" height="281" loading="lazy" alt="Wireflow de la opción B: abrir la app, iniciar sesión, inicio, formulario de pago cargado con Nequi por defecto, cambio opcional de formulario, confirmación, ticket y enviar ticket">
+        <img data-zoom data-zoom-src="assets/zoom/nequi-wireflow.webp" src="assets/nequi/wireflow.webp" width="829" height="281" loading="lazy" alt="Wireflow de la opción B: abrir la app, iniciar sesión, inicio, formulario de pago cargado con Nequi por defecto, cambio opcional de formulario, confirmación, ticket y enviar ticket">
         <figcaption>Evalué las opciones en una matriz con tres criterios: impacto, seguridad y esfuerzo. La opción B fue la más equilibrada.</figcaption>
       </figure>
       <div class="cs-block cs-pair">
-        <img src="assets/nequi/sketches.webp" width="386" height="391" loading="lazy" alt="Bocetos en papel de ideas para el inicio y el flujo de pago">
-        <img src="assets/nequi/whiteboard.webp" width="754" height="391" loading="lazy" alt="Wireframes de fidelidad media de las iteraciones del flujo de pago en Figma">
+        <img data-zoom src="assets/nequi/sketches.webp" width="386" height="391" loading="lazy" alt="Bocetos en papel de ideas para el inicio y el flujo de pago">
+        <img data-zoom src="assets/nequi/whiteboard.webp" width="754" height="391" loading="lazy" alt="Wireframes de fidelidad media de las iteraciones del flujo de pago en Figma">
       </div>
     </section>
 
@@ -273,7 +285,7 @@
           <ul class="cs-dots">
             <li>Enviar dinero a una persona por Nequi.</li>
             <li>Cambiar el método de envío a Bre-B (a mitad del flujo).</li>
-            <li>¿Qué tan fácil fue enviar dinero por Nequi? (1–7)</li>
+            <li>¿Qué tan fácil fue enviar dinero por Nequi? <span class="nowrap">(1–7)</span></li>
           </ul>
         </div>
         <p class="cs-note">Las mediciones empezaron cuando cargó el inicio, sin contar el arranque de la app ni el login.<br>El conteo de pasos sale de comparar ambos flujos.</p>
@@ -281,7 +293,7 @@
           <div><dt>6 a 4 pasos</dt><dd>Para enviar dinero por Nequi (la acción más frecuente)</dd></div>
           <div><dt>14 s a 8 s</dt><dd>Para cambiar el método de envío.</dd></div>
           <div><dt>43 s a 19 s</dt><dd>para enviar dinero, usuarios nuevos (n=2)</dd></div>
-          <div><dt>3,8 a 6,2</dt><dd>Facilidad promedio para enviar dinero (escala 1-7)</dd></div>
+          <div><dt>3,8 a 6,2</dt><dd>Facilidad promedio para enviar dinero <span class="nowrap">(escala 1-7)</span></dd></div>
           <div><dt>3/5 a 0</dt><dd>cerraron sesión sin querer</dd></div>
         </dl>
       </div>
@@ -337,7 +349,7 @@
           <div><dt>0/5 a 5/5</dt><dd>Supieron cuánto tenían en sus Bolsillos.</dd></div>
           <div><dt>0/5 a 5/5</dt><dd>Supieron cuánto tenían en su Colchón.</dd></div>
           <div><dt>3/5 a 4/5</dt><dd>Encontraron las opciones de Recargar y Sacar.</dd></div>
-          <div><dt>1,6 a 6,4</dt><dd>Percepción promedio de control sobre su dinero (escala 1-7)</dd></div>
+          <div><dt>1,6 a 6,4</dt><dd>Percepción promedio de control sobre su dinero <span class="nowrap">(escala 1-7)</span></dd></div>
         </dl>
       </div>
     </section>
@@ -394,7 +406,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=49" defer></script>
-  <script src="case.js?v=38" defer></script>
+  <script src="main.js?v=61" defer></script>
+  <script src="case.js?v=40" defer></script>
 </body>
 </html>

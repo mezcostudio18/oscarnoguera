@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,300&family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
-  <link rel="stylesheet" href="case.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=86">
+  <link rel="stylesheet" href="case.css?v=48">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-anim');
@@ -22,6 +22,7 @@
     (function () {
       var root = document.documentElement;
       if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try { if (sessionStorage.getItem('vt-lang')) { root.classList.add('lang-in'); sessionStorage.removeItem('vt-lang'); } } catch (e) {}
       try {   // arriving from another page of the portfolio: no preloader on the Home
         if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
       } catch (e) {}
@@ -31,6 +32,12 @@
         if (act && act.entry) {
           if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
           else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        // EN ⇄ ES of the same page: just a cross-fade, no slide
+        var base = function (u) { return new URL(u, location.href).pathname.replace(/-es(\.html)$/, '$1').replace(/\/$/, '/index.html'); };
+        if (act && act.from && act.entry && act.navigationType !== 'traverse' && base(act.from.url) === base(act.entry.url)) {
+          e.viewTransition.types.add('lang');
+          return;
         }
         e.viewTransition.types.add(back ? 'back' : 'forward');
       });
@@ -240,7 +247,7 @@
           </ul>
         </div>
         <figure class="cs-fig cs-fig--pan">
-          <img src="assets/ml/friction.webp" width="726" height="641" loading="lazy" alt="Heuristic audit of the current filters: mixed sections, a 3 second loading screen after each filter, long lists of processors, RAM ranges, discounts and brands, each annotated with the heuristic it breaks">
+          <img data-zoom data-zoom-src="assets/zoom/ml-friction.webp" src="assets/ml/friction.webp" width="726" height="641" loading="lazy" alt="Heuristic audit of the current filters: mixed sections, a 3 second loading screen after each filter, long lists of processors, RAM ranges, discounts and brands, each annotated with the heuristic it breaks">
         </figure>
       </div>
     </section>
@@ -321,7 +328,7 @@
             <li>Find 4 laptops you'd consider for 3D modeling.</li>
             <li>You now prefer an AMD processor instead of Intel. Update your results.</li>
             <li>Compare your finalists and choose the one you'd buy.</li>
-            <li>Ask Ami which finalist fits you best. Do you agree? (New design only.)</li>
+            <li>Ask Ami which finalist fits you best. Was the suggestion useful for deciding? (New design only.)</li>
             <li>How confident are you that this is the right choice for you? (1–7) Why?</li>
           </ul>
         </div>
@@ -329,7 +336,7 @@
           <div><dt>9.8 to 6.2 min</dt><dd>Average time to make a final decision.</dd></div>
           <div><dt>2.2 to 5.2</dt><dd>Average confidence in their final choice (1–7).</dd></div>
           <div><dt>5/5 to 0/5</dt><dd>Left the results page to compare.</dd></div>
-          <div><dt>4/5</dt><dd>Agreed with Ami's recommendation.</dd></div>
+          <div><dt>4/5</dt><dd>Found Ami's suggestion useful for deciding.</dd></div>
         </dl>
       </div>
     </section>
@@ -341,7 +348,7 @@
         <h3 class="cs-h3">Takeaways</h3>
         <ul class="cs-dots cs-dots--3 cs-dots--wide">
           <li><b>Prototype in code, decide with evidence.</b> Building a working prototype with AI let me reach a testable concept in days. Users tried real filters and a real comparison, so I could check what worked.</li>
-          <li><b>Help, not a verdict.</b> Buyers welcomed a second opinion from Ami, but the final call had to stay with them. 4 of 5 agreed with its recommendation, and the confidence came from choosing, not from being told.</li>
+          <li><b>Help, not a verdict.</b> Buyers welcomed a second opinion from Ami, but the final call had to stay with them. 4 of 5 found its suggestion useful for deciding, and the confidence came from choosing, not from being told.</li>
           <li><b>Comparison is a business feature.</b> In round 1, all 5 participants left the results page to compare. With the new design, none did. Keeping the decision on the platform protects high-value sales.</li>
         </ul>
       </div>
@@ -352,7 +359,7 @@
           <li><b>Saved comparison lists.</b> Let buyers save and come back to their comparisons, the same way they save favorites.</li>
           <li><b>More categories.</b> Test the solution with appliances and TVs, adapting the comparison to each category's key specs.</li>
           <li><b>Better spec data.</b> Sellers enter specs through a form, and missing or wrong data breaks filtering and comparison. I'd like to validate with developers how to require key fields, flag gaps or help sellers complete them.</li>
-          <li><b>Ami at scale.</b> Test Ami with more users and real product data, measuring how often buyers agree with it and why.</li>
+          <li><b>Ami at scale.</b> Test Ami with more users and real product data, measuring how often its suggestions help buyers decide and why.</li>
         </ul>
       </div>
     </section>
@@ -385,7 +392,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=49" defer></script>
-  <script src="case.js?v=38" defer></script>
+  <script src="main.js?v=61" defer></script>
+  <script src="case.js?v=40" defer></script>
 </body>
 </html>

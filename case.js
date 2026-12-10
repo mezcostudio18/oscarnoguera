@@ -157,3 +157,109 @@
     }, { threshold: 0.25 }).observe(v);
   });
 })();
+
+// Zoomable images (Nequi research + ideation): click/tap or Enter opens the image large in a light-box.
+// Images opt in with data-zoom (optional data-zoom-src for a sharper file). Esc, the close button or a
+// click on the backdrop closes it. If the image is bigger than the screen, clicking it toggles 100% size
+// and the overlay can be scrolled to pan.
+(() => {
+  const imgs = document.querySelectorAll('img[data-zoom]');
+  if (!imgs.length) return;
+  const es = document.documentElement.lang === 'es';
+  const T = es ? { open: 'Ampliar imagen', close: 'Cerrar', zoom: 'Ver a tamaño real', fit: 'Ajustar a la pantalla' }
+               : { open: 'Enlarge image', close: 'Close', zoom: 'View at full size', fit: 'Fit to screen' };
+
+  imgs.forEach((img) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cs-zoom';
+    btn.setAttribute('aria-label', `${T.open}: ${img.alt}`);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    img.replaceWith(btn);
+    btn.appendChild(img);
+  });
+
+  const box = document.createElement('div');
+  box.className = 'cs-lightbox';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.tabIndex = -1;
+  box.innerHTML = `<button class="cs-lightbox__close" type="button">${T.close}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+    <div class="cs-lightbox__scroll"><img class="cs-lightbox__img" alt=""></div>`;
+  document.body.appendChild(box);
+  const big = box.querySelector('.cs-lightbox__img');
+  const scroller = box.querySelector('.cs-lightbox__scroll');
+  const closeBtn = box.querySelector('.cs-lightbox__close');
+  let opener = null;
+
+  const canZoom = () => big.naturalWidth > big.clientWidth + 40 || big.naturalHeight > big.clientHeight + 40;
+  const updateZoomable = () => {
+    const z = box.classList.contains('is-actual');
+    box.classList.toggle('is-zoomable', z || canZoom());
+    big.title = box.classList.contains('is-zoomable') ? (z ? T.fit : T.zoom) : '';
+  };
+
+  const open = (btn, keyboard) => {
+    const img = btn.querySelector('img');
+    opener = btn;
+    box.classList.remove('is-actual');
+    big.src = img.dataset.zoomSrc || img.currentSrc || img.src;
+    big.alt = img.alt;
+    box.setAttribute('aria-label', img.alt);
+    box.hidden = false;
+    document.documentElement.classList.add('lightbox-open');
+    requestAnimationFrame(() => box.classList.add('is-open'));
+    if (big.complete) updateZoomable(); else big.onload = updateZoomable;
+    (keyboard ? closeBtn : box).focus({ preventScroll: true });
+  };
+  const close = () => {
+    box.classList.remove('is-open');
+    document.documentElement.classList.remove('lightbox-open');
+    setTimeout(() => { box.hidden = true; big.removeAttribute('src'); }, 250);
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element && e.target.closest('.cs-zoom');
+    if (btn) open(btn, e.detail === 0);
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', (e) => {
+    if (e.target === big) {
+      if (!box.classList.contains('is-zoomable')) return;
+      // toggle 100% ⇄ fit, keeping the clicked point under the pointer
+      const r = big.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      box.classList.toggle('is-actual');
+      updateZoomable();
+      if (box.classList.contains('is-actual')) {
+        scroller.scrollLeft = fx * big.offsetWidth - scroller.clientWidth / 2;
+        scroller.scrollTop = fy * big.offsetHeight - scroller.clientHeight / 2;
+      }
+      return;
+    }
+    if (e.target === box || e.target === scroller) close();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }   // only one control inside
+  });
+  window.addEventListener('resize', () => { if (!box.hidden) updateZoomable(); });
+})();
+
+// Personas (Nequi): three stacked cards. Clicking (or Enter/Space on) a card at the back swaps it
+// with the one in front; the cards glide between their places.
+(() => {
+  document.querySelectorAll('.cs-personas').forEach((fig) => {
+    const cards = [...fig.querySelectorAll('.cs-persona')];
+    fig.addEventListener('click', (e) => {
+      const card = e.target instanceof Element && e.target.closest('.cs-persona');
+      if (!card || card.dataset.slot === 'front') return;
+      const front = cards.find((c) => c.dataset.slot === 'front');
+      front.dataset.slot = card.dataset.slot;
+      card.dataset.slot = 'front';
+      cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+    });
+  });
+})();

@@ -62,8 +62,9 @@ window.preloaderDone = new Promise((resolve) => {
 
   // Leaving the hero (scroll down, while Nequi snaps up): reverse of the intro.
   // Scrolling back to the top plays the intro again.
-  let exitTl = null;
+  let exitTl = null, introTl = null, heroLines = [];
   const buildExit = (lines) => {
+    heroLines = lines;
     const fades = document.querySelectorAll('.hero__portrait, .hero__hello, .hero__note');
     const progress = exitTl ? exitTl.progress() : 0;
     if (exitTl) exitTl.kill();
@@ -83,6 +84,11 @@ window.preloaderDone = new Promise((resolve) => {
     const RETURN_AT = 0.5;   // 0 = at the very top, 1 = as soon as Nequi moves
     // Scroll position where Nequi sits centred (kept up to date on resize)
     const nequiCentred = ScrollTrigger.create({ trigger: '[data-case]', start: 'center center' });
+    // The hero is taller than the window (styles.css), so it can be scrolled a little before it leaves:
+    // the exit starts once ~85% of that free stretch has been scrolled.
+    const heroEl = document.querySelector('.hero');
+    const exitAt = () => Math.max(5, ((heroEl ? heroEl.offsetHeight : 0) - window.innerHeight) * 0.85);
+    const returnAt = () => Math.max(exitAt(), nequiCentred.start * RETURN_AT);
     ScrollTrigger.create({
       start: 0,
       end: 'max',
@@ -90,12 +96,38 @@ window.preloaderDone = new Promise((resolve) => {
         if (!exitTl) return;
         const y = self.scroll();
         // going down and leaving the top → hero exits
-        if (self.direction > 0 && y > 5) exitTl.timeScale(1).play();
+        if (self.direction > 0 && y > exitAt()) {
+          if (introTl && introTl.progress() < 1) introTl.progress(1);   // don't let the intro fight the exit (incl. its start delay)
+          exitTl.timeScale(1).play();
+        }
         // going up: bring the hero back once the snap is halfway to the top
         // (early enough that the screen isn't left empty, late enough to see it come in)
-        else if (self.direction < 0 && y < nequiCentred.start * RETURN_AT) exitTl.timeScale(1.2).reverse();
+        else if (self.direction < 0 && y < returnAt()) exitTl.timeScale(1.2).reverse();
       },
     });
+    // Safety net, decided by position rather than scroll direction. Opening the Home with a hash
+    // (e.g. index.html#work from a case study) jumps the page after the intro has started, and the
+    // hero could stay in its "exited" state at the top. Whenever scrolling stops near the top,
+    // make sure the hero is fully visible; when it stops further down, make sure it has exited.
+    const sync = () => {
+      if (!exitTl) return;
+      const y = window.scrollY;
+      if (y <= exitAt()) {
+        if (exitTl.progress() > 0) exitTl.timeScale(1.2).reverse();
+        else if (!(introTl && introTl.isActive())) {
+          gsap.set(heroLines, { y: 0 });
+          gsap.set('.hero__portrait, .hero__hello, .hero__note', { autoAlpha: 1 });
+        }
+      } else if (y >= returnAt() && exitTl.progress() < 1 && !(exitTl.isActive() && !exitTl.reversed())) {
+        if (introTl) introTl.progress(1);
+        exitTl.progress(1);
+      }
+    };
+    ScrollTrigger.addEventListener('scrollEnd', sync);
+    window.addEventListener('load', () => setTimeout(sync, 150));
+    window.addEventListener('pageshow', (e) => { if (e.persisted) setTimeout(sync, 50); });
+    window.addEventListener('hashchange', () => setTimeout(sync, 50));
+    window.heroSync = sync;
   }
 
   const run = () => {
@@ -122,6 +154,7 @@ window.preloaderDone = new Promise((resolve) => {
           gsap.set(intro, { autoAlpha: 1 });   // the exit timeline records these as its "visible" state
           gsap.set(lines, { y: 0 });
         }
+        introTl = scrolled ? null : tl;
         buildExit(lines);
         if (scrolled) exitTl.progress(1);
         gsap.set(title, { visibility: 'visible' });
@@ -567,8 +600,297 @@ window.preloaderDone = new Promise((resolve) => {
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;   // same page / external
     e.preventDefault();
+    if (a.closest('.lang-toggle')) {       // language switch: fade only
+      root.classList.add('is-lang');
+      try { sessionStorage.setItem('vt-lang', '1'); } catch (err) { /* ignore */ }
+    }
     root.classList.add('is-leaving');
     setTimeout(() => { location.href = url.href; }, 280);
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('is-leaving'); });   // back from the bfcache
+})();
+
+// Other projects: drag-to-scroll carousel + gallery pop-up (Figma 2727:161 / 2736:401)
+(() => {
+  const track = document.querySelector('.others__track');
+  if (!track) return;
+  const ES = document.documentElement.lang === 'es';
+  const T = ES
+    ? { close: 'Cerrar', prev: 'Imagen anterior', next: 'Imagen siguiente', of: 'de', thumb: 'Ver imagen' }
+    : { close: 'Close', prev: 'Previous image', next: 'Next image', of: 'of', thumb: 'Show image' };
+
+  // Images per project, in order. alt: [English, Spanish]
+  const img = (key, n, en, es) => ({ src: `assets/others/${key}-${n}.webp`, thumb: `assets/others/${key}-${n}-t.webp`, alt: ES ? es : en });
+  const PROJECTS = {
+    orm: { title: 'OMR', items: [
+      { video: 'assets/others/orm.mp4', poster: 'assets/others/orm-poster.webp',
+        alt: ES ? 'Recorrido en video por el sitio web del Osservatorio Museale Regionale' : 'Video walkthrough of the Osservatorio Museale Regionale website' } ] },
+    oiwc: { title: 'OIWC', items: [
+      img('oiwc', 1, 'Poster of a woman welcoming with open arms under the OIWC logo', 'Afiche de una mujer dando la bienvenida con los brazos abiertos bajo el logo de OIWC'),
+      img('oiwc', 2, 'OIWC street banners on a lamp post', 'Pendones de OIWC en un poste de la calle'),
+      img('oiwc', 3, 'OIWC billboard reading "Join us in an exciting journey"', 'Valla de OIWC que dice "Join us in an exciting journey"'),
+      img('oiwc', 4, 'OIWC staff ID badge on a lanyard', 'Carné de OIWC colgado de una cinta'),
+      img('oiwc', 5, 'OIWC business cards', 'Tarjetas de presentación de OIWC'),
+      img('oiwc', 6, 'Oslo International Welcome Center logo on red', 'Logo del Oslo International Welcome Center sobre rojo') ] },
+    inga: { title: 'Inga de Aponte Coffee', items: [
+      img('inga', 1, 'Inga de Aponte logo and brand mark', 'Logo y símbolo de Inga de Aponte'),
+      img('inga', 2, 'Inga de Aponte coffee bags with ancestral patterns', 'Empaques de café Inga de Aponte con patrones ancestrales'),
+      img('inga', 3, 'Inga de Aponte coffee packaging line-up', 'Línea de empaques de café Inga de Aponte'),
+      img('inga', 4, 'Coffee cup with the Inga de Aponte mark on coffee beans', 'Vaso de café con el símbolo de Inga de Aponte sobre granos de café'),
+      img('inga', 5, 'Inga de Aponte roll-up banner', 'Pendón de Inga de Aponte'),
+      img('inga', 6, 'Inga de Aponte symbol embroidered on a traditional garment', 'Símbolo de Inga de Aponte bordado en una prenda tradicional') ] },
+    sabe: { title: 'Sabe Soluciones', items: [
+      img('sabe', 1, 'Sabe logo: transit procedure experts', 'Logo de Sabe: expertos en trámites de tránsito'),
+      img('sabe', 2, 'Sabe ad with a smiling woman giving a thumbs up', 'Pieza de Sabe con una mujer sonriendo y el pulgar arriba'),
+      img('sabe', 3, 'Sabe ad about traffic camera fines', 'Pieza de Sabe sobre fotomultas'),
+      img('sabe', 4, 'Traffic officer next to the Sabe logo', 'Agente de tránsito junto al logo de Sabe'),
+      img('sabe', 5, 'Sabe business cards', 'Tarjetas de presentación de Sabe'),
+      img('sabe', 6, 'Car branded with the Sabe identity', 'Carro con la identidad de Sabe') ] },
+    kutukuney: { title: 'Kutukuney Maku', items: [
+      img('kutukuney', 1, 'Kutukuney Maku logo next to pancakes with honey', 'Logo de Kutukuney Maku junto a pancakes con miel'),
+      img('kutukuney', 2, 'Kutukuney Maku honey jar: honey from the Sierra Nevada', 'Frasco de miel Kutukuney Maku: miel de la Sierra Nevada'),
+      img('kutukuney', 3, 'Kutukuney Maku Instagram post and pattern', 'Publicación de Instagram y patrón de Kutukuney Maku') ] },
+  };
+
+  // --- marquee: duplicate the cards and let the list slide in a loop (styles.css) ---
+  // With reduced motion it stays a normal horizontal list you can scroll / drag.
+  const marquee = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (marquee) {
+    [...track.children].forEach((li) => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('button, a').forEach((el) => el.setAttribute('tabindex', '-1'));
+      track.appendChild(copy);
+    });
+    track.classList.add('is-marquee');
+
+    // Drifts left on its own. While the mouse is over it, the pointer steers it:
+    // right half → moves right, left half → moves left, faster towards the edges.
+    const BASE = -45;          // px/s when idle (negative = to the left)
+    const MAX = 160;           // px/s at the very edge while hovering
+    let x = 0, v = BASE, target = BASE, half = 0, last = performance.now(), hovering = false;
+    const measure = () => { half = track.scrollWidth / 2; };
+    measure();
+    window.addEventListener('resize', measure);
+    track.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovering = true;
+      const r = track.parentElement.getBoundingClientRect();
+      const n = ((e.clientX - r.left) / r.width) * 2 - 1;          // -1 (left edge) … 1 (right edge)
+      target = Math.abs(n) < 0.08 ? 0 : n * MAX;                  // small dead zone in the middle
+    });
+    track.addEventListener('pointerleave', () => { hovering = false; target = BASE; });
+
+    // Drag (mouse or touch) and horizontal scroll gestures (trackpad / tilt wheel / shift + wheel)
+    // move it by hand; after a drag it keeps the throw speed for a moment, then eases back.
+    let dragging = false, dragMoved = false, startX = 0, startOff = 0, lastX = 0, lastT = 0, flick = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; dragMoved = false;
+      startX = lastX = e.clientX; startOff = x; lastT = performance.now(); flick = 0;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!dragMoved && Math.abs(dx) > 6) {
+        dragMoved = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      }
+      if (!dragMoved) return;
+      x = startOff + dx;
+      const now = performance.now();
+      if (now > lastT) flick = (e.clientX - lastX) / ((now - lastT) / 1000);
+      lastX = e.clientX; lastT = now;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (dragMoved) v = Math.max(-1500, Math.min(1500, flick));   // keep the throw, then ease back
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    // a drag must not open the gallery
+    track.addEventListener('click', (e) => { if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; } }, true);
+    track.addEventListener('wheel', (e) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;                                             // vertical scrolling stays with the page
+      e.preventDefault();
+      x -= dx * (e.deltaMode === 1 ? 16 : 1);
+      v = 0;                                                       // pick up speed again smoothly afterwards
+    }, { passive: false });
+
+    const wrap = () => {
+      if (!half) return;
+      while (x <= -half) { x += half; startOff += half; }
+      while (x > 0) { x -= half; startOff -= half; }
+    };
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!dragging) {
+        const paused = track.matches(':focus-within') || document.documentElement.classList.contains('gallery-open');
+        const goal = paused ? 0 : (hovering ? target : BASE);
+        v += (goal - v) * Math.min(1, dt * 4);                     // ease towards the wanted speed
+        x += v * dt;
+      }
+      wrap();
+      if (half) track.style.transform = `translate3d(${x}px, 0, 0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // --- drag to scroll with the mouse (touch scrolls natively) ---
+  let down = false, moved = false, startX = 0, startLeft = 0;
+  track.addEventListener('pointerdown', (e) => {
+    if (marquee || e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+    if (moved) track.scrollLeft = startLeft - dx;
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    if (moved) {
+      // re-enable snapping and settle on the nearest card
+      const cards = [...track.children];
+      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const target = cards.reduce((best, c) => (Math.abs(c.offsetLeft - pad - track.scrollLeft) < Math.abs(best.offsetLeft - pad - track.scrollLeft) ? c : best), cards[0]);
+      track.classList.remove('is-dragging');
+      track.scrollTo({ left: target.offsetLeft - pad, behavior: 'smooth' });
+    }
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+  // --- gallery pop-up ---
+  const arrow = (d) => `<svg width="16" height="27" viewBox="0 0 16 27" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const g = document.createElement('div');
+  g.className = 'gallery';
+  g.hidden = true;
+  g.setAttribute('role', 'dialog');
+  g.setAttribute('aria-modal', 'true');
+  g.tabIndex = -1;
+  g.innerHTML = `
+    <button class="gallery__close" type="button">${T.close}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-linecap="round"/></svg></button>
+    <div class="gallery__stage">
+      <div class="gallery__media" aria-live="polite"></div>
+    </div>
+    <div class="gallery__bar">
+      <button class="gallery__nav gallery__nav--prev" type="button" aria-label="${T.prev}">${arrow('M15 1L1 13.5 15 26')}</button>
+      <ul class="gallery__thumbs" role="list"></ul>
+      <button class="gallery__nav gallery__nav--next" type="button" aria-label="${T.next}">${arrow('M1 1l14 12.5L1 26')}</button>
+    </div>`;
+  document.body.appendChild(g);
+  const media = g.querySelector('.gallery__media');
+  const thumbs = g.querySelector('.gallery__thumbs');
+  const prev = g.querySelector('.gallery__nav--prev');
+  const next = g.querySelector('.gallery__nav--next');
+  const close = g.querySelector('.gallery__close');
+  const bar = g.querySelector('.gallery__bar');   // arrows fixed at both sides of the thumbnails (Figma 2736:401)
+  let items = [], idx = 0, opener = null;
+
+  const show = (i) => {
+    idx = (i + items.length) % items.length;
+    const it = items[idx];
+    media.innerHTML = '';
+    if (it.video) {
+      const v = document.createElement('video');
+      Object.assign(v, { src: it.video, poster: it.poster, controls: true, muted: true, autoplay: true, loop: true, playsInline: true });
+      v.setAttribute('aria-label', it.alt);
+      media.appendChild(v);
+    } else {
+      const im = new Image();
+      im.alt = it.alt; im.decoding = 'async';
+      im.src = it.src;
+      media.appendChild(im);
+      // warm up the neighbours
+      [items[(idx + 1) % items.length], items[(idx - 1 + items.length) % items.length]].forEach((n) => { if (n && n.src) new Image().src = n.src; });
+    }
+    thumbs.querySelectorAll('.gallery__thumb').forEach((b, j) => b.setAttribute('aria-current', j === idx ? 'true' : 'false'));
+  };
+
+  const open = (key, btn, keyboard) => {
+    const p = PROJECTS[key];
+    if (!p) return;
+    items = p.items; opener = btn;
+    g.setAttribute('aria-label', p.title);
+    const many = items.length > 1;
+    bar.hidden = !many;
+    thumbs.innerHTML = many ? items.map((it, j) => `<li><button class="gallery__thumb" type="button" data-i="${j}" aria-label="${T.thumb} ${j + 1} ${T.of} ${items.length}"><img src="${it.thumb}" alt="" loading="lazy"></button></li>`).join('') : '';
+    show(0);
+    g.hidden = false;
+    document.documentElement.classList.add('gallery-open');
+    requestAnimationFrame(() => g.classList.add('is-open'));
+    (keyboard ? close : g).focus({ preventScroll: true });
+  };
+  const shut = () => {
+    if (g.hidden) return;
+    g.classList.remove('is-open');
+    document.documentElement.classList.remove('gallery-open');
+    const v = media.querySelector('video'); if (v) v.pause();
+    setTimeout(() => { g.hidden = true; media.innerHTML = ''; }, 300);
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  track.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element && e.target.closest('.other__card');
+    if (btn) open(btn.dataset.project, btn, e.detail === 0);
+  });
+  prev.addEventListener('click', () => show(idx - 1));
+  next.addEventListener('click', () => show(idx + 1));
+  thumbs.addEventListener('click', (e) => { const b = e.target instanceof Element && e.target.closest('.gallery__thumb'); if (b) show(+b.dataset.i); });
+  close.addEventListener('click', shut);
+  // click on the empty dark area closes, like "Let's talk"
+  g.addEventListener('click', (e) => { if (e.target === g || e.target === media || e.target.classList.contains('gallery__stage')) shut(); });
+  document.addEventListener('keydown', (e) => {
+    if (g.hidden) return;
+    if (e.key === 'Escape') shut();
+    else if (e.key === 'ArrowRight' && items.length > 1) show(idx + 1);
+    else if (e.key === 'ArrowLeft' && items.length > 1) show(idx - 1);
+    else if (e.key === 'Tab') {   // keep focus inside the dialog
+      const f = [...g.querySelectorAll('button, video')].filter((el) => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  // swipe on touch
+  let sx = null;
+  media.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  media.addEventListener('touchend', (e) => {
+    if (sx === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
+
+// Hero: the tool logos after the headline take turns in a single spot (Figma 2543:2015).
+(() => {
+  const slot = document.querySelector('.hero__tools');
+  if (!slot) return;
+  const icons = [...slot.querySelectorAll('.hero__tool')];
+  if (icons.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const cur = icons[i];
+    i = (i + 1) % icons.length;
+    const next = icons[i];
+    cur.classList.remove('is-active');
+    cur.classList.add('is-leaving');
+    next.classList.remove('is-leaving');
+    next.style.transition = 'none';               // start the newcomer from below without animating there
+    next.getBoundingClientRect();
+    next.style.transition = '';
+    next.classList.add('is-active');
+    setTimeout(() => cur.classList.remove('is-leaving'), 450);
+  }, 1300);
 })();

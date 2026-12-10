@@ -222,7 +222,7 @@ html:not(.page-case) .nav.is-hidden { transform: translateY(calc(-100% - 40px));
 
 .hero__title {
   margin-top: 46px;
-  max-width: 14.75em;           /* 869px at 59px */
+  max-width: 16.25em;           /* 958px at 59px — the headline box in Figma 2543:2027 */
   font-size: var(--h1);
   font-weight: 500;
   line-height: 1.2;
@@ -704,6 +704,11 @@ html.page-sketch { scroll-snap-type: none; }
 html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-right; }
 html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-left; }
 ::view-transition-group(site-nav), ::view-transition-group(site-cursor) { animation-duration: 0.65s; }
+/* Switching language (EN ⇄ ES of the same page): cross-fade only */
+html:active-view-transition-type(lang)::view-transition-old(root) { animation: vt-fade-out .35s ease both; }
+html:active-view-transition-type(lang)::view-transition-new(root) { animation: vt-fade-in .35s ease both; }
+@keyframes vt-fade-out { to   { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
 @keyframes vt-out-left  { to   { transform: translateX(-100%); } }
 @keyframes vt-in-right  { from { transform: translateX(100%); } }
 @keyframes vt-out-right { to   { transform: translateX(100%); } }
@@ -714,6 +719,12 @@ html:active-view-transition-type(back)::view-transition-new(root) { animation-na
   html.no-vt body { animation: page-in .5s cubic-bezier(.2, .7, .2, 1) both; }
   html.no-vt.is-leaving body { animation: page-out .3s cubic-bezier(.7, 0, .8, .4) both; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html.no-vt.lang-in body { animation-name: page-fade-in; }
+  html.no-vt.is-leaving.is-lang body { animation-name: page-fade-out; }
+}
+@keyframes page-fade-in  { from { opacity: 0; } }
+@keyframes page-fade-out { to   { opacity: 0; } }
 @keyframes page-in  { from { opacity: 0; transform: translateX(60px); } }
 @keyframes page-out { to   { opacity: 0; transform: translateX(-60px); } }
 
@@ -817,3 +828,239 @@ html.has-custom-cursor * { cursor: none !important; }
 html[lang="es"] .hero__note-text { white-space: nowrap; }   /* "Y fanático / del sketchbook": keep the two set lines */
 html[lang="es"] .about__title { max-width: none; width: max-content; }   /* the Spanish lines are a bit longer: never clip them inside the line masks */
 .nowrap { white-space: nowrap; }
+
+/* ---------- Other projects: carousel (Figma 2727:161) ---------- */
+.others {
+  --others-start: calc(max(0px, (100vw - var(--page-max)) / 2) + var(--gutter) + 23px);   /* card x=146 in the 1536 frame */
+  padding: 50px 0 160px;
+}
+.others__track {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 22px var(--others-start);               /* room for the card shadows; symmetric so the snap centres the cards */
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--others-start);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.others__track::-webkit-scrollbar { display: none; }
+.others__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.others__track.is-dragging .other__card { pointer-events: none; }
+
+/* 4 whole cards + a slice of the 5th: at 1536 this gives Figma's 315px card and a 66px peek */
+.other {
+  --peek: 66px;
+  flex: none;
+  width: max(220px, calc((100vw - var(--others-start) - 4 * 16px - var(--peek)) / 4));
+  scroll-snap-align: start;
+  display: flex;
+}
+.other__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--c-text);
+  font: inherit;
+  text-align: left;
+  cursor: inherit;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.other__card:hover { transform: translateY(-6px); }
+.other__card:focus-visible { outline: 2px solid var(--c-text); outline-offset: 4px; }
+.other__media { display: block; aspect-ratio: 315 / 326; overflow: hidden; background: #111; }
+.other__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.other__card:hover .other__media img { transform: scale(1.04); }
+.other__body { display: block; padding: 32px; letter-spacing: .5px; }
+.other__head { display: flex; flex-direction: column; gap: 12px; }
+.other__title, .other__tag { display: block; text-box: trim-both cap alphabetic; }
+.other__title { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.other__tag   { font-family: "Mulish", var(--f-sans); font-size: 12px; line-height: 1.66; }
+
+@media (max-width: 600px) {
+  .others { --others-start: var(--gutter); padding: 24px 0 96px; }
+  .other { width: calc(100vw - var(--others-start) - 16px - 56px); }   /* one card + a peek of the next */
+  .other__body { padding: 28px 24px; }
+}
+html:not(.page-case):not(.page-sketch) .others__inner { scroll-snap-align: center; }
+
+/* ---------- Other projects: gallery pop-up (Figma 2736:401) ---------- */
+.gallery {
+  position: fixed;
+  inset: 24px clamp(12px, 2.2vw, 44px);
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px 32px 32px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  opacity: 0;
+  transform: scale(.97);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.gallery[hidden] { display: none; }
+.gallery.is-open { opacity: 1; transform: none; }
+.gallery__close {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.66;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+.gallery__close svg { transition: transform .25s ease; }
+.gallery__close:hover svg { transform: rotate(90deg); }
+.gallery__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.gallery__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;   /* space between each arrow and the thumbnails */
+  justify-self: center;
+  max-width: 100%;
+  margin-top: 47px;
+}
+.gallery__nav {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  margin: 0 -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #464646;
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+}
+.gallery__nav:hover, .gallery__nav:focus-visible { color: #fff; }
+.gallery__nav--prev:hover { transform: translateX(-3px); }
+.gallery__nav--next:hover { transform: translateX(3px); }
+.gallery__media { flex: 0 1 auto; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.gallery__media img,
+.gallery__media video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+  animation: gallery-in .35s ease;
+}
+.gallery:focus { outline: none; }
+@keyframes gallery-in { from { opacity: 0; transform: translateY(8px); } }
+.gallery__thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.gallery__bar[hidden] { display: none; }
+.gallery__thumb {
+  display: block;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: .45;
+  transition: opacity .2s ease;
+}
+.gallery__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery__thumb:hover, .gallery__thumb[aria-current="true"] { opacity: 1; }
+.gallery button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html.gallery-open { overflow: hidden; }
+@media (max-width: 600px) {
+  .gallery { inset: 12px; padding: 18px 16px 22px; }
+  .gallery__bar { margin-top: 24px; gap: 16px; align-items: center; }
+  .gallery__thumbs { flex: 1; min-width: 0; }
+  .gallery__thumbs { gap: 8px; }
+  .gallery__thumb { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery, .gallery__media img, .gallery__media video { transition: none; animation: none; } }
+
+/* Tool logos after the headline (Figma 2543:2015): one slot, the logos take turns (main.js) */
+.hero__tools {
+  position: relative;
+  display: inline-block;
+  width: 0.78em;
+  height: 0.64em;
+  margin-left: 0.2em;
+  vertical-align: -0.03em;
+  overflow: hidden;
+}
+.hero__tool {
+  position: absolute;
+  inset: 0;
+  margin: auto 0;          /* left-aligned in the slot, so the gap after the text stays the same for every logo */
+  max-width: 100%;
+  height: auto;
+  opacity: 0;
+  transform: translateY(60%);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.hero__tool--claude  { width: 0.64em; }   /* Figma 2839:152: 38 / 34 / 46×28 / 36 / 38 px at 59px */
+.hero__tool--figma   { width: 0.58em; }
+.hero__tool--webflow { width: 0.78em; }
+.hero__tool--github  { width: 0.61em; }
+.hero__tool--vercel  { width: 0.64em; }
+.hero__tool.is-active  { opacity: 1; transform: none; }
+.hero__tool.is-leaving { opacity: 0; transform: translateY(-60%); }
+@media (prefers-reduced-motion: reduce) { .hero__tool { transition: none; } }
+
+/* English headline breaks before "great" on wide screens; narrow screens wrap naturally */
+@media (min-width: 992px) { .hero__ln { display: block; } }
+
+/* ---------- Other projects: title (Figma 2830:131) + marquee ---------- */
+.others { overflow-x: clip; }
+.others__title {
+  max-width: var(--page-max);
+  margin: 0 auto 26px;                 /* 48px to the cards (26 + the track's 22px shadow room) */
+  padding: 0 var(--gutter);
+  font-size: var(--h1);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .5px;
+}
+.others__sub { display: block; color: var(--c-muted); }
+@media (max-width: 600px) { .others__title { margin-bottom: 32px; } }
+
+/* Marquee: the card list is doubled (main.js) and slides left forever; hovering or focusing a card pauses it */
+.others__track.is-marquee {
+  width: max-content;
+  overflow: visible;
+  padding: 22px 16px 22px 0;           /* the trailing 16px makes one set + one gap exactly 50% → seamless loop */
+  margin-left: var(--others-start);
+  scroll-snap-type: none;
+  cursor: grab;
+  touch-action: pan-y;                 /* vertical swipes scroll the page, horizontal ones drag the marquee */
+  user-select: none;
+  will-change: transform;              /* moved by main.js: drifts left, follows the mouse, can be dragged */
+}
+.others__track.is-marquee.is-dragging { cursor: grabbing; }
+.others__track.is-marquee .other { scroll-snap-align: none; }   /* not a scroller any more: cards must not become page snap points */
+.others__track.is-marquee img { -webkit-user-drag: none; }
+.others__inner { padding-top: 22px; }   /* matches the track's 22px bottom shadow room, so the snapped block sits truly centred */

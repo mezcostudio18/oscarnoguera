@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
-  <link rel="stylesheet" href="case.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=86">
+  <link rel="stylesheet" href="case.css?v=48">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-anim');
@@ -22,6 +22,7 @@
     (function () {
       var root = document.documentElement;
       if (!('CSSViewTransitionRule' in window)) root.classList.add('no-vt');
+      try { if (sessionStorage.getItem('vt-lang')) { root.classList.add('lang-in'); sessionStorage.removeItem('vt-lang'); } } catch (e) {}
       try {   // arriving from another page of the portfolio: no preloader on the Home
         if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('no-preloader');
       } catch (e) {}
@@ -31,6 +32,12 @@
         if (act && act.entry) {
           if (act.navigationType === 'traverse' && act.from) back = act.entry.index < act.from.index;
           else back = /\/(index(-es)?\.html)?$/.test(new URL(act.entry.url).pathname);
+        }
+        // EN ⇄ ES of the same page: just a cross-fade, no slide
+        var base = function (u) { return new URL(u, location.href).pathname.replace(/-es(\.html)$/, '$1').replace(/\/$/, '/index.html'); };
+        if (act && act.from && act.entry && act.navigationType !== 'traverse' && base(act.from.url) === base(act.entry.url)) {
+          e.viewTransition.types.add('lang');
+          return;
         }
         e.viewTransition.types.add(back ? 'back' : 'forward');
       });
@@ -160,7 +167,7 @@
         <div class="cs-block">
         <h3 class="cs-h3">Affinity mapping</h3>
         <figure class="cs-fig cs-fig--bleed cs-fig--pan">
-          <img src="assets/nequi/affinity.webp" width="1576" height="799" loading="lazy" alt="Affinity map of user reviews and interview notes grouped into six themes: interaction patterns, security, accessibility and cognitive load, mental models, operational friction, and navigation and information architecture">
+          <img data-zoom data-zoom-src="assets/zoom/nequi-affinity.webp" src="assets/nequi/affinity.webp" width="1576" height="799" loading="lazy" alt="Affinity map of user reviews and interview notes grouped into six themes: interaction patterns, security, accessibility and cognitive load, mental models, operational friction, and navigation and information architecture">
         </figure>
         </div>
 
@@ -177,7 +184,7 @@
           <p>In this scenario, participants were asked to send money to a specific phone number. While frequent users completed the task quickly, less experienced users struggled to navigate the flow. When prompted midway to switch sending methods, even experienced users seemed confused and restarted the entire process from scratch.</p>
         </div>
         <figure class="cs-fig cs-fig--pan">
-          <img src="assets/nequi/usability.webp" width="1210" height="397" loading="lazy" alt="Legacy send-money flow, screen by screen, with usability notes: Log in, Dashboard, Select action, Select form, Payment form, Confirmation, Ticket">
+          <img data-zoom data-zoom-src="assets/zoom/nequi-usability.webp" src="assets/nequi/usability.webp" width="1210" height="397" loading="lazy" alt="Legacy send-money flow, screen by screen, with usability notes: Log in, Dashboard, Select action, Select form, Payment form, Confirmation, Ticket">
         </figure>
         </div>
 
@@ -200,8 +207,13 @@
           <h3 class="cs-h3">An app for everyone</h3>
           <p>Nequi’s mission is to help people build a healthier relationship with money, meaning the app must be accessible to nearly everyone. To design across that entire spectrum, I defined key user personas representing diverse levels of tech literacy, visual accessibility, and everyday financial needs.</p>
         </div>
-        <figure class="cs-fig cs-fig--personas">
-          <img src="assets/nequi/personas.webp" width="930" height="474" loading="lazy" alt="Three personas: Sofia, 20, university student who operates cashless and needs control to budget and save; Carlos, 38, working professional; Esperanza, 60, retired grandmother who struggles with small text and fears losing money digitally">
+        <figure class="cs-fig cs-fig--personas cs-personas" role="group" aria-label="Personas: Sofia, Carlos and Esperanza">
+          <div class="cs-personas__stack">
+            <button class="cs-persona" type="button" data-slot="left" aria-label="Show Carlos in front" aria-pressed="false"><img src="assets/nequi/persona-carlos.webp" width="1354" height="674" loading="lazy" alt="Carlos, 38, working professional. Lives with his wife, medium tech proficiency. Keeps cash for emergencies and uses Nequi at neighborhood shops and local transit. Needs a clear way to monitor his cash flow. Pain points: unpredictable menu patterns and no instant cash-flow view. Quote: “Why does it take so long to pay? Isn’t it supposed to make it easier?”"></button>
+            <button class="cs-persona" type="button" data-slot="right" aria-label="Show Esperanza in front" aria-pressed="false"><img src="assets/nequi/persona-esperanza.webp" width="1354" height="674" loading="lazy" alt="Esperanza, 60, retired grandmother. Lives with her husband, low tech proficiency. Receives family allowance transfers via Nequi but prefers physical cash. Needs simple, predictable routines. Pain points: struggles to read small text, is afraid of losing money digitally, gets stranded when the app crashes. Quote: “I wish transactions were like in the good old times.”"></button>
+            <button class="cs-persona" type="button" data-slot="front" aria-label="Show Sofia in front" aria-pressed="true"><img src="assets/nequi/persona-sofia.webp" width="1354" height="674" loading="lazy" alt="Sofia, 20, university student. Lives with roommates, high tech proficiency. Operates cashless, using Nequi for daily micro-mobility and splitting group bills. Needs financial control to budget, save and track funds. Quote: “I thought I had money in my Nequi, but actually it was hidden. I don’t really have control of it.”"></button>
+          </div>
+          <figcaption class="cs-personas__hint">Click a card to bring it to the front.</figcaption>
         </figure>
         </div>
     </section>
@@ -244,12 +256,12 @@
         <li><b>E – Home screen widget:</b> A home-screen widget that opens the Nequi transfer form in one tap.</li>
       </ul>
       <figure class="cs-block cs-fig cs-fig--md cs-fig--pan">
-        <img src="assets/nequi/wireflow.webp" width="829" height="281" loading="lazy" alt="Wireflow for option B: open app, log in, dashboard, payment form loaded with Nequi by default, optional change of form, confirmation, ticket and send ticket">
+        <img data-zoom data-zoom-src="assets/zoom/nequi-wireflow.webp" src="assets/nequi/wireflow.webp" width="829" height="281" loading="lazy" alt="Wireflow for option B: open app, log in, dashboard, payment form loaded with Nequi by default, optional change of form, confirmation, ticket and send ticket">
         <figcaption>I evaluated the options in a matrix against three criteria: impact, security, and effort. Option B was the one with better balance.</figcaption>
       </figure>
       <div class="cs-block cs-pair">
-        <img src="assets/nequi/sketches.webp" width="386" height="391" loading="lazy" alt="Paper sketches of dashboard and payment flow ideas">
-        <img src="assets/nequi/whiteboard.webp" width="754" height="391" loading="lazy" alt="Mid-fidelity wireframes of the payment flow iterations in Figma">
+        <img data-zoom src="assets/nequi/sketches.webp" width="386" height="391" loading="lazy" alt="Paper sketches of dashboard and payment flow ideas">
+        <img data-zoom src="assets/nequi/whiteboard.webp" width="754" height="391" loading="lazy" alt="Mid-fidelity wireframes of the payment flow iterations in Figma">
       </div>
     </section>
 
@@ -394,7 +406,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=49" defer></script>
-  <script src="case.js?v=38" defer></script>
+  <script src="main.js?v=61" defer></script>
+  <script src="case.js?v=40" defer></script>
 </body>
 </html>
