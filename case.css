@@ -85,25 +85,6 @@
 .cs-text { max-width: 471px; }
 .cs-text--wide { max-width: 693px; }
 
-/* ---------- Navbar on case pages: frosted pill so it reads over the banner (Figma 2665:242) ---------- */
-.page-case .nav.is-hidden { transform: translateY(calc(-100% - 40px)); }   /* slides up out of the window */
-@media (prefers-reduced-motion: reduce) { .page-case .nav { transition: none; } }
-/* The pill's padding is subtracted so the links sit exactly where they are on the Home */
-.page-case .nav {
-  --pad-y: 15.5px;
-  --pad-x: 24px;
-  top: calc(35px - var(--pad-y));
-  padding: var(--pad-y) var(--pad-x); /* 42px tall pill, like Figma */
-  position: fixed;                     /* stays with the reader; hides while scrolling down (case.js) */
-  z-index: 60;
-  right: calc(max(0px, (100vw - var(--page-max)) / 2) + max(4px, clamp(20px, 4.43vw, 68px) - var(--pad-x)));
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(9.4px);
-  backdrop-filter: blur(9.4px);
-}
-
 /* ---------- Reading progress bar (Figma 2655:210): fixed at the bottom, shows from the end of the banner
    to the end of the case study ---------- */
 .cs-progress {
@@ -432,7 +413,6 @@
 
 @media (max-width: 991px) {
   .cs { --s-section: 120px; --s-block: 72px; --s-head: 56px; --s-band: 72px; --s-visual: 64px; --s-visual-tight: 40px; }
-  .page-case .nav { --pad-y: 10px; --pad-x: 16px; }
   .cs-overview { grid-template-columns: minmax(0, 1fr); }
   .cs-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
   .cs-timeline li:nth-child(2) .cs-timeline__dot::after { display: none; }
@@ -447,7 +427,6 @@
 }
 
 @media (max-width: 600px) {
-  .page-case .nav { top: calc(24px - var(--pad-y)); gap: 20px; }
   .cs { --s-section: 96px; --s-block: 56px; --s-head: 40px; --s-title: 28px; --s-sub: 24px; --s-text: 16px; --s-tight: 32px; --s-band: 56px; --s-visual: 48px; --s-visual-tight: 32px; }
   .cs-year { font-size: 18px; }
   .cs-h3 { font-size: 20px; }
@@ -721,21 +700,6 @@ html[lang="es"] .cs-test-band--1 .cs-note { margin-top: 16px; }   /* closer to t
   .cs-results--test { flex-direction: column; }
 }
 
-/* Language toggle over the banner: same frosted pill as the nav, padding subtracted so the text lines up */
-.page-case .lang-toggle {
-  top: calc(76px - 10px);
-  right: calc(clamp(20px, 4.43vw, 68px) - 14px);
-  padding: 10px 14px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(9.4px);
-  backdrop-filter: blur(9.4px);
-  text-box: none;
-  line-height: 1;
-}
-@media (max-width: 600px) { .page-case .lang-toggle { top: 66px; } }
-@media (max-width: 600px) { html[lang="es"].page-case .nav { gap: 13px; } }
-@media (max-width: 380px) { html[lang="es"].page-case .nav { gap: 10px; font-size: 15px; } }
 
 /* ---------- Zoomable images + light-box ---------- */
 .cs-zoom {

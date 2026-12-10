@@ -34,15 +34,8 @@ html {
 /* No CSS smooth scrolling: it breaks GSAP ScrollTrigger's measurements when a page opens
    already scrolled (e.g. index.html#nequi). In-page links scroll smoothly via main.js instead. */
 
-/* Custom cursor (Figma node 2543:2133). Hotspot = arrow tip.
-   1) CSS fallback: the SVG inlined as a data URI (works on file:// too).
-   2) main.js swaps it for a real element that follows the mouse (ready for GSAP). */
-html, body {
-  cursor: url("data:image/svg+xml,%3Csvg%20width%3D%2221%22%20height%3D%2223%22%20viewBox%3D%220%200%2021%2023%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M14.5389%2021.3731L17.3869%2019.2558L12.4913%2013.3131C12.0979%2012.8355%2012.2282%2012.1188%2012.7647%2011.8103L16.368%209.73843C17.0628%209.33889%2017.0288%208.32517%2016.3087%207.97314L1.85012%200.904503C1.10017%200.537863%200.257658%201.1972%200.433294%202.01329L3.84997%2017.8887C4.02922%2018.7216%205.10125%2018.9632%205.62044%2018.2878L7.75972%2015.5045C8.17667%2014.9621%209.00302%2014.9891%209.38359%2015.5577L13.1112%2021.1268C13.4292%2021.6019%2014.0801%2021.7142%2014.5389%2021.3731Z%22%20fill%3D%22%23FAFA2C%22/%3E%3Cpath%20d%3D%22M20%2018.8L16.5389%2021.3731C16.0801%2021.7142%2015.4292%2021.6019%2015.1112%2021.1268L11.4022%2015.5854C11.0163%2015.009%2010.1752%2014.9909%209.76486%2015.5501L7.27607%2018.9422C6.75856%2019.6476%205.64878%2019.3953%205.48704%2018.5356L2.36846%201.95859C2.21635%201.15003%203.0513%200.513967%203.79043%200.875324L18.1475%207.89434C18.8979%208.26118%2018.8945%209.33181%2018.1418%209.69388L14.5024%2011.4446C13.916%2011.7267%2013.7509%2012.4848%2014.167%2012.9851L20%2020%22%20stroke-linecap%3D%22round%22%20stroke%3D%22black%22/%3E%3C/svg%3E") 2 1, auto;
-}
-a, button, [role="button"], label, summary, select {
-  cursor: url("data:image/svg+xml,%3Csvg%20width%3D%2233%22%20height%3D%2233%22%20viewBox%3D%220%200%2030%2030%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M7.0124%2019.3552C6.71247%2017.757%209.67827%2017.6846%2012.0794%2018.0041C10.9715%2016.2606%209.39961%2013.7861%208.55245%2012.4528C7.18535%2010.3012%204.91272%207.65667%206.6008%206.5841C7.78215%205.83351%2010.357%208.64603%2012.4483%2011.7476C11.9007%2010.4852%2011.9754%209.68552%2012.9265%209.08122C13.5324%208.69624%2014.2889%209.24903%2015.0185%2010.1569C14.5717%209.03254%2014.6853%208.28634%2015.4586%207.47237C16.2783%206.60958%2017.718%208.21133%2018.8398%209.89077C17.6269%207.66919%2017.9221%207.09189%2018.949%206.43943C20.8364%205.24028%2025.8857%2012.6951%2026.1888%2017.834C26.492%2022.9728%2020.0549%2025.878%2015.9448%2023.1579C12.5832%2020.9332%207.50906%2022.0016%207.0124%2019.3552Z%22%20fill%3D%22%23FAFA2C%22/%3E%3Cpath%20d%3D%22M13.1087%2018.4007C10.9489%2017.7984%205.61507%2017.2381%206.0124%2019.3552C6.50906%2022.0016%2011.5832%2020.9332%2014.9448%2023.1579C19.0549%2025.878%2025.492%2022.9728%2025.1888%2017.834C24.8857%2012.6951%2019.8364%205.24028%2017.949%206.43943C16.683%207.24384%2016.5291%207.93401%2018.9424%2011.7322C17.9211%209.81406%2015.5946%206.27671%2014.4586%207.47237C13.0387%208.96696%2013.8431%2010.233%2016.2564%2014.0312C15.3758%2012.0237%2013.277%208.22317%2011.9265%209.08122C10.2384%2010.1538%2011.311%2011.8419%2013.7243%2015.6401C11.8224%2011.7144%207.28888%205.51154%205.6008%206.5841C3.91272%207.65667%206.18535%2010.3012%207.55245%2012.4528C8.62498%2014.1408%2010.8591%2017.6579%2011.8427%2019.2051%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22black%22/%3E%3C/svg%3E") 6 7, pointer;   /* hand from Figma node 2650:202 at 110%, hotspot = fingertip */
-}
+/* Normal system cursor; clickable things get the usual hand */
+a, button, [role="button"], label, summary, select { cursor: pointer; }
 
 body {
   margin: 0;
@@ -63,7 +56,7 @@ ul { padding: 0; list-style: none; }
 
 /* Figma trims text boxes to cap-height / baseline. Matches in Chrome/Safari. */
 .trim,
-.nav a, .hero__title, .case__title, .case__desc, .case__role,
+.hero__title, .case__title, .case__desc, .case__role,
 .case__stats dt, .case__stats dd, .case__time {
   text-box: trim-both cap alphabetic;
 }
@@ -110,93 +103,141 @@ html.is-loading { overflow: hidden; }
   .preloader__pulse, .preloader__face { animation: none; }
 }
 
-/* ---------- Header / nav ---------- */
-.site-header {
-  position: relative;
-  max-width: var(--page-max);
-  margin: 0 auto;
-}
-.nav {
-  position: absolute;
-  top: 35px;
-  right: clamp(20px, 4.43vw, 68px);   /* 68px at 1536 */
-  display: flex;
-  gap: 32px;
-  font-family: var(--f-hand);
-  font-size: 16px;            /* same as "And sketch-book freak" */
-  line-height: 1.66;
-  z-index: 5;
-}
-.nav a {
-  display: inline-block;
-  text-decoration: none;
-  transition: transform .2s ease;
-}
-.nav a:hover,
-.nav a:focus-visible { transform: translateY(-3px); }
-.nav a { white-space: nowrap; }
-@media (max-width: 600px) { html[lang="es"] .nav { gap: 13px; } }
-@media (max-width: 380px) { html[lang="es"] .nav { gap: 10px; font-size: 15px; } }
-
-/* Language toggle (Figma 2721:1850): "EN / ES" in Mynerve 16, right-aligned under the nav; the active
-   language is black, the other grey. It sits in the header and scrolls away with the page. */
-.lang-toggle {
-  position: absolute;
-  top: 76px;                          /* 41px under the nav text, like Figma */
-  right: clamp(20px, 4.43vw, 68px);
-  z-index: 5;
-  margin: 0;
-  font-family: var(--f-hand);
-  font-size: 16px;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-  white-space: nowrap;
-}
-.lang-toggle a { color: var(--c-muted); text-decoration: none; display: inline-block; transition: color .2s ease, transform .2s ease; }
-.lang-toggle a[aria-current] { color: var(--c-text); }
-.lang-toggle a:hover, .lang-toggle a:focus-visible { color: var(--c-text); transform: translateY(-2px); }
-@media (max-width: 600px) { .lang-toggle { top: 62px; } }
-
-/* Home: the nav stays fixed, slides up out of the window while scrolling down and back in when scrolling up
-   (main.js). Away from the top it gets the same frosted pill as the case pages, so it reads over the cards;
-   its padding is subtracted from top/right so the links never move. */
-html:not(.page-case) .nav {
-  --pad-y: 0px;
-  --pad-x: 0px;
+/* ---------- Header / navbar (Figma 2543:2015) ----------
+   One frosted pill across the top: "Oscar Noguera" left, the links centred, language + "Download CV" right.
+   It stays fixed, slides up out of the window while scrolling down and back in when scrolling up (main.js / case.js). */
+.site-header { position: relative; z-index: 60; }
+.topbar {
   position: fixed;
   z-index: 60;
-  top: calc(35px - var(--pad-y));
-  right: calc(max(0px, (100vw - var(--page-max)) / 2) + clamp(20px, 4.43vw, 68px) - var(--pad-x));
-  padding: var(--pad-y) var(--pad-x);
+  top: 30px;
+  left: 50%;
+  width: min(calc(100% - 2 * clamp(12px, 4.04vw, 62px)), calc(var(--page-max) - 124px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 6px 6px 6px 27.5px;        /* 55px tall pill: the "O" of the brand starts at the centre of its rounded end */
   border-radius: 100px;
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
-}
-html:not(.page-case) .nav.is-floating {
-  --pad-y: 15.5px;
-  --pad-x: 24px;
   background: rgba(255, 255, 255, 0.5);
   -webkit-backdrop-filter: blur(9.4px);
   backdrop-filter: blur(9.4px);
+  font-family: var(--f-hand);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
-html:not(.page-case) .nav.is-hidden { transform: translateY(calc(-100% - 40px)); }
-@media (max-width: 991px) { html:not(.page-case) .nav.is-floating { --pad-y: 10px; --pad-x: 16px; } }
-@media (max-width: 600px) { html:not(.page-case) .nav { top: calc(24px - var(--pad-y)); } }
-@media (prefers-reduced-motion: reduce) { html:not(.page-case) .nav { transition: none; } }
+.topbar.is-hidden { transform: translate(-50%, calc(-100% - 40px)); }
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
+.topbar__brand {
+  margin-right: auto;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease;
+}
+.nav {
+  display: flex;
+  gap: 32px;
+  line-height: normal;
+}
+.nav a, .topbar__brand { display: inline-block; text-decoration: none; white-space: nowrap; transition: transform .2s ease; }
+.topbar__end {
+  display: flex;
+  align-items: center;
+  gap: 38px;                          /* EN / ES → Download CV (Figma) */
+  margin-left: 51px;                  /* last link → EN / ES */
+}
+
+/* Hover: a hand-drawn line draws itself just under the text, left to right (stretched to the link width) */
+.nav a, .topbar__brand { position: relative; }
+.nav a::after, .topbar__brand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: url("assets/svg/link-line.svg") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .35s cubic-bezier(.65, 0, .35, 1);
+}
+.nav a:hover::after, .nav a:focus-visible::after,
+.topbar__brand:hover::after, .topbar__brand:focus-visible::after { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .nav a::after, .topbar__brand::after { transition: none; } }
+.lang-toggle { margin: 0; white-space: nowrap; line-height: normal; }
+.lang-toggle a { color: rgba(0, 0, 0, 0.475);   /* black at 47.5% = #868686 on white */
+   text-decoration: none; display: inline-block; transition: color .2s ease, transform .2s ease; }
+.lang-toggle a[aria-current] { color: var(--c-text); }
+.lang-toggle a:hover, .lang-toggle a:focus-visible { color: var(--c-text); transform: translateY(-2px); }
+.topbar__cv {
+  display: inline-block;
+  padding: 16px 24px;
+  border-radius: 100px;
+  background: #000;
+  color: #fff;
+  font-family: "Mulish", var(--f-sans);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.66;
+  text-box: trim-both cap alphabetic;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.topbar__cv:hover, .topbar__cv:focus-visible { transform: translateY(-2px); background: #2a2a2a; }
+
+/* Tablet: the links move to a second row inside the bar */
+@media (max-width: 991px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand end" "nav nav";
+    row-gap: 6px;
+    padding: 6px 6px 10px 22px;
+    border-radius: 28px;
+  }
+  .topbar__brand { grid-area: brand; }
+  .topbar__end { grid-area: end; gap: 18px; margin-left: 0; }
+  .nav { grid-area: nav; justify-self: center; gap: 28px; }
+}
+@media (max-width: 600px) {
+  .topbar { top: 16px; padding-left: 16px; }
+  .topbar__cv { padding: 12px 18px; font-size: 15px; }
+  .topbar__cv-long { display: none; }   /* just "CV" on phones */
+  .nav { gap: 20px; }
+  html[lang="es"] .nav { gap: 13px; }
+}
+@media (max-width: 380px) {
+  .topbar__brand { font-size: 15px; }
+  html[lang="es"] .nav { gap: 10px; font-size: 15px; }
+}
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
   max-width: var(--page-max);
+  min-height: max(640px, 100svh);
   margin: 0 auto;
-  padding: 88px var(--gutter) 0;
+  padding: 130px clamp(20px, 5.21vw, 80px) 40px;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Portrait to the left of the text (Figma: portrait at 196px, text column at 312px, 977px wide) */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 55.75rem);
+  column-gap: 27px;
+  align-items: start;
+  margin: auto 0;
+  padding-left: clamp(0px, 8.33vw, 128px);  /* text column at 365px on a 1536px screen */
+  padding-bottom: 40px;
+}
 .hero__portrait {
-  width: 164px;
-  margin-left: -12px;          /* portrait sits 12px left of the text column */
+  width: 130px;
+  margin-top: -6px;            /* top of the face lines up with "Hi! I'm Oscar" */
 }
 
-.hero__text { margin-top: 37px; }
+.hero__text { min-width: 0; }
 
 .hero__hello {
   font-family: var(--f-hand);
@@ -221,9 +262,11 @@ html:not(.page-case) .nav.is-hidden { transform: translateY(calc(-100% - 40px));
 }
 
 .hero__title {
-  margin-top: 46px;
-  max-width: 16.25em;           /* 958px at 59px — the headline box in Figma 2543:2027 */
+  --h1: clamp(30px, 3.19vw, 49px);   /* 49px at 1536 (Figma 2543:2027); the "sketch-book" note scales with it */
+  margin-top: 33px;
+  max-width: 18.2em;            /* 892px at 49px */
   font-size: var(--h1);
+  letter-spacing: 0.5px;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -243,7 +286,8 @@ html:not(.page-case) .nav.is-hidden { transform: translateY(calc(-100% - 40px));
 
 html.js-reveal .hero__title,
 html.js-reveal .hero__portrait,
-html.js-reveal .hero__hello { visibility: hidden; }
+html.js-reveal .hero__hello,
+html.js-reveal .hero__bottom { visibility: hidden; }
 .hero__tagline { display: block; color: var(--c-muted); }
 .hero__dot { color: var(--c-text); }
 
@@ -511,13 +555,12 @@ html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took
 
 /* Mobile */
 @media (max-width: 600px) {
-  .nav { top: 24px; gap: 20px; }
-
-  .hero { padding-top: 72px; }
-  .hero__portrait { width: 120px; margin-left: -8px; }
-  .hero__text { margin-top: 28px; }
+  .hero { padding-top: 130px; padding-bottom: 28px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); padding: 0 0 32px; }
+  .hero__portrait { width: 104px; margin: 0 0 24px -6px; }
   .hero__hello { font-size: 20px; }
-  .hero__title { margin-top: 32px; }
+  .hero__title { margin-top: 26px; }
+  .hero__bottom { justify-content: center; }
   .hero__note { display: none; }   /* annotation needs width to breathe */
 
   .case-progress { margin: 72px auto 40px; gap: 16px; }
@@ -593,46 +636,77 @@ html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took
 .site-footer {
   width: min(1248px, 100% - 2 * var(--gutter));
   margin: 0 auto;
-  padding: 150px 0 61px;              /* 150px after the last content, 61px under the portrait */
+  padding: 150px 0 72px;              /* 150px after the last content, 72px under the links */
 }
 .footer-nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  font: 400 24px/31px var(--f-hand);
 }
-.footer-nav a { text-decoration: none; display: inline-block; transition: transform .2s ease; }
-.footer-nav a:hover, .footer-nav a:focus-visible { transform: translateY(-3px); }
+/* Outlined pill buttons (Figma 2877:3013): Back / To the top / Next */
+.footer-nav__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border: 1px solid #000;
+  border-radius: 100px;
+  font: 400 16px/1.66 "Mulish", var(--f-sans);
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+.footer-nav__btn > span { text-box: trim-both cap alphabetic; }
+.footer-nav__btn:hover, .footer-nav__btn:focus-visible { background: #000; color: #fff; }
+.footer-nav__arrow { flex: none; width: 15px; height: 15px; margin: -2px 0; overflow: visible; }   /* doesn't make the pill taller than the text-only one */
+/* Hover on Back / Next: a thumbnail of that project appears 24px above the button */
+.footer-nav__thumb {
+  position: absolute;
+  bottom: calc(100% + 24px);
+  width: 295px;
+  max-width: none;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.footer-nav__back .footer-nav__thumb { left: 0; }
+.footer-nav__next .footer-nav__thumb { right: 0; }
+.footer-nav__btn:hover .footer-nav__thumb,
+.footer-nav__btn:focus-visible .footer-nav__thumb { opacity: 1; transform: none; }
+@media (hover: none) { .footer-nav__thumb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .footer-nav__thumb { transition: none; } }
 .footer-nav__back { justify-self: start; }
 .footer-nav__top { justify-self: center; }
 .footer-nav__next { justify-self: end; }
-.site-footer__rule { margin: 56px 0 0; border: 0; border-top: 1px solid #cbc9c9; }
-.site-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; }
-.site-footer__contact { margin-top: 83px; }
-.site-footer__name { position: relative; display: inline-block; padding-left: 9px; font: 400 24px/31px var(--f-hand); }
-.site-footer__name img { position: absolute; left: 0; top: 12px; width: 175px; height: auto; z-index: -1; }
-.site-footer__links { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 19px; }
+.site-footer__rule { margin: 52px 0 0; border: 0; border-top: 1px solid #cbc9c9; }
+/* Name and contact links centred under the rule (Figma 2879:4250) */
+.site-footer__contact { display: flex; flex-direction: column; align-items: center; margin-top: 43px; text-align: center; }
+.site-footer__name { font: 400 24px/31px var(--f-hand); letter-spacing: 0.5px; }
+.site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin-top: 20px; }
 .site-footer__links a {
   display: flex;
   align-items: center;
   gap: 9px;
   font: 400 16px/26px var(--f-sans);
+  letter-spacing: 0.5px;
   text-decoration: none;
   transition: transform .2s ease;
 }
 .site-footer__links a:hover, .site-footer__links a:focus-visible { transform: translateY(-2px); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer__ic { width: 24px; display: flex; justify-content: center; flex: none; }
-.site-footer__face { width: 116px; height: auto; margin: 49px -10px 0 24px; flex: none; }   /* sits 10px past the right edge, like Figma */
-.site-footer__name { isolation: isolate; }
 
 @media (max-width: 600px) {
   .site-footer { padding: 96px 0 40px; }
-  .footer-nav { font-size: 20px; }
+  .footer-nav { gap: 8px; }
+  .footer-nav__btn { padding: 12px 16px; gap: 10px; font-size: 14px; }
   .site-footer__rule { margin-top: 40px; }
-  .site-footer__bottom { flex-direction: column-reverse; }   /* portrait above the name, so the email fits on one line */
-  .site-footer__face { width: 84px; margin: 40px 0 0; }
-  .site-footer__contact { margin-top: 24px; }
-  .site-footer__links { flex-direction: column; }
+  .site-footer__contact { margin-top: 32px; }
 }
 
 /* ---------- Sketchbook page (Figma node 2717:1785): title + bento grid ---------- */
@@ -691,19 +765,18 @@ html.page-sketch { scroll-snap-type: none; }
 
 /* ---------- Page transitions ----------
    Pages push each other sideways: the new one slides in from the right while the old one slides out to the
-   left; going Home / back in history does the opposite. The navbar and cursor stay put on top. */
+   left; going Home / back in history does the opposite. The navbar stays put on top. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
-.nav { view-transition-name: site-nav; }
-.cursor { view-transition-name: site-cursor; }
+.topbar { view-transition-name: site-nav; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: 0.65s cubic-bezier(.75, 0, .2, 1) both; mix-blend-mode: normal; }
 ::view-transition-old(root) { animation-name: vt-out-left; }
 ::view-transition-new(root) { animation-name: vt-in-right; }
 html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-right; }
 html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-left; }
-::view-transition-group(site-nav), ::view-transition-group(site-cursor) { animation-duration: 0.65s; }
+::view-transition-group(site-nav) { animation-duration: 0.65s; }
 /* Switching language (EN ⇄ ES of the same page): cross-fade only */
 html:active-view-transition-type(lang)::view-transition-old(root) { animation: vt-fade-out .35s ease both; }
 html:active-view-transition-type(lang)::view-transition-new(root) { animation: vt-fade-in .35s ease both; }
@@ -731,31 +804,23 @@ html:active-view-transition-type(lang)::view-transition-new(root) { animation: v
 /* Coming from another page of the site: no preloader */
 html.no-preloader .preloader { display: none; }
 
-/* JS cursor: the Figma elements follow the mouse.
-   Arrow (node 2543:2133) by default, hand (node 2650:202) over anything clickable. */
-.cursor {
+.cursor-ring {
   position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 9999;
-  width: 0;
-  height: 0;
+  left: -8px;
+  top: -8px;
+  z-index: 9998;
+  width: 16px;
+  height: 16px;
+  background: #feff57;
+  mix-blend-mode: multiply;            /* text under it stays readable, like a marker */
+  border-radius: 50%;
   pointer-events: none;
   opacity: 0;
+  transition: opacity .2s ease;
   will-change: transform;
 }
-.cursor.is-visible { opacity: 1; }
-.cursor img {
-  position: absolute;
-  max-width: none;
-}
-.cursor__arrow   { left: -2px; top: -1px; width: 21px; }    /* hotspot = arrow tip */
-.cursor__pointer { left: -6px; top: -7px; width: 33px; display: none; }   /* 110% of Figma size; hotspot = fingertip */
-.cursor.is-pointer .cursor__arrow   { display: none; }
-.cursor.is-pointer .cursor__pointer { display: block; }
+.cursor-ring.is-visible { opacity: 1; }
 
-html.has-custom-cursor,
-html.has-custom-cursor * { cursor: none !important; }
 
 /* ---------- Let's talk (Figma node 2704:1677) ----------
    Full-screen white layer: everything else disappears, only the portrait and its speech bubble remain.
@@ -1002,37 +1067,10 @@ html.gallery-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .gallery, .gallery__media img, .gallery__media video { transition: none; animation: none; } }
 
-/* Tool logos after the headline (Figma 2543:2015): one slot, the logos take turns (main.js) */
-.hero__tools {
-  position: relative;
-  display: inline-block;
-  width: 0.78em;
-  height: 0.64em;
-  margin-left: 0.2em;
-  vertical-align: -0.03em;
-  overflow: hidden;
-}
-.hero__tool {
-  position: absolute;
-  inset: 0;
-  margin: auto 0;          /* left-aligned in the slot, so the gap after the text stays the same for every logo */
-  max-width: 100%;
-  height: auto;
-  opacity: 0;
-  transform: translateY(60%);
-  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1);
-}
-.hero__tool--claude  { width: 0.64em; }   /* Figma 2839:152: 38 / 34 / 46×28 / 36 / 38 px at 59px */
-.hero__tool--figma   { width: 0.58em; }
-.hero__tool--webflow { width: 0.78em; }
-.hero__tool--github  { width: 0.61em; }
-.hero__tool--vercel  { width: 0.64em; }
-.hero__tool.is-active  { opacity: 1; transform: none; }
-.hero__tool.is-leaving { opacity: 0; transform: translateY(-60%); }
-@media (prefers-reduced-motion: reduce) { .hero__tool { transition: none; } }
-
-/* English headline breaks before "great" on wide screens; narrow screens wrap naturally */
-@media (min-width: 992px) { .hero__ln { display: block; } }
+/* Bottom of the hero (Figma 2543:2015): the tool logos, bottom right */
+.hero__bottom { display: flex; justify-content: flex-end; }
+.hero__tools { display: flex; align-items: center; gap: 12px; }
+.hero__tools img { display: block; height: auto; }
 
 /* ---------- Other projects: title (Figma 2830:131) + marquee ---------- */
 .others { overflow-x: clip; }

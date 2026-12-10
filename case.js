@@ -31,7 +31,7 @@
 
 // Navbar: slides up out of the window while scrolling down, slides back in as soon as you scroll up.
 (() => {
-  const nav = document.querySelector('.page-case .nav');
+  const nav = document.querySelector('.topbar');
   if (!nav) return;
   const THRESHOLD = 6;            // px of movement before it reacts (ignores tiny trackpad jitters)
   let lastY = window.scrollY;

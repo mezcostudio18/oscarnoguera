@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,300&family=Manrope:wght@400;500;600;700;800&family=Mulish:wght@400;600;700;800&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=86">
-  <link rel="stylesheet" href="case.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="case.css?v=49">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-anim');
@@ -48,12 +48,19 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About me</a>
-      <a href="sketchbook.html">Sketchbook</a>
-      <a href="index.html#contact">Let's talk</a>
-    </nav>
+    <div class="topbar">
+      <a class="topbar__brand" href="index.html">Oscar Noguera</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About me</a>
+        <a href="sketchbook.html">Sketchbook</a>
+        <a href="index.html#contact">Let's talk</a>
+      </nav>
+      <div class="topbar__end">
+        <p class="lang-toggle" aria-label="Language"><a href="mercado-libre.html" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true"> / </span><a href="mercado-libre-es.html" hreflang="es" lang="es">ES</a></p>
+        <a class="topbar__cv" href="assets/cv/Oscar-Noguera-CV.pdf" download><span class="topbar__cv-long">Download </span>CV</a>
+      </div>
+    </div>
   </header>
 
   <div class="cs-progress-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -367,32 +374,25 @@
 
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Page navigation">
-      <a class="footer-nav__back" href="index.html">Home</a>
-      <a class="footer-nav__top" href="#top">To the top</a>
-      <a class="footer-nav__next" href="nequi.html">Next</a>
+      <a class="footer-nav__btn footer-nav__back" href="desinova.html" aria-label="Previous project: Desinova Studio"><img class="footer-nav__thumb" src="assets/img/thumbs/desinova.webp" width="295" height="97" alt="" loading="lazy"><svg class="footer-nav__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.09277 0.49999L0.708975 7.88378L8.09277 15.2676M0.708975 7.88378L15.4766 7.88378" stroke-linecap="round" stroke="currentColor"/></svg><span aria-hidden="true">Back</span></a>
+      <a class="footer-nav__btn footer-nav__top" href="#top"><span>To the top</span></a>
+      <a class="footer-nav__btn footer-nav__next" href="nequi.html" aria-label="Next project: Nequi"><img class="footer-nav__thumb" src="assets/img/thumbs/nequi.webp" width="295" height="97" alt="" loading="lazy"><span aria-hidden="true">Next</span><svg class="footer-nav__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7.88379 15.2676L15.2676 7.88379L7.88379 0.5M15.2676 7.88379H0.5" stroke-linecap="round" stroke="currentColor"/></svg></a>
     </nav>
     <hr class="site-footer__rule">
-    <div class="site-footer__bottom">
-      <div class="site-footer__contact">
-        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
-        <ul class="site-footer__links">
-          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
-        </ul>
-      </div>
-      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    <div class="site-footer__contact">
+      <p class="site-footer__name">Oscar Noguera</p>
+      <ul class="site-footer__links">
+        <li><a href="mailto:oscar.s7325-26@hotmail.com" title="oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>Email</a></li>
+        <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 
-  <span class="cursor" aria-hidden="true">
-    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
-    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
-  </span>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=61" defer></script>
-  <script src="case.js?v=40" defer></script>
+  <script src="main.js?v=68" defer></script>
+  <script src="case.js?v=41" defer></script>
 </body>
 </html>

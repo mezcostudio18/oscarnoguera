@@ -7,8 +7,8 @@
   <meta name="description" content="Product Designer. De complejo a simple, de insight al último pixel. Casos de estudio: Nequi, Desinova Studio, Mercado Libre.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mulish:wght@400&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=86">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Mulish:wght@400;800&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=95">
   <script>
     // Hide the headline until the reveal animation is ready (skipped for reduced motion).
     document.documentElement.classList.add('is-loading');
@@ -54,22 +54,29 @@
   <a class="skip-link" href="#work">Ir a los proyectos</a>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Principal">
-      <a href="#work">Proyectos</a>
-      <a href="#about">Sobre mí</a>
-      <a href="sketchbook-es.html">Sketchbook</a>
-      <a href="#contact">Hablemos</a>
-    </nav>
-    <p class="lang-toggle" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> / </span><a href="index-es.html" hreflang="es" lang="es" aria-current="page">ES</a></p>
+    <div class="topbar">
+      <a class="topbar__brand" href="index-es.html">Oscar Noguera</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#work">Proyectos</a>
+        <a href="#about">Sobre mí</a>
+        <a href="sketchbook-es.html">Sketchbook</a>
+        <a href="#contact">Hablemos</a>
+      </nav>
+      <div class="topbar__end">
+        <p class="lang-toggle" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> / </span><a href="index-es.html" hreflang="es" lang="es" aria-current="page">ES</a></p>
+        <a class="topbar__cv" href="assets/cv/Oscar-Noguera-CV-ES.pdf" download><span class="topbar__cv-long">Descargar </span>CV</a>
+      </div>
+    </div>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
       <img class="hero__portrait" src="assets/img/oscar-portrait.webp" width="164" height="204" alt="Retrato dibujado a mano de Oscar Noguera sonriendo">
 
       <div class="hero__text">
-        <p class="hero__hello"><span class="hero__name">¡Hola! Soy Oscar Noguera</span></p>
+        <p class="hero__hello"><span class="hero__name">¡Hola! Soy Oscar</span></p>
 
         <h1 id="hero-title" class="hero__title">
           <span class="hero__role"><span class="hero__role-mask"><span class="hero__role-text">Product <span class="hero__designer">Designer</span></span></span><span class="hero__note" aria-hidden="true">
@@ -77,11 +84,21 @@
               <span class="hero__note-text">Y fanático<br>del sketchbook</span>
               <svg class="hero__arrow" width="92" height="53" viewBox="0 0 92 53" fill="none"><path class="hero__arrow-line" d="M4.78153 47.1769C41.5584 54.2956 80.8463 42.5715 75.4801 2.66684" stroke="#000" stroke-linecap="round"/><path class="hero__arrow-head" d="M69.5469 13.3126C69.3716 13.5275 69.0549 13.5631 68.8396 13.3922C68.6242 13.2212 68.5917 12.9084 68.767 12.6936L69.1569 13.0031L69.5469 13.3126ZM86.5067 9.46211C86.7286 9.62483 86.773 9.93604 86.6059 10.1572C86.4389 10.3784 86.1237 10.4258 85.9018 10.263L86.2043 9.86258L86.5067 9.46211ZM75.7417 3.62266L75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L76.1752 3.86972C74.9675 5.91568 72.609 9.55899 69.5469 13.3126L69.1569 13.0031L68.767 12.6936C71.7911 8.98644 74.1211 5.38644 75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L77.555 2.89594L86.5067 9.46211L86.2043 9.86258L85.9018 10.263L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L75.3081 3.3756C75.7671 2.59802 76.8151 2.35321 77.555 2.89594L77.2525 3.29641L76.9501 3.69687C76.706 3.51786 76.3401 3.59044 76.1752 3.86972L75.7417 3.62266Z" fill="#000"/></svg>
             </span></span>
-          <span class="hero__tagline"><span class="hero__ln">estrategia, calidad visual</span> <span class="hero__ln">y herramientas de IA<span class="hero__tools" role="img" aria-label="Herramientas que uso: Claude, Figma, Webflow, GitHub y Vercel"><img class="hero__tool hero__tool--claude is-active" src="assets/img/tools/claude.png" width="38" height="38" alt=""><img class="hero__tool hero__tool--figma" src="assets/img/tools/figma.png" width="34" height="34" alt=""><img class="hero__tool hero__tool--webflow" src="assets/img/tools/webflow.png" width="46" height="28" alt=""><img class="hero__tool hero__tool--github" src="assets/img/tools/github.png" width="36" height="36" alt=""><img class="hero__tool hero__tool--vercel" src="assets/img/tools/vercel.png" width="38" height="38" alt=""></span></span></span>
+          <span class="hero__tagline">Estrategia, diseño visual y agilidad IA que transforma ideas complejas en experiencias simples y agradables<span class="hero__dot">.</span></span>
         </h1>
         <p class="visually-hidden">Y fanático del sketchbook.</p>
       </div>
+      </div>
 
+      <div class="hero__bottom">
+        <ul class="hero__tools" aria-label="Herramientas que uso">
+          <li><img src="assets/img/tools/claude.png" width="25" height="25" alt="Claude"></li>
+          <li><img src="assets/img/tools/figma.png" width="22" height="22" alt="Figma"></li>
+          <li><img src="assets/img/tools/webflow.png" width="30" height="18" alt="Webflow"></li>
+          <li><img src="assets/img/tools/github.png" width="23" height="23" alt="GitHub"></li>
+          <li><img src="assets/img/tools/vercel.png" width="25" height="25" alt="Vercel"></li>
+        </ul>
+      </div>
     </section>
 
     <!-- CASE INDICATOR -->
@@ -106,18 +123,18 @@
             <h2 class="case__title">Nequi</h2>
             <p class="case__desc">Nequi es una de las apps más populares de Colombia para microtransacciones del día a día. Este rediseño alinea el flujo de pago y el inicio con la forma en que la gente usa la app: como efectivo digital. Hace los pagos más rápidos y pone el control del dinero a la vista.</p>
           </div>
+          <dl class="case__stats">
+            <div><dt>+55%</dt><dd>Flujo de envío más rápido.</dd></div>
+            <div><dt>100%</dt><dd>Encontraron funciones antes escondidas.</dd></div>
+            <div><dt>+68%</dt><dd>Incremento en la percepción de control.</dd></div>
+          </dl>
+          <hr class="case__divider">
           <div class="case__meta">
             <p class="case__role">UX/UI Designer</p>
             <ul class="case__tags">
               <li>Entrevistas a usuarios</li><li>Pruebas de usabilidad</li><li>Arquitectura de información</li><li>Flujos de usuario</li><li>Wireframing</li><li>Accesibilidad (WCAG)</li><li>Sistema de diseño</li>
             </ul>
           </div>
-          <hr class="case__divider">
-          <dl class="case__stats">
-            <div><dt>+55%</dt><dd>Flujo de envío más rápido.</dd></div>
-            <div><dt>100%</dt><dd>Encontraron funciones antes escondidas.</dd></div>
-            <div><dt>+68%</dt><dd>Incremento en la percepción de control.</dd></div>
-          </dl>
         </div>
         <a class="case__link" href="nequi-es.html" aria-label="Leer el caso de estudio de Nequi">
           <svg width="41" height="41" viewBox="0 0 41 41" fill="none" aria-hidden="true"><circle cx="20.5" cy="20.5" r="20.5" fill="#202020"/><path class="case__arrow" d="M27 27V14H14M27 14L14 27" stroke="#fff" stroke-linecap="round"/></svg>
@@ -136,18 +153,18 @@
             <h2 class="case__title">Desinova Studio</h2>
             <p class="case__desc">Desinova es un venture studio de Oslo que conecta fundadores con talento e inversionistas. Para darle credibilidad inmediata en sus pitches en vivo, renové la identidad de marca, construí una landing page en Webflow y después diseñé el sitio web completo de 20 páginas.</p>
           </div>
+          <dl class="case__stats">
+            <div><dt>~10</dt><dd>Leads por el formulario tras un solo evento.</dd></div>
+            <div><dt>5</dt><dd>Eventos de startups donde se presentó el sitio en vivo.</dd></div>
+            <div><dt>20</dt><dd>Páginas diseñadas en Figma y entregadas.</dd></div>
+          </dl>
+          <hr class="case__divider">
           <div class="case__meta">
             <p class="case__role">Web Designer</p>
             <ul class="case__tags">
               <li>Identidad de marca</li><li>Diseño web</li><li>Webflow</li><li>Animaciones GSAP</li><li>Card sorting</li><li>Flujos de usuario</li><li>Librería de componentes</li><li>Handoff a desarrollo</li>
             </ul>
           </div>
-          <hr class="case__divider">
-          <dl class="case__stats">
-            <div><dt>~10</dt><dd>Leads por el formulario tras un solo evento.</dd></div>
-            <div><dt>5</dt><dd>Eventos de startups donde se presentó el sitio en vivo.</dd></div>
-            <div><dt>20</dt><dd>Páginas diseñadas en Figma y entregadas.</dd></div>
-          </dl>
         </div>
         <a class="case__link" href="desinova-es.html" aria-label="Leer el caso de estudio de Desinova Studio">
           <svg width="41" height="41" viewBox="0 0 41 41" fill="none" aria-hidden="true"><circle cx="20.5" cy="20.5" r="20.5" fill="#202020"/><path class="case__arrow" d="M27 27V14H14M27 14L14 27" stroke="#fff" stroke-linecap="round"/></svg>
@@ -168,18 +185,18 @@
             <h2 class="case__title">Mercado Libre</h2>
             <p class="case__desc">Mercado Libre es el marketplace más grande de Latinoamérica, pero sus filtros desordenados llevan a los compradores de tecnología a investigar y terminar comprando en otro lado. Este rediseño mejora los filtros y agrega un comparador con IA para que la gente decida con confianza.</p>
           </div>
+          <dl class="case__stats">
+            <div><dt>+42%</dt><dd>Confianza en la elección de compra.</dd></div>
+            <div><dt>100%</dt><dd>Compararon y eligieron sin salir de la página.</dd></div>
+            <div><dt>4/5</dt><dd>Encontraron útiles las sugerencias de la IA.</dd></div>
+          </dl>
+          <hr class="case__divider">
           <div class="case__meta">
             <p class="case__role">Product Designer</p>
             <ul class="case__tags">
               <li>Investigación de usuarios</li><li>Pruebas de usabilidad</li><li>Evaluación heurística</li><li>Diseño de producto con IA</li><li>Prototipado con IA</li><li>Vibe coding</li><li>Flujos de usuario</li>
             </ul>
           </div>
-          <hr class="case__divider">
-          <dl class="case__stats">
-            <div><dt>+42%</dt><dd>Confianza en la elección de compra.</dd></div>
-            <div><dt>100%</dt><dd>Compararon y eligieron sin salir de la página.</dd></div>
-            <div><dt>4/5</dt><dd>Encontraron útiles las sugerencias de la IA.</dd></div>
-          </dl>
         </div>
         <a class="case__link" href="mercado-libre-es.html" aria-label="Leer el caso de estudio de Mercado Libre">
           <svg width="41" height="41" viewBox="0 0 41 41" fill="none" aria-hidden="true"><circle cx="20.5" cy="20.5" r="20.5" fill="#202020"/><path class="case__arrow" d="M27 27V14H14M27 14L14 27" stroke="#fff" stroke-linecap="round"/></svg>
@@ -265,30 +282,23 @@
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Navegación de la página">
       <span></span>
-      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <a class="footer-nav__btn footer-nav__top" href="#top"><span>Ir arriba</span></a>
       <span></span>
     </nav>
     <hr class="site-footer__rule">
-    <div class="site-footer__bottom">
-      <div class="site-footer__contact">
-        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
-        <ul class="site-footer__links">
-          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
-        </ul>
-      </div>
-      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    <div class="site-footer__contact">
+      <p class="site-footer__name">Oscar Noguera</p>
+      <ul class="site-footer__links">
+        <li><a href="mailto:oscar.s7325-26@hotmail.com" title="oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>Correo</a></li>
+        <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 
-  <span class="cursor" aria-hidden="true">
-    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
-    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
-  </span>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=61" defer></script>
+  <script src="main.js?v=68" defer></script>
 </body>
 </html>

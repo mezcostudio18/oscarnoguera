@@ -65,15 +65,15 @@ window.preloaderDone = new Promise((resolve) => {
   let exitTl = null, introTl = null, heroLines = [];
   const buildExit = (lines) => {
     heroLines = lines;
-    const fades = document.querySelectorAll('.hero__portrait, .hero__hello, .hero__note');
+    const fades = document.querySelectorAll('.hero__portrait, .hero__hello, .hero__note, .hero__bottom');
     const progress = exitTl ? exitTl.progress() : 0;
     if (exitTl) exitTl.kill();
-    // The intro played backwards: lines sink back down into their masks (last line first),
+    // Lines rise up out of their masks (top line first), as the page moves up,
     // then the portrait / greeting / note fade out.
     // Explicit start values (fromTo): reversing always lands on the fully visible hero,
     // even when the page was opened already scrolled down (e.g. back from a case study).
     exitTl = gsap.timeline({ paused: true })
-      .fromTo(lines, { y: 0 }, { y: 100, duration: 0.6, ease: 'power3.in', stagger: { each: 0.08, from: 'end' }, immediateRender: false }, 0)
+      .fromTo(lines, { y: 0 }, { y: -100, duration: 0.6, ease: 'power3.in', stagger: { each: 0.08, from: 'start' }, immediateRender: false }, 0)
       .fromTo(fades, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', immediateRender: false }, '-=0.3');
     if (progress) exitTl.progress(progress);
   };
@@ -116,7 +116,7 @@ window.preloaderDone = new Promise((resolve) => {
         if (exitTl.progress() > 0) exitTl.timeScale(1.2).reverse();
         else if (!(introTl && introTl.isActive())) {
           gsap.set(heroLines, { y: 0 });
-          gsap.set('.hero__portrait, .hero__hello, .hero__note', { autoAlpha: 1 });
+          gsap.set('.hero__portrait, .hero__hello, .hero__note, .hero__bottom', { autoAlpha: 1 });
         }
       } else if (y >= returnAt() && exitTl.progress() < 1 && !(exitTl.isActive() && !exitTl.reversed())) {
         if (introTl) introTl.progress(1);
@@ -132,7 +132,7 @@ window.preloaderDone = new Promise((resolve) => {
 
   const run = () => {
     const roleLine = title.querySelector('.hero__role-text');
-    const intro = document.querySelectorAll('.hero__portrait, .hero__hello');
+    const intro = document.querySelectorAll('.hero__portrait, .hero__hello, .hero__bottom');
 
     SplitText.create('.hero__tagline', {
       type: 'lines',
@@ -261,26 +261,36 @@ window.preloaderDone = new Promise((resolve) => {
   });
 })();
 
-// Custom cursor: the yellow arrow from Figma (node 2543:2133) follows the mouse.
+// Cursor: the normal system pointer, trailed by a 16px yellow ring whose centre eases after it.
 (() => {
-  const cursor = document.querySelector('.cursor');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!cursor || !finePointer) return;
-
-  const CLICKABLE = 'a[href], button, [role="button"], label, summary, select, input[type="submit"], input[type="button"]';
-  document.documentElement.classList.add('has-custom-cursor');
-
+  if (!finePointer) return;
+  const ring = document.createElement('span');
+  ring.className = 'cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ring);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = 0, ty = 0, x = 0, y = 0, started = false, last = 0;
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-    cursor.classList.add('is-visible');
-    // hand over anything clickable, arrow everywhere else
-    const clickable = e.target instanceof Element && e.target.closest(CLICKABLE);
-    cursor.classList.toggle('is-pointer', !!clickable);
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!started) { x = tx; y = ty; started = true; }
+    ring.classList.add('is-visible');
   }, { passive: true });
-
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-  window.addEventListener('blur', () => cursor.classList.remove('is-visible'));
+  const hide = () => ring.classList.remove('is-visible');
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  const loop = (t) => {
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+    last = t;
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 6);    // ~0.25s lag
+    x += (tx - x) * k;
+    y += (ty - y) * k;
+    ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
 })();
 
 // Project progress bars: fade in when Nequi enters, stay fixed while the projects pass,
@@ -524,31 +534,24 @@ window.preloaderDone = new Promise((resolve) => {
 })();
 
 // Home navbar: slides up out of the window while scrolling down, back in when scrolling up.
-// Away from the top it becomes a frosted pill (switched while it's hidden, so nothing visibly jumps).
 (() => {
-  const nav = document.querySelector('html:not(.page-case) .nav');
-  if (!nav) return;
-  const TOP_ZONE = 80;            // near the top: always visible, no pill (as in Figma)
+  const bar = document.querySelector('html:not(.page-case) .topbar');
+  if (!bar) return;
+  const TOP_ZONE = 80;            // near the top: always visible
   const THRESHOLD = 6;            // ignore tiny trackpad jitters
   let lastY = window.scrollY;
   let ticking = false;
   const update = () => {
     ticking = false;
     const y = window.scrollY;
-    if (y < TOP_ZONE) {
-      nav.classList.remove('is-hidden', 'is-floating');
-    } else if (y > lastY + THRESHOLD) {
-      nav.classList.add('is-hidden');
-      nav.classList.add('is-floating');
-    } else if (y < lastY - THRESHOLD) {
-      nav.classList.add('is-floating');
-      nav.classList.remove('is-hidden');
-    } else return;
+    if (y < TOP_ZONE) bar.classList.remove('is-hidden');
+    else if (y > lastY + THRESHOLD) bar.classList.add('is-hidden');
+    else if (y < lastY - THRESHOLD) bar.classList.remove('is-hidden');
+    else return;
     lastY = y;
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  if (window.scrollY >= TOP_ZONE) nav.classList.add('is-floating');   // page opened scrolled (e.g. #about)
+  bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
 })();
 
 // Sketchbook: tiles with several drawings cross-fade to the next one every few seconds (each tile on its own
@@ -870,27 +873,4 @@ window.preloaderDone = new Promise((resolve) => {
     const dx = e.changedTouches[0].clientX - sx; sx = null;
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
   });
-})();
-
-// Hero: the tool logos after the headline take turns in a single spot (Figma 2543:2015).
-(() => {
-  const slot = document.querySelector('.hero__tools');
-  if (!slot) return;
-  const icons = [...slot.querySelectorAll('.hero__tool')];
-  if (icons.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let i = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    const cur = icons[i];
-    i = (i + 1) % icons.length;
-    const next = icons[i];
-    cur.classList.remove('is-active');
-    cur.classList.add('is-leaving');
-    next.classList.remove('is-leaving');
-    next.style.transition = 'none';               // start the newcomer from below without animating there
-    next.getBoundingClientRect();
-    next.style.transition = '';
-    next.classList.add('is-active');
-    setTimeout(() => cur.classList.remove('is-leaving'), 450);
-  }, 1300);
 })();

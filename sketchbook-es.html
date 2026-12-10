@@ -7,8 +7,8 @@
   <meta name="description" content="Donde todo empezó: dibujos de viaje, retratos y estudios de los sketchbooks de Oscar Noguera, en esfero y lápiz.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=86">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Mulish:wght@400;800&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=95">
   <script>
     // Page transitions: pages slide in and out (cross-document View Transitions; CSS in styles.css).
     // Going to the Home or back in history slides the other way. Browsers without support get a simple fallback (main.js).
@@ -41,12 +41,19 @@
   <a class="skip-link" href="#sketches">Ir a los dibujos</a>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Principal">
-      <a href="index-es.html#work">Proyectos</a>
-      <a href="index-es.html#about">Sobre mí</a>
-      <a href="sketchbook-es.html">Sketchbook</a>
-      <a href="#contact">Hablemos</a>
-    </nav>
+    <div class="topbar">
+      <a class="topbar__brand" href="index-es.html">Oscar Noguera</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index-es.html#work">Proyectos</a>
+        <a href="index-es.html#about">Sobre mí</a>
+        <a href="sketchbook-es.html">Sketchbook</a>
+        <a href="#contact">Hablemos</a>
+      </nav>
+      <div class="topbar__end">
+        <p class="lang-toggle" aria-label="Idioma"><a href="sketchbook.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> / </span><a href="sketchbook-es.html" hreflang="es" lang="es" aria-current="page">ES</a></p>
+        <a class="topbar__cv" href="assets/cv/Oscar-Noguera-CV-ES.pdf" download><span class="topbar__cv-long">Descargar </span>CV</a>
+      </div>
+    </div>
   </header>
 
   <main class="sk">
@@ -74,30 +81,23 @@
   </main>
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Navegación de la página">
-      <a class="footer-nav__back" href="index-es.html">Inicio</a>
-      <a class="footer-nav__top" href="#top">Ir arriba</a>
+      <a class="footer-nav__btn footer-nav__back" href="index-es.html"><svg class="footer-nav__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.09277 0.49999L0.708975 7.88378L8.09277 15.2676M0.708975 7.88378L15.4766 7.88378" stroke-linecap="round" stroke="currentColor"/></svg><span>Volver</span></a>
+      <a class="footer-nav__btn footer-nav__top" href="#top"><span>Ir arriba</span></a>
       <span></span>
     </nav>
     <hr class="site-footer__rule">
-    <div class="site-footer__bottom">
-      <div class="site-footer__contact">
-        <p class="site-footer__name"><img src="assets/svg/name-highlight.svg" width="175" height="14" alt="">Oscar Noguera</p>
-        <ul class="site-footer__links">
-          <li><a href="mailto:oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>oscar.s7325-26@hotmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
-        </ul>
-      </div>
-      <img class="site-footer__face" src="assets/img/oscar-portrait.webp" width="116" height="144" loading="lazy" alt="">
+    <div class="site-footer__contact">
+      <p class="site-footer__name">Oscar Noguera</p>
+      <ul class="site-footer__links">
+        <li><a href="mailto:oscar.s7325-26@hotmail.com" title="oscar.s7325-26@hotmail.com"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-mail.svg" width="24" height="22" alt=""></span>Correo</a></li>
+        <li><a href="https://www.linkedin.com/in/oscarnog/" target="_blank" rel="noopener"><span class="site-footer__ic" aria-hidden="true"><img src="assets/svg/talk-linkedin.svg" width="14" height="29" alt=""></span>LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 
-  <span class="cursor" aria-hidden="true">
-    <img class="cursor__arrow" src="assets/svg/cursor.svg" width="21" height="23" alt="">
-    <img class="cursor__pointer" src="assets/svg/pointer.svg" width="33" height="33" alt="">
-  </span>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=61" defer></script>
+  <script src="main.js?v=68" defer></script>
 </body>
 </html>
