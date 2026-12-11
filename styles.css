@@ -78,7 +78,7 @@ ul { padding: 0; list-style: none; }
 
 :focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 
-/* ---------- Preloader: the sketched face spins clockwise and pulses 100% → 90% → 100% ---------- */
+/* ---------- Preloader: the sketched face (same size as in the hero) pulses at a steady, even beat ---------- */
 html.is-loading { overflow: hidden; }
 .preloader {
   position: fixed;
@@ -91,13 +91,14 @@ html.is-loading { overflow: hidden; }
   animation: preloader-failsafe 0s 8s forwards;   /* never block the page if JS fails */
 }
 .preloader.is-done { opacity: 0; visibility: hidden; }
-.preloader__pulse { animation: preloader-pulse 1.2s ease-in-out infinite; }
 .preloader__face {
-  width: 120px;
-  animation: preloader-spin 0.9s linear infinite;
+  width: 100px;
+  animation: preloader-beat 0.8s linear infinite;
 }
-@keyframes preloader-spin { to { transform: rotate(360deg); } }
-@keyframes preloader-pulse { 50% { transform: scale(0.9); } }
+@keyframes preloader-beat {            /* peaks at its real size, never bigger */
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1); }
+}
 @keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .preloader__pulse, .preloader__face { animation: none; }
@@ -274,6 +275,10 @@ html.doodle-editor, html.doodle-editor body { overflow: hidden; }
 .doodle-editor__stage { position: relative; flex: 1; overflow: hidden; padding: 12px; }
 .doodle-editor__stage iframe { display: block; border: 0; background: #fff; transform-origin: 0 0; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .hero__inner, .hero__bottom { position: relative; z-index: 1; }
+/* With JS: the fog canvas (main.js) covers the drawing instead of the circular mask */
+.hero__reveal.has-fog { -webkit-mask-image: none; mask-image: none; }
+.hero__fog { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+html.doodle-edit .hero__fog { display: none; }
 @media (max-width: 1023px) { .hero__reveal { display: none; } }   /* smaller screens: no sketch layer, no reveal */
 .hero__note { display: none; }   /* the "sketch-book freak" note now lives in the revealed layer */
 
@@ -527,7 +532,7 @@ html.js-progress .work { margin-top: 210px; }   /* keeps the space the bars took
 /* Three equal columns with the same gap, so every card's stats line up the same way */
 .case__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 129px)); column-gap: 20px; }
 .case__stats > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.case__stats dt { font-size: 28px; font-weight: 600; line-height: 1.66; white-space: nowrap; }
+.case__stats dt { font-size: 28px; font-weight: 600; line-height: 1.66; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .case__stats dd { font-size: 12px; line-height: 1.5; }
 
 /* Whole card is clickable; the arrow button is the visible affordance */

@@ -295,7 +295,7 @@ const HERO_BPS = [
   };
   let bp = bpOf(window.innerWidth);
   // Doodles that follow the layout (class hero__auto), on every breakpoint:
-  //  · the circle rings the word "AI" / "IA"; the big arrow starts at the circle's edge
+  //  · the big arrow starts at the end of the grey sentence's first line, the bolt sits just above it
   //  · "sketch-book freak" + its arrow: the arrow starts right after "Product Designer"
   //  · "bilingual" + its arrow: the arrow's tip points at the EN / ES toggle
   //  · "Claude helps me code": above the tool logos, halfway between the headline and the bottom of the hero
@@ -310,17 +310,18 @@ const HERO_BPS = [
   const placeAuto = () => {
     const L = layer.getBoundingClientRect();
     const rel = (r) => ({ left: r.left - L.left, right: r.right - L.left, top: r.top - L.top, bottom: r.bottom - L.top, width: r.width, height: r.height });
-    // circle around AI (ignoring the lines' intro / exit slide)
-    const ring = byId('circle');
-    const word = document.querySelector('.hero__ai');   // looked up each time: SplitText rebuilds the headline's lines
-    let ringBox = null;
-    if (ring && word && word.getBoundingClientRect().width) {
-      const r = rel(word.getBoundingClientRect());
-      const line = word.closest('.line');
-      const ty = line ? new DOMMatrixReadOnly(getComputedStyle(line).transform).m42 : 0;
-      const size = Math.max(r.width, r.height) * 1.45;
-      ringBox = { x: r.left + r.width / 2 - size / 2, y: r.top - ty + r.height * 0.56 - size * 0.5, size };
-      set(ring, ringBox.x, ringBox.y, size);
+    // end of the first line of the grey sentence (ignoring the lines' intro / exit slide)
+    let start = null;
+    const tagline = document.querySelector('.hero__tagline');
+    const firstLine = tagline && tagline.querySelector('.line');
+    if (firstLine) {
+      const r = firstLine.getBoundingClientRect();
+      const ty = new DOMMatrixReadOnly(getComputedStyle(firstLine).transform).m42;
+      // the line box can be wider than its text: measure the text itself
+      const range = document.createRange(); range.selectNodeContents(firstLine);
+      const rects = [...range.getClientRects()].filter((x) => x.width > 0);
+      const right = rects.length ? Math.max(...rects.map((x) => x.right)) : r.right;
+      start = { x: right - L.left, y: r.top - ty - L.top + r.height * 0.5, top: r.top - ty - L.top };
     }
     // sketch-book note: arrow (img 94×55, starts at 5.8,48.2) right after "Product Designer"
     if (role) {
@@ -347,16 +348,14 @@ const HERO_BPS = [
       const y = Math.min(midY - claude.offsetHeight / 2, to.top - 48 - claude.offsetHeight);   // keep clear of the logos
       set(claude, to.left + to.width / 2 - claude.offsetWidth / 2, y);
     }
-    // lightning bolt: right above the circle, clear of it and of the arrow (which leaves the circle to the right)
+    // lightning bolt: just above the end of that line, clear of the arrow that leaves it to the right
     const bolt = byId('bolt');
-    if (bolt && ringBox) set(bolt, ringBox.x + ringBox.size * 0.42 - bolt.offsetWidth / 2, ringBox.y - 14 - bolt.offsetHeight);
-    // big arrow: starts at the circle's upper-right edge and lands just above the Claude note
+    if (bolt && start) set(bolt, start.x - 14 - bolt.offsetWidth, start.top - 10 - bolt.offsetHeight);
+    // big arrow: starts right after the first line and lands just above the Claude note
     // (img 310 wide: the line starts at 113,27 and the tip is at 166,298; it's turned and scaled to fit)
     const big = byId('arrow-big');
-    if (big && ringBox && claude) {
-      const c = { x: ringBox.x + ringBox.size / 2, y: ringBox.y + ringBox.size / 2 }, rad = ringBox.size / 2;
-      const ang = -Math.PI / 6;                                  // leave the circle 30° above the horizontal
-      const sx = c.x + (rad + 4) * Math.cos(ang), sy = c.y + (rad + 4) * Math.sin(ang);
+    if (big && start && claude) {
+      const sx = start.x + 14, sy = start.y;
       const ex = parseFloat(claude.style.left) + claude.offsetWidth / 2, ey = parseFloat(claude.style.top) - 24;
       const v0x = 166 - 113, v0y = 298 - 27;
       const s = Math.max(0.35, Math.min(1.4, Math.hypot(ex - sx, ey - sy) / Math.hypot(v0x, v0y)));
@@ -466,40 +465,173 @@ const HERO_BPS = [
   show(active);
 })();
 
-// Hero: a soft circle around the pointer reveals the sketchbook layer behind the text.
+// Hero: a layer of "fog" (the page colour) hides the sketchbook drawing. Moving the pointer stirs it open —
+// the faster the pointer, the clearer the view; shaking it in one spot keeps a hole open — and the fog swirls
+// back in when the pointer rests. A small fluid-like field: clearance + velocity, advected and slowly refilled.
 (() => {
   const layer = document.querySelector('.hero__reveal');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!layer || !finePointer || /[?&]edit/.test(location.search)) return;
   const wide = window.matchMedia('(min-width: 1024px)');
-  const R = 190;                                   // radius of the reveal, px
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tx = -999, ty = -999, x = tx, y = ty, r = 0, tr = 0, last = 0, running = false;
-  const frame = (t) => {
-    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
-    last = t;
-    const k = reduced ? 1 : 1 - Math.exp(-dt * 5);    // trails the pointer a little
-    const kr = reduced ? 1 : 1 - Math.exp(-dt * 6);
-    x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * kr;
-    layer.style.setProperty('--mx', x.toFixed(1) + 'px');
-    layer.style.setProperty('--my', y.toFixed(1) + 'px');
-    layer.style.setProperty('--r', r.toFixed(1) + 'px');
-    if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3) requestAnimationFrame(frame);
-    else { running = false; last = 0; }
+  // Tuned in the demo: sensitivity 7, turbulence 2, refill 3, size 80
+  const SENS = 7, TURB = 2, REFILL = 3, SIZE = 80;
+  const S = 5;                                     // px per fog cell
+
+  const cvs = document.createElement('canvas');
+  cvs.className = 'hero__fog';
+  layer.appendChild(cvs);
+  layer.classList.add('has-fog');
+  const ctx = cvs.getContext('2d');
+  const small = document.createElement('canvas');
+  const sctx = small.getContext('2d');
+  let W = 0, H = 0, gw = 0, gh = 0, N = 0, f, f2, u, v, u2, v2, noise, img, rgb = [255, 255, 255];
+
+  const setup = () => {
+    W = layer.clientWidth; H = layer.clientHeight;
+    if (!W || !H) return;
+    gw = Math.ceil(W / S) + 2; gh = Math.ceil(H / S) + 2; N = gw * gh;
+    f = new Float32Array(N); f2 = new Float32Array(N); u = new Float32Array(N); v = new Float32Array(N);
+    u2 = new Float32Array(N); v2 = new Float32Array(N); noise = new Float32Array(N);
+    for (let i = 0; i < N; i++) noise[i] = Math.random();
+    for (let k = 0; k < 4; k++) {
+      const n2 = noise.slice();
+      for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { const i = y * gw + x; noise[i] = (n2[i] * 2 + n2[i - 1] + n2[i + 1] + n2[i - gw] + n2[i + gw]) / 6; }
+    }
+    small.width = gw; small.height = gh;
+    img = sctx.createImageData(gw, gh);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const el of [document.body, document.documentElement]) {        // the fog is the page's own colour
+      const c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (c.length >= 3 && (c.length < 4 || c[3] > 0)) { rgb = c.slice(0, 3); break; }
+    }
+    render(0);
   };
-  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-  const move = (e) => {
-    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+  const sample = (a, x, y) => {
+    x = Math.max(0, Math.min(gw - 1.001, x)); y = Math.max(0, Math.min(gh - 1.001, y));
+    const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = y0 * gw + x0;
+    return (a[i] * (1 - fx) + a[i + 1] * fx) * (1 - fy) + (a[i + gw] * (1 - fx) + a[i + gw + 1] * fx) * fy;
+  };
+  const stamp = (cx, cy, dx, dy, rate, cap) => {
+    const R = SIZE / S, gx = cx / S + 1, gy = cy / S + 1;
+    for (let y = Math.max(1, Math.floor(gy - R)); y < Math.min(gh - 1, gy + R); y++)
+      for (let x = Math.max(1, Math.floor(gx - R)); x < Math.min(gw - 1, gx + R); x++) {
+        const d = Math.hypot(x - gx, y - gy) / R; if (d >= 1) continue;
+        const i = y * gw + x, fall = (1 - d * d) * (0.5 + noise[i]);
+        const lim = cap * fall * 1.3;
+        if (f[i] < lim) f[i] = Math.min(lim, f[i] + rate * fall);
+        const sx = (x - gx) / R, sy = (y - gy) / R;
+        u[i] += (dx * 0.05 + sx * rate * 6) * fall;
+        v[i] += (dy * 0.05 + sy * rate * 6) * fall;
+      }
+  };
+  const render = (t) => {
+    const d = img.data, ox = Math.floor(t * 12) % gw;
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+      const i = y * gw + x, n = noise[y * gw + ((x + ox) % gw)], clear = Math.min(1, f[i]);
+      const a = Math.max(0, Math.min(1, 1 - clear * 1.15 + (n - 0.5) * 0.35 * clear));
+      const o = i * 4; d[o] = rgb[0]; d[o + 1] = rgb[1]; d[o + 2] = rgb[2]; d[o + 3] = Math.round(a * 255);
+    }
+    sctx.putImageData(img, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(small, -S, -S, gw * S, gh * S);
+  };
+
+  let t = 0, running = false, speed = 0, last = null, idle = 0;
+  const step = () => {
+    t += 0.016; speed *= 0.9;
+    const turb = TURB * 0.06, back = 0.003 + 0.003 * REFILL;
+    let busy = 0;
+    for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+      const i = y * gw + x, px = x * 0.11, py = y * 0.11;
+      const dpsidy = Math.cos(px * 1.3 + t * 0.9) * Math.cos(py * 1.7 - t * 0.6) * -1.7 + Math.cos((px + py) * 0.8 + t * 1.4) * 0.8;
+      const dpsidx = -Math.sin(px * 1.3 + t * 0.9) * Math.sin(py * 1.7 - t * 0.6) * 1.3 + Math.cos((px + py) * 0.8 + t * 1.4) * 0.8;
+      const swirl = turb * (0.3 + Math.min(1, f[i]) * 1.6);
+      u[i] = u[i] * 0.93 + dpsidy * swirl * 0.25;
+      v[i] = v[i] * 0.93 - dpsidx * swirl * 0.25;
+    }
+    for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+      const i = y * gw + x, bx = x - u[i], by = y - v[i];
+      u2[i] = sample(u, bx, by); v2[i] = sample(v, bx, by);
+      const adv = sample(f, bx, by), avg = (f[i - 1] + f[i + 1] + f[i - gw] + f[i + gw]) * 0.25;
+      const val = Math.max(0, adv * 0.8 + avg * 0.2 - back * (0.5 + noise[i] * 1.1));
+      f2[i] = val; if (val > busy) busy = val;
+    }
+    let s = f; f = f2; f2 = s; s = u; u = u2; u2 = s; s = v; v = v2; v2 = s;
+    render(t);
+    idle = busy < 0.002 && speed < 0.01 ? idle + 1 : 0;
+    if (idle > 30) { running = false; f.fill(0); u.fill(0); v.fill(0); render(t); return; }   // all fog again: rest
+    requestAnimationFrame(step);
+  };
+  const kick = () => { if (!running && N) { running = true; requestAnimationFrame(step); } };
+
+  window.addEventListener('pointermove', (e) => {
+    if ((e.pointerType !== 'mouse' && e.pointerType !== 'pen') || !wide.matches || !N) { last = null; return; }
     const b = layer.getBoundingClientRect();
-    const inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
-    const nx = e.clientX - b.left, ny = e.clientY - b.top;
-    if (tr === 0 && inside) { x = nx; y = ny; }      // grow from where the pointer enters
-    tx = nx; ty = ny; tr = inside && wide.matches ? R : 0;
-    kick();
+    const x = e.clientX - b.left, y = e.clientY - b.top, now = performance.now();
+    if (x < 0 || y < 0 || x > b.width || y > b.height) { last = null; return; }
+    if (last) {
+      const dt = Math.max(4, now - last.t), dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy);
+      speed = speed * 0.6 + (dist / dt) * 0.4;
+      const sp = Math.max(0, speed * SENS / 5 - 0.15);
+      const cap = Math.min(1, sp / 1.6);
+      const rate = Math.min(0.5, sp * sp * 0.06) * (dt / 16) * (reduced ? 0.6 : 1);
+      if (rate > 0) {
+        const steps = Math.max(1, Math.ceil(dist / 5));
+        for (let k = 1; k <= steps; k++) stamp(last.x + dx * k / steps, last.y + dy * k / steps, dx / S, dy / S, rate / steps * 1.5, cap);
+        kick();
+      }
+    }
+    last = { x, y, t: now };
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { last = null; speed = 0; });
+
+  let rt = 0;
+  const resize = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(setup); };
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(layer);
+  setup();
+})();
+
+// Project cards: each stat counts up fast from 0 to its value the first time it comes into view
+// ("+55%", "~10", "4/5": only the first number counts, the rest of the text stays as it is).
+(() => {
+  const stats = [...document.querySelectorAll('.case__stats dt')];
+  if (!stats.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const DUR = 900;
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const items = stats.map((el) => {
+    const text = el.textContent.trim();
+    const m = text.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return null;
+    el.setAttribute('aria-label', text);              // screen readers get the final value straight away
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';   // no width jumps while counting
+    const item = { el, pre: m[1], to: +m[2], post: m[3] };
+    el.textContent = item.pre + '0' + item.post;
+    return item;
+  }).filter(Boolean);
+  const run = (it) => {
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / DUR);
+      it.el.textContent = it.pre + Math.round(it.to * ease(p)) + it.post;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   };
-  window.addEventListener('pointermove', move, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { tr = 0; kick(); });
-  window.addEventListener('scroll', () => { if (tr) { tr = 0; kick(); } }, { passive: true });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const it = items.find((x) => x.el === e.target);
+      io.unobserve(e.target);
+      if (it) setTimeout(() => run(it), 120 * [...it.el.closest('.case__stats').children].indexOf(it.el.parentElement));
+    });
+  }, { threshold: 0.6 });
+  items.forEach((it) => io.observe(it.el));
 })();
 
 // Cursor: the normal system pointer, trailed by a 16px yellow ring whose centre eases after it.
