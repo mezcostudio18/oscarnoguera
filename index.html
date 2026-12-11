@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Mulish:wght@400;800&family=Mynerve&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="styles.css?v=104">
   <script>
     // Hide the headline until the reveal animation is ready (skipped for reduced motion).
     document.documentElement.classList.add('is-loading');
     setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 8000); // failsafe
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-reveal', 'js-progress');
+      document.documentElement.classList.add('js-reveal', 'js-progress', 'hero-wait');
     }
   </script>
   <script>
@@ -48,7 +48,7 @@
 <body id="top">
   <div class="preloader" aria-hidden="true">
     <div class="preloader__pulse">
-      <img class="preloader__face" src="assets/img/oscar-portrait.webp" width="164" height="204" alt="">
+      <img class="preloader__face" src="assets/img/oscar-face.webp" width="100" height="162" alt="">
     </div>
   </div>
   <a class="skip-link" href="#work">Skip to work</a>
@@ -64,7 +64,7 @@
       </nav>
       <div class="topbar__end">
         <p class="lang-toggle" aria-label="Language"><a href="index.html" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true"> / </span><a href="index-es.html" hreflang="es" lang="es">ES</a></p>
-        <a class="topbar__cv" href="assets/cv/Oscar-Noguera-CV.pdf" download><span class="topbar__cv-long">Download </span>CV</a>
+        <a class="topbar__cv" href="assets/cv/Oscar-Noguera-CV.pdf" download="Oscar Noguera CV 2027.pdf"><span class="topbar__cv-long">Download </span>CV</a>
       </div>
     </div>
   </header>
@@ -72,8 +72,21 @@
   <main>
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__reveal" aria-hidden="true">
+        <script type="application/json" class="hero__doodle-data">{"xl":{"confession":[146,554],"bulb":[169,499]}}</script>
+        <img class="hero__doodle hero__auto" data-id="arrow-big" src="assets/img/doodles/arrow-big.svg" alt="" draggable="false" style="left:1131px;top:325px;width:310px">
+        <p class="hero__doodle hero__scribble hero__auto" data-id="note" style="left:792px;top:199px;width:102px;--rot:-9deg">And<br>sketch-book freak</p>
+        <img class="hero__doodle hero__auto" data-id="arrow-small" src="assets/img/doodles/arrow-small.svg" alt="" draggable="false" style="left:769px;top:265px;width:94px">
+        <img class="hero__doodle hero__auto hero__ai-circle" data-id="circle" src="assets/img/doodles/circle.svg" alt="" draggable="false" style="left:1021px;top:322px;width:71px">
+        <img class="hero__doodle hero__auto" data-id="bolt" src="assets/img/doodles/bolt.svg" alt="" draggable="false" style="left:1206px;top:303px;width:25px">
+        <p class="hero__doodle hero__scribble hero__auto" data-id="bilingual" style="left:1140px;top:150px;width:102px;--rot:-10deg">I’m bilingual designer</p>
+        <img class="hero__doodle hero__auto" data-id="arrow-curve" src="assets/img/doodles/arrow-curve.svg" alt="" draggable="false" style="left:1164px;top:78px;width:59px">
+        <p class="hero__doodle hero__scribble" data-id="confession" style="left:146px;top:554px;width:126px;--rot:-9deg">Confession:<br>Although it looks neat, the process is always a bit messy!</p>
+        <p class="hero__doodle hero__scribble hero__auto" data-id="claude" style="left:1124px;top:588px;width:112px;--rot:-1deg">Claude helps me code, I do the braining!</p>
+        <img class="hero__doodle" data-id="bulb" src="assets/img/doodles/bulb.webp" alt="" draggable="false" style="left:169px;top:499px;width:44px">
+      </div>
       <div class="hero__inner">
-      <img class="hero__portrait" src="assets/img/oscar-portrait.webp" width="164" height="204" alt="Hand-drawn sketch portrait of Oscar Noguera smiling">
+      <img class="hero__portrait" src="assets/img/oscar-face.webp" width="100" height="162" alt="Hand-drawn sketch portrait of Oscar Noguera smiling">
 
       <div class="hero__text">
         <p class="hero__hello"><span class="hero__name">Hi! I'm Oscar</span></p>
@@ -84,7 +97,7 @@
               <span class="hero__note-text">And<br>sketch&#8209;book freak</span>
               <svg class="hero__arrow" width="92" height="53" viewBox="0 0 92 53" fill="none"><path class="hero__arrow-line" d="M4.78153 47.1769C41.5584 54.2956 80.8463 42.5715 75.4801 2.66684" stroke="#000" stroke-linecap="round"/><path class="hero__arrow-head" d="M69.5469 13.3126C69.3716 13.5275 69.0549 13.5631 68.8396 13.3922C68.6242 13.2212 68.5917 12.9084 68.767 12.6936L69.1569 13.0031L69.5469 13.3126ZM86.5067 9.46211C86.7286 9.62483 86.773 9.93604 86.6059 10.1572C86.4389 10.3784 86.1237 10.4258 85.9018 10.263L86.2043 9.86258L86.5067 9.46211ZM75.7417 3.62266L75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L76.1752 3.86972C74.9675 5.91568 72.609 9.55899 69.5469 13.3126L69.1569 13.0031L68.767 12.6936C71.7911 8.98644 74.1211 5.38644 75.3081 3.3756L75.7417 3.62266ZM77.2525 3.29641L77.555 2.89594L86.5067 9.46211L86.2043 9.86258L85.9018 10.263L76.9501 3.69687L77.2525 3.29641ZM75.7417 3.62266L75.3081 3.3756C75.7671 2.59802 76.8151 2.35321 77.555 2.89594L77.2525 3.29641L76.9501 3.69687C76.706 3.51786 76.3401 3.59044 76.1752 3.86972L75.7417 3.62266Z" fill="#000"/></svg>
             </span></span>
-          <span class="hero__tagline">Strategy, strong visuals, and AI speed turning complex ideas into effortless, enjoyable user experiences<span class="hero__dot">.</span></span>
+          <span class="hero__tagline">Strategy, strong visuals, and <span class="hero__ai">AI</span> speed turning complex ideas into effortless, enjoyable user experiences<span class="hero__dot">.</span></span>
         </h1>
         <p class="visually-hidden">And sketch-book freak.</p>
       </div>
@@ -299,6 +312,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=68" defer></script>
+  <script src="main.js?v=76" defer></script>
 </body>
 </html>

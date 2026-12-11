@@ -54,10 +54,11 @@ window.preloaderDone = new Promise((resolve) => {
   const root = document.documentElement;
   const title = document.querySelector('.hero__title');
   const show = () => root.classList.remove('js-reveal');
+  const ready = () => root.classList.add('hero-ready');   // the sketch layer behind the hero may appear now
   if (!title || !root.classList.contains('js-reveal')) return;
 
   const { gsap, SplitText } = window;
-  if (!gsap || !SplitText) { show(); return; }   // CDN failed → just show the text
+  if (!gsap || !SplitText) { show(); ready(); return; }   // CDN failed → just show the text
   gsap.registerPlugin(SplitText);
 
   // Leaving the hero (scroll down, while Nequi snaps up): reverse of the intro.
@@ -143,7 +144,7 @@ window.preloaderDone = new Promise((resolve) => {
       onSplit(self) {
         const lines = [roleLine, ...self.lines];
         // 1) portrait + "Hey! I'm Oscar Noguera" fade in, 2) headline rises line by line
-        const tl = gsap.timeline({ delay: 0.1 })
+        const tl = gsap.timeline({ delay: 0.1, onComplete: ready })
           .from(intro, { autoAlpha: 0, duration: 0.4, ease: 'power2.out' })   // together
           .from(lines, { y: 100, duration: 1.1, ease: 'power4.out', stagger: 0.14 }, '-=0.1');
         // Page opened already scrolled past the hero (reload, or back from a case study via #nequi):
@@ -154,6 +155,7 @@ window.preloaderDone = new Promise((resolve) => {
           gsap.set(intro, { autoAlpha: 1 });   // the exit timeline records these as its "visible" state
           gsap.set(lines, { y: 0 });
         }
+        if (scrolled) ready();
         introTl = scrolled ? null : tl;
         buildExit(lines);
         if (scrolled) exitTl.progress(1);
@@ -167,8 +169,8 @@ window.preloaderDone = new Promise((resolve) => {
   // Line breaks depend on the web font, so wait for it.
   Promise.all([document.fonts ? document.fonts.ready : null, window.preloaderDone])
     .then(run)
-    .catch(show);
-  setTimeout(show, 9000);              // safety net: never leave the headline hidden
+    .catch(() => { show(); ready(); });
+  setTimeout(() => { show(); ready(); }, 9000);              // safety net: never leave the headline hidden
 })();
 
 // Hover on "Product Designer" (100ms total): arrow draws → note pops with a bounce → yellow rays draw.
@@ -259,6 +261,245 @@ window.preloaderDone = new Promise((resolve) => {
       layers.forEach((l) => { l.x(0); l.y(0); });
     });
   });
+})();
+
+// Hero doodles: absolute positions per breakpoint and per language, stored in the page
+// (<script class="hero__doodle-data">). A breakpoint without its own positions borrows the "xl" ones, squeezed
+// horizontally to the hero's width.
+// Editor: open index.html?edit → pick a breakpoint, drag the doodles, "Copy positions" and send the result.
+const HERO_BPS = [
+  { k: 'xl', min: 1440, w: 1536, label: '≥ 1440' },
+  { k: 'l',  min: 1280, w: 1280, label: '1280–1439' },
+  { k: 'm',  min: 0,    w: 1024, label: '1024–1279' },   // below 1024 the layer is hidden (styles.css)
+];
+(() => {
+  const layer = document.querySelector('.hero__reveal');
+  if (!layer) return;
+  const lang = document.documentElement.lang;
+  const params = new URLSearchParams(location.search);
+  const editor = params.has('edit');
+  const frame = params.has('edit-frame');
+  const doodles = [...layer.querySelectorAll('.hero__doodle')];
+  let data = {};
+  try { data = JSON.parse((layer.querySelector('.hero__doodle-data') || {}).textContent || '{}'); } catch (e) { data = {}; }
+  const bpOf = (w) => HERO_BPS.find((b) => w >= b.min).k;
+  const storeKey = (bp) => `heroDoodles3-${lang}-${bp}`;
+  const fromStore = (bp) => { try { return JSON.parse(localStorage.getItem(storeKey(bp)) || 'null'); } catch (e) { return null; } };
+
+  const positionsFor = (bp) => {
+    if (frame) { const s = fromStore(bp); if (s) return s; }
+    if (data[bp]) return data[bp];
+    const xl = data.xl || {};
+    const k = Math.min(1, layer.clientWidth / 1536);
+    return Object.fromEntries(Object.entries(xl).map(([id, [x, y]]) => [id, [Math.round(x * k), y]]));
+  };
+  let bp = bpOf(window.innerWidth);
+  // Doodles that follow the layout (class hero__auto), on every breakpoint:
+  //  · the circle rings the word "AI" / "IA"; the big arrow starts at the circle's edge
+  //  · "sketch-book freak" + its arrow: the arrow starts right after "Product Designer"
+  //  · "bilingual" + its arrow: the arrow's tip points at the EN / ES toggle
+  //  · "Claude helps me code": above the tool logos, halfway between the headline and the bottom of the hero
+  const byId = (id) => layer.querySelector(`.hero__doodle[data-id="${id}"]`);
+  const role = document.querySelector('.hero__role');
+  const title = document.querySelector('.hero__title');
+  const tools = document.querySelector('.hero__tools');
+  const toggle = document.querySelector('.topbar .lang-toggle');
+  const bar = document.querySelector('.topbar');
+  const es = lang === 'es';
+  const set = (el, x, y, w) => { if (!el) return; el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; if (w) el.style.width = Math.round(w) + 'px'; };
+  const placeAuto = () => {
+    const L = layer.getBoundingClientRect();
+    const rel = (r) => ({ left: r.left - L.left, right: r.right - L.left, top: r.top - L.top, bottom: r.bottom - L.top, width: r.width, height: r.height });
+    // circle around AI (ignoring the lines' intro / exit slide)
+    const ring = byId('circle');
+    const word = document.querySelector('.hero__ai');   // looked up each time: SplitText rebuilds the headline's lines
+    let ringBox = null;
+    if (ring && word && word.getBoundingClientRect().width) {
+      const r = rel(word.getBoundingClientRect());
+      const line = word.closest('.line');
+      const ty = line ? new DOMMatrixReadOnly(getComputedStyle(line).transform).m42 : 0;
+      const size = Math.max(r.width, r.height) * 1.45;
+      ringBox = { x: r.left + r.width / 2 - size / 2, y: r.top - ty + r.height * 0.56 - size * 0.5, size };
+      set(ring, ringBox.x, ringBox.y, size);
+    }
+    // sketch-book note: arrow (img 94×55, starts at 5.8,48.2) right after "Product Designer"
+    if (role) {
+      const r = rel(role.getBoundingClientRect());
+      const ax = r.right + 10 - 5.8, ay = r.top + r.height * 0.62 - 48.2;
+      set(byId('arrow-small'), ax, ay);
+      set(byId('note'), ax + 23, ay - 66);
+    }
+    // bilingual: arrow (img 59×69, tip at 34.3,6.8) points up at the language toggle, as it sits at the top
+    if (toggle && bar) {
+      const t = toggle.getBoundingClientRect(), br = bar.getBoundingClientRect();
+      const top = (parseFloat(getComputedStyle(bar).top) || 0) + (t.top - br.top) - (L.top + window.scrollY);
+      const barBottom = (parseFloat(getComputedStyle(bar).top) || 0) + br.height - (L.top + window.scrollY);
+      const tipX = t.left - L.left + t.width / 2, tipY = Math.max(top + t.height, barBottom) + 6;   // just under the navbar pill
+      const ax = tipX - 34.3, ay = tipY - 6.8;
+      set(byId('arrow-curve'), ax, ay);
+      set(byId('bilingual'), ax + (es ? -10 : -24), ay + (es ? 74 : 72));
+    }
+    // Claude note: centred over the tool logos, halfway between the headline and the bottom of the hero
+    const claude = byId('claude');
+    if (claude && title && tools) {
+      const tt = rel(title.getBoundingClientRect()), to = rel(tools.getBoundingClientRect());
+      const midY = (tt.bottom + L.height) / 2;
+      const y = Math.min(midY - claude.offsetHeight / 2, to.top - 48 - claude.offsetHeight);   // keep clear of the logos
+      set(claude, to.left + to.width / 2 - claude.offsetWidth / 2, y);
+    }
+    // lightning bolt: right above the circle, clear of it and of the arrow (which leaves the circle to the right)
+    const bolt = byId('bolt');
+    if (bolt && ringBox) set(bolt, ringBox.x + ringBox.size * 0.42 - bolt.offsetWidth / 2, ringBox.y - 14 - bolt.offsetHeight);
+    // big arrow: starts at the circle's upper-right edge and lands just above the Claude note
+    // (img 310 wide: the line starts at 113,27 and the tip is at 166,298; it's turned and scaled to fit)
+    const big = byId('arrow-big');
+    if (big && ringBox && claude) {
+      const c = { x: ringBox.x + ringBox.size / 2, y: ringBox.y + ringBox.size / 2 }, rad = ringBox.size / 2;
+      const ang = -Math.PI / 6;                                  // leave the circle 30° above the horizontal
+      const sx = c.x + (rad + 4) * Math.cos(ang), sy = c.y + (rad + 4) * Math.sin(ang);
+      const ex = parseFloat(claude.style.left) + claude.offsetWidth / 2, ey = parseFloat(claude.style.top) - 24;
+      const v0x = 166 - 113, v0y = 298 - 27;
+      const s = Math.max(0.35, Math.min(1.4, Math.hypot(ex - sx, ey - sy) / Math.hypot(v0x, v0y)));
+      const rot = Math.atan2(ey - sy, ex - sx) - Math.atan2(v0y, v0x);
+      big.style.width = '310px';
+      big.style.transformOrigin = '113px 27px';
+      big.style.transform = `rotate(${rot}rad) scale(${s})`;
+      set(big, sx - 113, sy - 27);
+    }
+  };
+  const placeRing = placeAuto;
+  const apply = () => {
+    const pos = positionsFor(bp);
+    doodles.forEach((d) => { if (d.classList.contains('hero__auto')) return; const p = pos[d.dataset.id]; if (p) { d.style.left = p[0] + 'px'; d.style.top = p[1] + 'px'; } });
+    placeAuto();
+  };
+  apply();
+  window.addEventListener('resize', () => { const n = bpOf(window.innerWidth); if (n !== bp || !data[n]) { bp = n; apply(); } placeRing(); });
+  window.addEventListener('load', placeRing);
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(placeRing, 50));
+  if (window.ResizeObserver && title) new ResizeObserver(placeRing).observe(title);
+  if (window.MutationObserver && title) {             // the headline is re-split (fonts, resize): re-place right after
+    let t = 0;
+    new MutationObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(placeRing); }).observe(title, { childList: true, subtree: true });
+  }
+  setTimeout(placeRing, 2500);                          // after the headline's intro
+
+  const T = es
+    ? { hint: 'Breakpoint:', copy: 'Copiar posiciones', done: '¡Copiado!', reset: 'Restablecer este', drag: 'Arrastra las ilustraciones' }
+    : { hint: 'Breakpoint:', copy: 'Copy positions', done: 'Copied!', reset: 'Reset this one', drag: 'Drag the doodles' };
+
+  // ---- Inside the editor's frame: drag, save per breakpoint, report to the editor ----
+  if (frame) {
+    document.documentElement.classList.add('doodle-edit');
+    const movable = doodles.filter((d) => !d.classList.contains('hero__auto'));
+    const current = () => Object.fromEntries(movable.map((d) => [d.dataset.id, [Math.round(parseFloat(d.style.left)), Math.round(parseFloat(d.style.top))]]));
+    const report = () => parent.postMessage({ type: 'hero-doodles', lang, bp, positions: current() }, '*');
+    const save = () => { try { localStorage.setItem(storeKey(bp), JSON.stringify(current())); } catch (e) { /* ignore */ } report(); };
+    movable.forEach((d) => {
+      d.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        d.setPointerCapture(e.pointerId);
+        d.classList.add('is-dragging');
+        const sx = e.clientX, sy = e.clientY, ox = parseFloat(d.style.left), oy = parseFloat(d.style.top);
+        const move = (ev) => { d.style.left = Math.round(ox + ev.clientX - sx) + 'px'; d.style.top = Math.round(oy + ev.clientY - sy) + 'px'; };
+        const up = () => { d.classList.remove('is-dragging'); d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); save(); };
+        d.addEventListener('pointermove', move);
+        d.addEventListener('pointerup', up);
+      });
+    });
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'hero-doodles-reset') { try { localStorage.removeItem(storeKey(bp)); } catch (err) { /* ignore */ } location.reload(); }
+    });
+    window.addEventListener('load', report);
+    report();
+    return;
+  }
+  if (!editor) return;
+
+  // ---- The editor: the page shown at each breakpoint's width in a frame ----
+  document.documentElement.classList.add('doodle-editor');
+  const collected = {};
+  HERO_BPS.forEach((b) => { const s = fromStore(b.k); if (s) collected[b.k] = s; });
+  const ui = document.createElement('div');
+  ui.className = 'doodle-editor';
+  ui.innerHTML = `
+    <div class="doodle-editor__bar">
+      <span>${T.hint}</span>
+      ${HERO_BPS.map((b) => `<button type="button" data-bp="${b.k}">${b.k.toUpperCase()} <small>${b.label}</small></button>`).join('')}
+      <span class="doodle-editor__sep"></span>
+      <span class="doodle-editor__hint">${T.drag}</span>
+      <button type="button" data-copy>${T.copy}</button>
+      <button type="button" data-reset>${T.reset}</button>
+    </div>
+    <div class="doodle-editor__stage"><iframe title="Hero"></iframe></div>`;
+  document.body.appendChild(ui);
+  const iframe = ui.querySelector('iframe');
+  const stage = ui.querySelector('.doodle-editor__stage');
+  let active = bpOf(window.innerWidth);
+  const show = (k) => {
+    active = k;
+    const b = HERO_BPS.find((x) => x.k === k);
+    ui.querySelectorAll('[data-bp]').forEach((el) => el.classList.toggle('is-active', el.dataset.bp === k));
+    const h = stage.clientHeight - 24;
+    const scale = Math.min(1, (stage.clientWidth - 24) / b.w);
+    iframe.style.width = b.w + 'px';
+    iframe.style.height = Math.round(h / scale) + 'px';
+    iframe.style.transform = `scale(${scale})`;
+    iframe.src = location.pathname + '?edit-frame&bp=' + k;
+  };
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (d && d.type === 'hero-doodles' && d.lang === lang) collected[d.bp] = d.positions;
+  });
+  ui.querySelectorAll('[data-bp]').forEach((el) => el.addEventListener('click', () => show(el.dataset.bp)));
+  ui.querySelector('[data-copy]').addEventListener('click', async (e) => {
+    const text = JSON.stringify(collected);
+    try { await navigator.clipboard.writeText(text); e.target.textContent = T.done; }
+    catch (err) { window.prompt(T.copy, text); }
+    setTimeout(() => { e.target.textContent = T.copy; }, 1500);
+  });
+  ui.querySelector('[data-reset]').addEventListener('click', () => {
+    delete collected[active];
+    try { localStorage.removeItem(storeKey(active)); } catch (err) { /* ignore */ }
+    iframe.contentWindow.postMessage({ type: 'hero-doodles-reset' }, '*');
+  });
+  show(active);
+})();
+
+// Hero: a soft circle around the pointer reveals the sketchbook layer behind the text.
+(() => {
+  const layer = document.querySelector('.hero__reveal');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!layer || !finePointer || /[?&]edit/.test(location.search)) return;
+  const wide = window.matchMedia('(min-width: 1024px)');
+  const R = 190;                                   // radius of the reveal, px
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = -999, ty = -999, x = tx, y = ty, r = 0, tr = 0, last = 0, running = false;
+  const frame = (t) => {
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+    last = t;
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 5);    // trails the pointer a little
+    const kr = reduced ? 1 : 1 - Math.exp(-dt * 6);
+    x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * kr;
+    layer.style.setProperty('--mx', x.toFixed(1) + 'px');
+    layer.style.setProperty('--my', y.toFixed(1) + 'px');
+    layer.style.setProperty('--r', r.toFixed(1) + 'px');
+    if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3) requestAnimationFrame(frame);
+    else { running = false; last = 0; }
+  };
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const move = (e) => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    const b = layer.getBoundingClientRect();
+    const inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+    const nx = e.clientX - b.left, ny = e.clientY - b.top;
+    if (tr === 0 && inside) { x = nx; y = ny; }      // grow from where the pointer enters
+    tx = nx; ty = ny; tr = inside && wide.matches ? R : 0;
+    kick();
+  };
+  window.addEventListener('pointermove', move, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { tr = 0; kick(); });
+  window.addEventListener('scroll', () => { if (tr) { tr = 0; kick(); } }, { passive: true });
 })();
 
 // Cursor: the normal system pointer, trailed by a 16px yellow ring whose centre eases after it.
